@@ -1,0 +1,503 @@
+{
+  "total_questions": 4680,
+  "track_count": 26,
+  "tracks": [
+    {
+      "slug": "claude-ccar-f",
+      "title": "Claude Certified Architect \u2014 Foundations (CCAR-F)",
+      "vendor": "Anthropic",
+      "exam_code": "CCAR-F",
+      "category": "AI Architecture",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Agentic Architecture & Orchestration",
+        "Claude Code Configuration & Workflows",
+        "Context Management & Reliability",
+        "Prompt Engineering & Structured Output",
+        "Tool Design & MCP Integration"
+      ],
+      "udemy_slug": "ccar-f"
+    },
+    {
+      "slug": "claude-ccao-f",
+      "title": "Claude Certified Associate \u2014 Foundations (CCAO-F)",
+      "vendor": "Anthropic",
+      "exam_code": "CCAO-F",
+      "category": "AI Fluency",
+      "pass_score": 72,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Capability, Model, and Context Selection",
+        "Configuration and Knowledge Management",
+        "Governance, Risk, and Responsible Use",
+        "Output Evaluation and Quality Control",
+        "Task Definition and Prompting",
+        "Workflow Design and Integration"
+      ],
+      "udemy_slug": "ccao-f"
+    },
+    {
+      "slug": "claude-ccdv-f",
+      "title": "Claude Certified Developer \u2014 Foundations (CCDV-F)",
+      "vendor": "Anthropic",
+      "exam_code": "CCDV-F",
+      "category": "AI Engineering",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 8,
+      "domains": [
+        "Agents and Workflows",
+        "Applications and Integration",
+        "Claude Code",
+        "Eval, Testing, and Debugging",
+        "Model Selection and Optimization",
+        "Prompt and Context Engineering",
+        "Security and Safety",
+        "Tools and MCP (Model Context Protocol)"
+      ],
+      "udemy_slug": "ccdv-f"
+    },
+    {
+      "slug": "claude-ccar-p",
+      "title": "Claude Certified Architect \u2014 Professional (CCAR-P)",
+      "vendor": "Anthropic",
+      "exam_code": "CCAR-P",
+      "category": "AI Architecture",
+      "pass_score": 75,
+      "time_limit_min": 130,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Claude Models, Prompting, and Context Engineering",
+        "Developer Productivity and Operational Enablement",
+        "Evaluation, Testing, and Optimization",
+        "Governance, Safety, and Risk Management",
+        "Integration",
+        "Solution Design and Architecture",
+        "Stakeholder Communication and Lifecycle Management"
+      ],
+      "udemy_slug": "ccar-p"
+    },
+    {
+      "slug": "aws-aif-c01",
+      "title": "AWS Certified AI Practitioner (AIF-C01)",
+      "vendor": "AWS",
+      "exam_code": "AIF-C01",
+      "category": "Cloud AI",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Applications of Foundation Models",
+        "Fundamentals of AI and ML",
+        "Fundamentals of Generative AI",
+        "Guidelines for Responsible AI",
+        "Security, Compliance, and Governance for AI Solutions"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-mla-c01",
+      "title": "AWS Certified Machine Learning Engineer Associate (MLA-C01)",
+      "vendor": "AWS",
+      "exam_code": "MLA-C01",
+      "category": "Cloud AI",
+      "pass_score": 72,
+      "time_limit_min": 130,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Data Preparation for Machine Learning (ML)",
+        "Deployment and Orchestration of ML Workflows",
+        "ML Model Development",
+        "ML Solution Monitoring, Maintenance, and Security"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-dea-c01",
+      "title": "AWS Certified Data Engineer Associate (DEA-C01)",
+      "vendor": "AWS",
+      "exam_code": "DEA-C01",
+      "category": "Data Engineering",
+      "pass_score": 72,
+      "time_limit_min": 130,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Data Ingestion and Transformation",
+        "Data Operations and Support",
+        "Data Security and Governance",
+        "Data Store Management"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-ai-901",
+      "title": "Microsoft Azure AI Fundamentals (AI-901)",
+      "vendor": "Microsoft",
+      "exam_code": "AI-901",
+      "category": "Cloud AI",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 2,
+      "domains": [
+        "Identify AI concepts and capabilities",
+        "Implement AI solutions by using Microsoft Foundry"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-ai-103",
+      "title": "Microsoft Azure AI Agent Developer (AI-103)",
+      "vendor": "Microsoft",
+      "exam_code": "AI-103",
+      "category": "AI Engineering",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Implement computer vision solutions",
+        "Implement generative AI and agentic solutions",
+        "Implement information extraction solutions",
+        "Implement text analysis solutions",
+        "Plan and manage an Azure AI solution"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-ai-200",
+      "title": "Microsoft Azure AI Cloud Developer (AI-200)",
+      "vendor": "Microsoft",
+      "exam_code": "AI-200",
+      "category": "AI Engineering",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Connect to and consume Azure services",
+        "Develop AI solutions by using Azure data management services",
+        "Develop containerized solutions on Azure",
+        "Secure, monitor, and troubleshoot Azure solutions"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-sc-500",
+      "title": "Microsoft AI Security Specialist (SC-500)",
+      "vendor": "Microsoft",
+      "exam_code": "SC-500",
+      "category": "AI Security",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Manage and monitor security posture",
+        "Manage identity, access, and governance",
+        "Secure compute and AI workloads",
+        "Secure storage, databases, and networking"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-dp-700",
+      "title": "Microsoft Fabric Data Engineer Associate (DP-700)",
+      "vendor": "Microsoft",
+      "exam_code": "DP-700",
+      "category": "Data Engineering",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 3,
+      "domains": [
+        "Implement and Manage an Analytics Solution",
+        "Ingest and Transform Data",
+        "Monitor and Optimize an Analytics Solution"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "gcp-genai-leader",
+      "title": "Google Cloud Generative AI Leader",
+      "vendor": "Google Cloud",
+      "exam_code": "GenAI-Leader",
+      "category": "Cloud AI",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Business Strategies for a Successful Generative AI Solution",
+        "Fundamentals of Generative AI",
+        "Google Cloud's Generative AI Offerings",
+        "Techniques to Improve Generative AI Model Output"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "gcp-prof-ml",
+      "title": "Google Cloud Professional Machine Learning Engineer",
+      "vendor": "Google Cloud",
+      "exam_code": "GCP-PMLE",
+      "category": "Cloud AI",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Architecting low-code AI solutions",
+        "Automating and orchestrating ML pipelines",
+        "Collaborating within and across teams to manage data and models",
+        "Monitoring AI solutions",
+        "Scaling prototypes into ML models",
+        "Serving and scaling models"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "databricks-genai",
+      "title": "Databricks Generative AI Engineer Associate",
+      "vendor": "Databricks",
+      "exam_code": "DB-GenAI",
+      "category": "Data & AI",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Application Development",
+        "Assembling and Deploying",
+        "Data Preparation",
+        "Design Applications",
+        "Evaluation and Monitoring",
+        "Governance"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "databricks-dea",
+      "title": "Databricks Data Engineer Associate",
+      "vendor": "Databricks",
+      "exam_code": "DB-DEA",
+      "category": "Data Engineering",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Data Ingestion and Loading",
+        "Data Transformation and Modeling",
+        "Databricks Intelligence Platform",
+        "Governance and Security",
+        "Implementing CI/CD",
+        "Troubleshooting, Monitoring, and Optimization",
+        "Working with Lakeflow Jobs"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "snowflake-genai",
+      "title": "Snowflake SnowPro Specialty: Gen AI (GES-C01)",
+      "vendor": "Snowflake",
+      "exam_code": "GES-C01",
+      "category": "Data & AI",
+      "pass_score": 75,
+      "time_limit_min": 115,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Snowflake Document AI",
+        "Snowflake Gen AI & LLM Functions",
+        "Snowflake Gen AI Governance",
+        "Snowflake for Gen AI Overview"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "nvidia-genai",
+      "title": "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)",
+      "vendor": "NVIDIA",
+      "exam_code": "NCA-GENL",
+      "category": "AI Infrastructure",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Core Machine Learning and AI Knowledge",
+        "Data Analysis",
+        "Experimentation",
+        "Software Development",
+        "Trustworthy AI"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "comptia-secai",
+      "title": "CompTIA SecAI+ AI Security Specialist (CY0-001)",
+      "vendor": "CompTIA",
+      "exam_code": "CY0-001",
+      "category": "AI Security",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "AI Governance, Risk, and Compliance",
+        "AI-Assisted Security",
+        "Basic AI Concepts Related to Cybersecurity",
+        "Securing AI Systems"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "iapp-aigp",
+      "title": "IAPP Artificial Intelligence Governance Professional (AIGP)",
+      "vendor": "IAPP",
+      "exam_code": "AIGP",
+      "category": "AI Governance",
+      "pass_score": 70,
+      "time_limit_min": 180,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Understanding How Laws, Standards and Frameworks Apply to AI",
+        "Understanding How to Govern AI Deployment and Use",
+        "Understanding How to Govern AI Development",
+        "Understanding the Foundations of AI Governance"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "linux-mcpa",
+      "title": "Linux Foundation Model Context Protocol Associate (MCPA)",
+      "vendor": "Linux Foundation",
+      "exam_code": "MCPA",
+      "category": "AI Engineering",
+      "pass_score": 72,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Architecture & Components",
+        "Interactions & Execution",
+        "MCP Fundamentals",
+        "Security & Governance",
+        "Use Cases & Ecosystem"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "github-copilot-gh300",
+      "title": "GitHub Copilot Certification (GH-300)",
+      "vendor": "GitHub",
+      "exam_code": "GH-300",
+      "category": "Coding & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Apply prompt engineering and context crafting",
+        "Configure privacy, content exclusions, and safeguards",
+        "Improve developer productivity with GitHub Copilot",
+        "Understand GitHub Copilot data and architecture",
+        "Use GitHub Copilot features",
+        "Use GitHub Copilot responsibly"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcei",
+      "title": "Python Institute Certified AI Engineer (PCEI-30-01)",
+      "vendor": "Python Institute",
+      "exam_code": "PCEI-30-01",
+      "category": "Coding & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "AI Projects, Collaboration, and Communication",
+        "Artificial Intelligence Fundamentals",
+        "Data Handling, Analysis, and Visualization",
+        "Machine Learning Fundamentals",
+        "Neural Networks, Deep Learning, and Generative AI",
+        "Responsible AI, Ethics, and Critical Thinking"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "oracle-sql-1z0-071",
+      "title": "Oracle Database SQL Certified Associate (1Z0-071)",
+      "vendor": "Oracle",
+      "exam_code": "1Z0-071",
+      "category": "Data Engineering",
+      "pass_score": 68,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Aggregating Data Using Group Functions (GROUP BY / HAVING)",
+        "DDL, Constraints, Views, Sequences, Indexes & Synonyms",
+        "DML Statements, Transactions & Controlling User Access",
+        "Displaying Data from Multiple Tables (Joins & Self-Joins)",
+        "Relational Database Concepts & Restricting/Sorting Data (SELECT)",
+        "Single-Row, Conversion & Conditional Functions",
+        "Subqueries and SET Operators (UNION / INTERSECT / MINUS)"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "mba-financial-modeling",
+      "title": "MBA Financial Analysis & Wall Street Modeling Mastery",
+      "vendor": "DeskSide Finance",
+      "exam_code": "MBA-FM-2027",
+      "category": "Wall Street & CFO",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Accounting Mechanics & Three-Statement Modeling",
+        "Corporate Finance, WACC & Damodaran Valuation",
+        "DCF Modeling, Terminal Value & Sensitivity",
+        "FP&A, SaaS Unit Economics & AI-Audited Modeling",
+        "LBO Modeling, Debt Waterfalls & Returns (IRR/MOIC)",
+        "Trading Comps, Precedents & M&A Accretion/Dilution"
+      ],
+      "udemy_slug": "vault"
+    },
+    {
+      "slug": "excel-ai-mastery",
+      "title": "Zero-to-CFO Excel AI, Copilot & Python Certification",
+      "vendor": "DeskSide Finance",
+      "exam_code": "CFO-XL-2027",
+      "category": "Wall Street & CFO",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Automation, Office Scripts and Enterprise Governance",
+        "Copilot Agent Mode and AI Skills",
+        "Financial Modeling and Executive Analytics",
+        "Modern Formulas and Dynamic Arrays",
+        "Power Query, Data Modeling and Fabric IQ",
+        "Python in Excel and Advanced Analysis"
+      ],
+      "udemy_slug": "vault"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Cryptographic Certificate — DeskSide Academy (gironagency.com)</title>
+  <meta name="description" content="Public HMAC-SHA256 cryptographic credential verification registry for DeskSide Academy enterprise AI, Coding, and Wall Street Financial Modeling certificates." />
+  <link rel="icon" href="assets/deskside_academy_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="bg-grid-light no-print" style="padding:30px 0 24px;border-bottom:1px solid var(--border);">
+    <div class="container-narrow">
+      <span class="code-eyebrow">// public credential registry · hmac-sha256 verified against cloudflare d1</span>
+      <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 10px;">Cryptographic Certificate Verification</h1>
+      <form id="verifyForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="certIdInput" class="input" type="text" placeholder="Enter Certificate ID (e.g. DSA-2027-DEMO0001)" style="flex:1;min-width:240px;font-family:var(--font-mono);font-weight:700;" required />
+        <button type="submit" class="btn btn-primary">Verify Credential →</button>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding:34px 0 64px;background:var(--bg-canvas);">
+    <div class="container-narrow">
+      <div id="certHost">
+        <div class="card" style="padding:28px;text-align:center;">
+          <p style="margin:0 0 12px;color:var(--ink-500);">Enter any DeskSide Academy Certificate ID above to cryptographically verify its HMAC-SHA256 signature in Cloudflare D1, or inspect a sample live enterprise credential:</p>
+          <button type="button" class="btn btn-navy btn-sm" id="btnTrySampleCert">Inspect Verified Sample: DSA-2027-DEMO0001 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const UI = window.DESKSIDE_UI;
+      const API = window.DESKSIDE_API;
+      const esc = UI.esc;
+      UI.renderShell("verify");
+
+      async function verifyId(certId) {
+        const clean = String(certId || "").trim().toUpperCase();
+        if (!clean) return;
+        document.getElementById("certIdInput").value = clean;
+        const u = new URL(location.href);
+        u.searchParams.set("id", clean);
+        history.replaceState(null, "", u.toString());
+
+        const host = document.getElementById("certHost");
+        host.innerHTML = '<div class="card" style="padding:32px;text-align:center;">Verifying cryptographic HMAC-SHA256 signature in Cloudflare D1...</div>';
+        try {
+          const res = await API.apiFetch("/api/certificates/" + encodeURIComponent(clean));
+          const c = res.certificate;
+          const liUrl = "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=" +
+            encodeURIComponent(c.credential_title) +
+            "&organizationName=" + encodeURIComponent("DeskSide Academy (Giron Agency)") +
+            "&certUrl=" + encodeURIComponent(location.href) +
+            "&certId=" + encodeURIComponent(c.cert_id);
+
+          host.innerHTML =
+            '<div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:10px;background:#ECFDF5;border:1.5px solid #10B981;">' +
+            '  <div style="color:#065F46;font-weight:700;font-size:14px;">✓ AUTHENTIC CREDENTIAL · HMAC-SHA256 Signature Verified (' + esc(c.signature_fingerprint) + ')</div>' +
+            '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '    <button type="button" class="btn btn-navy btn-xs" onclick="window.print()">🖨 Print / Save PDF</button>' +
+            '    <a class="btn btn-primary btn-xs" href="' + liUrl + '" target="_blank" rel="noopener">Add to LinkedIn Profile ↗</a>' +
+            '  </div>' +
+            '</div>' +
+            '<div class="cert-diploma">' +
+            '  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:26px;">' +
+            '    <div>' +
+            '      <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--brand-600);letter-spacing:0.12em;">DESKSIDE ACADEMY · GIRON AGENCY · ENTERPRISE CREDENTIAL</div>' +
+            '      <div style="font-size:13px;color:var(--ink-500);margin-top:2px;">Official Certificate of Verified Mastery</div>' +
+            '    </div>' +
+            '    <div class="cert-seal">VERIFIED<br />HMAC-256<br />2027</div>' +
+            '  </div>' +
+            '  <div style="font-size:13px;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-500);font-weight:700;">This certifies that</div>' +
+            '  <div style="font-family:var(--font-serif);font-size:clamp(32px,4.5vw,48px);font-weight:700;color:var(--ink-950);margin:8px 0 12px;line-height:1.1;">' + esc(c.recipient_name) + '</div>' +
+            '  <div style="font-size:15px;color:var(--ink-700);margin-bottom:10px;">has successfully met all institutional performance and mastery standards for</div>' +
+            '  <div style="font-family:var(--font-serif);font-size:clamp(22px,2.8vw,30px);font-weight:700;color:#1D4ED8;margin-bottom:24px;">' + esc(c.credential_title) + '</div>' +
+            '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding-top:20px;border-top:1.5px solid var(--border);font-family:var(--font-mono);font-size:11.5px;">' +
+            '    <div><div style="color:var(--ink-500);">CREDENTIAL ID</div><strong style="color:var(--ink-950);">' + esc(c.cert_id) + '</strong></div>' +
+            '    <div><div style="color:var(--ink-500);">ISSUED DATE (UTC)</div><strong style="color:var(--ink-950);">' + esc(c.issued_at) + '</strong></div>' +
+            (c.score_pct != null ? '<div><div style="color:var(--ink-500);">VERIFIED SCORE</div><strong style="color:#047857;">' + c.score_pct + '%</strong></div>' : "") +
+            '    <div><div style="color:var(--ink-500);">INSTRUCTOR / SIGNATORY</div><strong style="color:var(--ink-950);">Matthew D. Giron, MBA</strong></div>' +
+            '  </div>' +
+            '  <div style="margin-top:18px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);">Verify online anytime at https://gironagency.com/verify.html?id=' + esc(c.cert_id) + ' · Cryptographic Digest: ' + esc(c.signature_fingerprint) + '</div>' +
+            '</div>';
+        } catch (ex) {
+          host.innerHTML = '<div class="card" style="padding:26px;border-color:#EF4444;background:#FEF2F2;color:#991B1B;"><strong>Verification Failed:</strong> ' + esc(ex.message) + '</div>';
+        }
+      }
+
+      document.getElementById("verifyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        verifyId(document.getElementById("certIdInput").value);
+      });
+      const sampleBtn = document.getElementById("btnTrySampleCert");
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", async () => {
+          // Ensure demo seed exists before verifying sample cert
+          await API.apiFetch("/api/auth/demo", { method: "POST" }).catch(() => {});
+          API.refreshUser();
+          verifyId("DSA-2027-DEMO0001");
+        });
+      }
+
+      const initId = new URLSearchParams(location.search).get("id");
+      if (initId) verifyId(initId);
+    })();
+  </script>
+</body>
+</html>

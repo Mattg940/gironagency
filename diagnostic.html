@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free 12-Track Interactive Certification Exam Simulator — DeskSide Academy</title>
-  <meta name="description" content="Free 12-track scenario-based practice exam simulator (144 original questions) covering Anthropic Claude (CCAR-F, CCAO-F, CCDV-F, CCAR-P), AWS AIF-C01 & AIB-C01, Databricks DEA, Microsoft DP-700, Excel + AI, Python PCEP-30-03, GitHub Copilot GH-300 & Linux Foundation MCPA." />
-  <link rel="canonical" href="https://gironagency.com/diagnostic.html" />
-  <link rel="icon" type="image/png" href="assets/deskside_academy_logo.png" />
-  <meta property="og:title" content="Free 12-Track Interactive Certification Exam Simulator — DeskSide Academy" />
-  <meta property="og:description" content="Timed Mode or Instant Review Mode with per-option architectural rationales and domain readiness bar charts — zero login required." />
-  <meta property="og:image" content="https://gironagency.com/assets/deskside_academy_banner.png" />
+  <title>Enterprise Certification Exam Center (26 Tracks · 4,680 D1 Questions) — DeskSide Academy</title>
+  <meta name="description" content="Take server-graded timed proctored certification exams, guided study mode, and SM-2 adaptive spaced repetition across 26 AI, Cloud, Coding, and MBA Finance tracks backed by Cloudflare D1." />
+  <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,332 +14,398 @@
 <body>
   <div id="siteHeader"></div>
 
-  <section class="hero" style="padding:48px 0 42px;">
+  <!-- Header -->
+  <section class="bg-grid-light" style="padding:28px 0 22px;border-bottom:1px solid var(--border);">
     <div class="container">
-      <span class="eyebrow">12 Verified Tracks · 144 Real Production Scenarios · Zero Login Required</span>
-      <h1>Test Your <span class="accent-gold">Exam-Day Readiness</span> Before Spending a Dollar.</h1>
-      <p class="lead" style="margin-bottom:0;">
-        Every question is sampled directly from DeskSide Academy's verified 360-question Udemy exam banks — complete with Timed Exam Mode, Instant Review Mode, flag-for-review navigation, and per-option architectural rationales.
-      </p>
+      <span class="code-eyebrow">// cloudflare d1 proctored exam engine · 26 tracks · 4,680 verified questions · sm-2 spaced repetition</span>
+      <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 6px;">Enterprise Certification Exam Simulator</h1>
+      <p style="margin:0;color:var(--ink-500);font-size:14.5px;max-width:74ch;">Server-side graded timed mock exams, guided instant-rationale study mode, and SM-2 adaptive spaced repetition. Score ≥ pass threshold on any 10+ question exam while signed in to automatically mint a cryptographically verified DeskSide Certificate.</p>
     </div>
   </section>
 
-  <section>
+  <!-- SCREEN 1: TRACK SELECTION & CONFIGURATION -->
+  <section id="examLobby" style="padding:26px 0 56px;background:var(--bg-canvas);">
     <div class="container">
-      <!-- Track Picker View -->
-      <div id="pickerView">
-        <div class="section-head-split" style="margin-bottom:20px;">
+      <div class="card" style="padding:20px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;">
           <div>
-            <span class="tag tag-cyan">Choose Your Mode &amp; Certification Track</span>
-            <h2 style="margin:8px 0 4px;">Select Any of 12 Live Diagnostic Simulators</h2>
+            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">STUDY / EXAM MODE</label>
+            <select id="cfgMode" style="width:100%;">
+              <option value="proctored">⏱️ Timed Proctored Exam (Server-Graded + Auto-Cert)</option>
+              <option value="practice">📖 Guided Study Mode (Instant Explanations)</option>
+              <option value="spaced_rep">🧠 SM-2 Spaced Repetition (Weak/Due Questions)</option>
+            </select>
           </div>
-          <div class="view-toggle" role="group" aria-label="Simulator Mode">
-            <button id="modeReviewBtn" class="active" type="button">Instant Review Mode</button>
-            <button id="modeTimedBtn" type="button">Timed Exam Mode (15 min)</button>
+          <div>
+            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">EXAM LENGTH</label>
+            <select id="cfgCount" style="width:100%;">
+              <option value="10">10 Questions (Rapid Diagnostic · Cert Eligible)</option>
+              <option value="20" selected>20 Questions (Domain Readiness Check)</option>
+              <option value="30">30 Questions (Half-Length Simulation)</option>
+              <option value="60">60 Questions (Full Official Exam Simulation)</option>
+            </select>
           </div>
-        </div>
-        <div class="grid-3" id="trackGrid"></div>
-      </div>
-
-      <!-- Active Exam Simulator View -->
-      <div id="quizView" class="container-narrow hidden" style="padding:0;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border);">
-            <div>
-              <span class="tag tag-navy" id="qTrackBadge">Track</span>
-              <strong id="qNum" style="margin-left:8px;font-size:15px;">Question 1 / 12</strong>
-              <span class="tag" id="qDom" style="margin-left:6px;">Domain</span>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span id="timerBadge" class="countdown-pill hidden" style="color:var(--navy-900);background:var(--amber-100);border-color:var(--amber-600);">15:00</span>
-              <button class="btn btn-outline btn-xs" id="flagBtn" type="button" onclick="toggleFlag()">⚑ Flag</button>
-              <button class="btn btn-outline btn-xs" type="button" onclick="resetDiag()">All 12 Tracks</button>
-            </div>
+          <div>
+            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">FILTER TRACKS</label>
+            <input type="search" id="trackSearch" class="input" placeholder="Search Claude, AWS, Azure, SQL, MBA..." style="width:100%;" />
           </div>
-
-          <div class="q-nav-grid" id="qNavGrid"></div>
-
-          <h3 id="qStem" style="font-family:var(--font-sans);font-size:17px;font-weight:700;line-height:1.55;margin:6px 0 18px;color:var(--navy-900);white-space:pre-line;"></h3>
-          <div id="qOpts"></div>
-
-          <div id="qOverall" style="background:var(--paper-100);border-left:4px solid var(--brass-500);padding:14px 16px;border-radius:8px;font-size:14px;margin-top:14px;" class="hidden"></div>
-
-          <div style="display:flex;justify-content:space-between;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center;">
-            <button class="btn btn-outline btn-sm" id="prevBtn" type="button" onclick="step(-1)">← Previous</button>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-brass btn-sm" id="checkBtn" type="button" onclick="reveal()">Check Rationale</button>
-              <button class="btn btn-navy btn-sm" id="nextBtn" type="button" onclick="step(1)">Next Question →</button>
-              <button class="btn btn-emerald btn-sm" id="doneBtn" type="button" onclick="finish()">Finish &amp; Score Exam →</button>
-            </div>
+          <div>
+            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">VENDOR</label>
+            <select id="vendorFilter" style="width:100%;"><option value="all">All Vendors (26 Tracks)</option></select>
           </div>
         </div>
       </div>
 
-      <!-- Results + Domain Bar Chart + Shareable Score Card + 97% Direct CTA -->
-      <div id="resView" class="container-narrow hidden" style="padding:0;">
-        <div class="card card-featured">
-          <div style="text-align:center;padding:12px 0 22px;border-bottom:1px solid var(--border);margin-bottom:22px;">
-            <span class="tag tag-live" id="resTrackLabel">Diagnostic Complete</span>
-            <div id="resScore" style="font-family:var(--font-serif);font-size:62px;font-weight:700;color:var(--navy-900);line-height:1.05;margin:12px 0 6px;">0%</div>
-            <div id="resMsg" style="font-size:16px;font-weight:700;color:var(--ink-700);max-width:600px;margin:0 auto 14px;"></div>
-            <div class="btn-row" style="justify-content:center;">
-              <button class="btn btn-outline btn-xs" id="shareScoreBtn" type="button">📋 Copy Score for LinkedIn / X</button>
-              <button class="btn btn-outline btn-xs" type="button" onclick="reviewAnswers()">Review All Answers</button>
-            </div>
+      <div id="tracksGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE EXAM RUNNER -->
+  <section id="examActive" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+    <div class="container-narrow">
+      <div class="card" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--brand-600);font-weight:700;" id="runTrackMeta">TRACK</div>
+            <h2 id="runTrackTitle" style="font-size:22px;margin:2px 0 0;">Exam</h2>
           </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="tag tag-accent" id="runTimer" style="font-family:var(--font-mono);font-size:13px;">00:00</span>
+            <button type="button" class="btn btn-outline btn-xs" id="btnAbortExam">Exit</button>
+            <button type="button" class="btn btn-emerald btn-xs" id="btnSubmitExam">Submit &amp; Grade →</button>
+          </div>
+        </div>
 
-          <h3 style="margin:0 0 14px;font-size:21px;">Domain Mastery Breakdown</h3>
-          <div id="resDomains" style="display:grid;gap:12px;margin-bottom:26px;"></div>
+        <div class="q-nav-grid" id="qNavGrid"></div>
 
-          <div style="background:linear-gradient(135deg,var(--navy-950),var(--navy-800));color:#fff;padding:26px;border-radius:14px;border:1px solid rgba(216,173,92,0.45);">
-            <span class="tag tag-dark">Recommended Next Step · 97% Direct Access</span>
-            <h3 id="ctaHead" style="margin:10px 0 6px;color:#fff;font-size:23px;">Ready to lock in 90%+ exam stamina across all 360 scenarios?</h3>
-            <p style="color:#CBD5E1;font-size:14.5px;margin:0 0 18px;">Upgrade directly with DeskSide Academy's verified coupon link — or deploy the zero-CDN SCORM 1.2 package for your whole engineering or finance team.</p>
-            <div class="btn-row">
-              <a id="ctaPrimary" class="btn btn-brass" href="#">Unlock Full Suite →</a>
-              <a id="ctaSecondary" class="btn btn-outline-light" href="guides.html">Download Free Cram Sheets</a>
-              <button class="btn btn-outline-light" type="button" onclick="resetDiag()">Try Another Track</button>
-            </div>
+        <div id="qStage" style="margin-top:10px;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevQ">← Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlagQ">⚑ Flag for Review</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-navy btn-sm hidden" id="btnCheckPractice">Check Answer Now</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnNextQ">Next Question →</button>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: SERVER-GRADED SCORE REPORT & CERTIFICATE -->
+  <section id="examResults" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+    <div class="container-narrow">
+      <div class="card" style="padding:28px;" id="resultsCard"></div>
     </div>
   </section>
 
   <div id="siteFooter"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
-      const D = window.DESKSIDE_DATA;
       const UI = window.DESKSIDE_UI;
+      const API = window.DESKSIDE_API;
+      const esc = UI.esc;
       UI.renderShell("diagnostic");
 
-      let simMode = "review"; // "review" | "timed"
-      let activeKey = null, track = null, idx = 0, answers = {}, revealed = {}, flagged = {};
-      let timerId = null, secondsLeft = 900;
+      let allTracks = [];
+      let session = null; // { attemptId, mode, track, questions, answers, flagged, checked, curIdx, startMs, timerInt }
 
-      document.getElementById("modeReviewBtn").addEventListener("click", function () {
-        simMode = "review";
-        this.classList.add("active");
-        document.getElementById("modeTimedBtn").classList.remove("active");
-      });
-      document.getElementById("modeTimedBtn").addEventListener("click", function () {
-        simMode = "timed";
-        this.classList.add("active");
-        document.getElementById("modeReviewBtn").classList.remove("active");
-      });
+      async function loadTracks() {
+        const res = await API.apiFetch("/api/exams/tracks");
+        allTracks = res.tracks || [];
+        const vendors = Array.from(new Set(allTracks.map((t) => t.vendor))).sort();
+        const vf = document.getElementById("vendorFilter");
+        vf.innerHTML = '<option value="all">All Vendors (' + allTracks.length + ' Tracks)</option>' +
+          vendors.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join("");
+        renderTracks();
 
-      // Render all 12 diagnostic track cards
-      const entries = Object.values(D.diagnostics);
-      document.getElementById("trackGrid").innerHTML = entries.map(t => {
-        const isLive = t.status === "LIVE";
-        const tagCls = isLive ? "tag-live" : (t.status === "VAULT READY" ? "" : "tag-navy");
-        return `
-          <article class="course-card ${isLive ? "live-highlight" : ""}">
-            <div class="course-thumb-wrap">
-              ${t.cover ? `<img class="course-thumb" src="${t.cover}" alt="${UI.esc(t.title)}" loading="lazy" />` : ""}
-              <span class="tag ${tagCls} course-thumb-badge">${UI.esc(t.status)}</span>
-              <span class="course-locale-badge">${t.questions.length} Qs Free</span>
-            </div>
-            <div class="course-body">
-              <div class="course-meta-top">
-                <span>${UI.esc(t.vendor)}</span>
-                <span>Scenario-Based · Per-Option Rationales</span>
-              </div>
-              <h3 class="course-title" style="font-size:17.5px;">${UI.esc(t.title)}</h3>
-              <p class="course-desc">${UI.esc(t.subtitle)}</p>
-              <button class="btn ${isLive ? "btn-brass" : "btn-navy"} btn-sm" type="button" onclick="startDiag('${t.key}')" style="width:100%;">Launch ${t.questions.length}-Q Simulator →</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      function stopTimer() {
-        if (timerId) { clearInterval(timerId); timerId = null; }
-      }
-
-      window.startDiag = function (key) {
-        if (!D.diagnostics[key]) return;
-        activeKey = key;
-        track = D.diagnostics[key];
-        idx = 0; answers = {}; revealed = {}; flagged = {};
-        stopTimer();
-        document.getElementById("pickerView").classList.add("hidden");
-        document.getElementById("resView").classList.add("hidden");
-        document.getElementById("quizView").classList.remove("hidden");
-        document.getElementById("qTrackBadge").textContent = track.vendor;
-
-        const tb = document.getElementById("timerBadge");
-        if (simMode === "timed") {
-          secondsLeft = track.questions.length * 75;
-          tb.classList.remove("hidden");
-          updateTimerDisplay();
-          timerId = setInterval(function () {
-            secondsLeft--;
-            updateTimerDisplay();
-            if (secondsLeft <= 0) {
-              stopTimer();
-              UI.showToast("Time expired — scoring your exam now!");
-              window.finish();
-            }
-          }, 1000);
-        } else {
-          tb.classList.add("hidden");
+        // Auto-highlight track from query param if provided
+        const qs = new URLSearchParams(location.search);
+        const initTrack = qs.get("track");
+        if (initTrack && allTracks.some((t) => t.slug === initTrack)) {
+          document.getElementById("trackSearch").value = initTrack.replace(/-/g, " ");
+          renderTracks();
         }
-        renderQ();
-        window.scrollTo({ top: 180, behavior: "smooth" });
-      };
-
-      function updateTimerDisplay() {
-        const m = Math.floor(Math.max(0, secondsLeft) / 60);
-        const s = Math.max(0, secondsLeft) % 60;
-        document.getElementById("timerBadge").textContent = "⏱ " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       }
 
-      window.resetDiag = function () {
-        stopTimer();
-        document.getElementById("quizView").classList.add("hidden");
-        document.getElementById("resView").classList.add("hidden");
-        document.getElementById("pickerView").classList.remove("hidden");
-      };
-
-      window.jumpQ = function (n) { idx = n; renderQ(); };
-      window.toggleFlag = function () { flagged[idx] = !flagged[idx]; renderQ(); };
-
-      function renderQ() {
-        const qs = track.questions, q = qs[idx];
-        document.getElementById("qNum").textContent = `Question ${idx + 1} / ${qs.length}`;
-        document.getElementById("qDom").textContent = q.domain;
-        document.getElementById("qStem").textContent = q.stem;
-        document.getElementById("flagBtn").textContent = flagged[idx] ? "⚑ Flagged" : "⚑ Flag";
-
-        document.getElementById("qNavGrid").innerHTML = qs.map((_, i) => {
-          let cls = "q-pill";
-          if (i === idx) cls += " cur";
-          else if (answers[i]) cls += " ans";
-          if (flagged[i]) cls += " flg";
-          return `<button type="button" class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
-        }).join("");
-
-        const picked = answers[idx];
-        const rev = !!revealed[idx];
-        document.getElementById("qOpts").innerHTML = q.options.map((o, oi) => {
-          const n = oi + 1;
-          let cls = "diag-opt";
-          if (picked === n) cls += " picked";
-          if (rev) {
-            if (n === q.correct) cls += " ok";
-            else if (picked === n) cls += " bad";
-          }
-          return `<div class="${cls}" onclick="pick(${n})">
-            <div class="opt-letter">${String.fromCharCode(65 + oi)}</div>
-            <div style="flex:1;">
-              <div>${UI.esc(o.text)}</div>
-              ${rev && o.exp ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.14);font-size:13px;color:#334155;">${n === q.correct ? "<strong style='color:var(--emerald-600);'>✓ Correct:</strong> " : "<strong style='color:var(--red-600);'>✗ Distractor:</strong> "}${UI.esc(o.exp)}</div>` : ""}
-            </div>
-          </div>`;
-        }).join("");
-
-        const ov = document.getElementById("qOverall");
-        if (rev && q.overall) {
-          ov.innerHTML = `<strong>Architectural Takeaway:</strong> ${UI.esc(q.overall)}`;
-          ov.classList.remove("hidden");
-        } else {
-          ov.classList.add("hidden");
-        }
-
-        document.getElementById("prevBtn").disabled = idx === 0;
-        const canCheck = simMode === "review" && !rev;
-        document.getElementById("checkBtn").classList.toggle("hidden", !canCheck);
-        document.getElementById("nextBtn").classList.toggle("hidden", idx === qs.length - 1);
-      }
-
-      window.pick = function (n) {
-        if (revealed[idx] && simMode === "review") return;
-        answers[idx] = n;
-        renderQ();
-      };
-      window.reveal = function () {
-        if (!answers[idx]) { UI.showToast("Select an answer option first."); return; }
-        revealed[idx] = true;
-        renderQ();
-      };
-      window.step = function (d) {
-        idx = Math.max(0, Math.min(track.questions.length - 1, idx + d));
-        renderQ();
-      };
-      window.reviewAnswers = function () {
-        track.questions.forEach((_, i) => { revealed[i] = true; });
-        idx = 0;
-        document.getElementById("resView").classList.add("hidden");
-        document.getElementById("quizView").classList.remove("hidden");
-        renderQ();
-      };
-
-      window.finish = function () {
-        stopTimer();
-        const qs = track.questions;
-        let right = 0;
-        const dom = {};
-        qs.forEach((q, i) => {
-          if (!dom[q.domain]) dom[q.domain] = { r: 0, t: 0 };
-          dom[q.domain].t++;
-          if (answers[i] === q.correct) { right++; dom[q.domain].r++; }
+      function renderTracks() {
+        const q = document.getElementById("trackSearch").value.trim().toLowerCase();
+        const v = document.getElementById("vendorFilter").value;
+        const filtered = allTracks.filter((t) => {
+          if (v !== "all" && t.vendor !== v) return false;
+          if (q && !(t.title.toLowerCase().includes(q) || t.exam_code.toLowerCase().includes(q) || t.vendor.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, "-")))) return false;
+          return true;
         });
-        const pct = Math.round((right / qs.length) * 100);
-        document.getElementById("quizView").classList.add("hidden");
-        document.getElementById("resView").classList.remove("hidden");
-        document.getElementById("resTrackLabel").textContent = track.title + " · Diagnostic Complete";
-        document.getElementById("resScore").textContent = pct + "%";
-        document.getElementById("resScore").style.color = pct >= 75 ? "var(--emerald-600)" : (pct >= 55 ? "var(--amber-600)" : "var(--red-600)");
-        document.getElementById("resMsg").textContent = pct >= 75
-          ? `Strong Pass Signal (${right}/${qs.length}) — Lock in full 60-question timed exam stamina across all 6 full mocks.`
-          : `Gap Domains Identified (${right}/${qs.length}) — Review every distractor rationale and drill weak domains before exam day.`;
 
-        document.getElementById("resDomains").innerHTML = Object.entries(dom).map(([k, v]) => {
-          const dp = Math.round((v.r / v.t) * 100);
-          const color = dp >= 75 ? "var(--emerald-500)" : (dp >= 50 ? "var(--amber-600)" : "var(--red-600)");
-          return `
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:14px;">
-                <span style="font-weight:700;color:var(--navy-900);">${UI.esc(k)}</span>
-                <strong style="color:${color};">${v.r}/${v.t} (${dp}%)</strong>
-              </div>
-              <div class="domain-bar-track"><div class="domain-bar-fill" style="width:${dp}%;background:${color};"></div></div>
-            </div>
-          `;
+        const host = document.getElementById("tracksGrid");
+        host.innerHTML = filtered.map((t) => {
+          const scoreBadge = t.best_score != null
+            ? '<span class="tag ' + (t.best_score >= t.pass_score ? "tag-live" : "tag-accent") + '">Best: ' + t.best_score + '%</span>'
+            : '<span class="tag">' + t.question_count + ' D1 Qs</span>';
+          const dueBadge = t.due_reviews > 0 ? '<span class="tag" style="background:#FEF3C7;color:#92400E;">' + t.due_reviews + ' SM-2 Due</span>' : "";
+          return (
+            '<div class="card" style="padding:20px;">' +
+            '  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '    <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--brand-600);">' + esc(t.vendor + " · " + t.exam_code) + '</span>' +
+            '    <div style="display:flex;gap:5px;">' + scoreBadge + dueBadge + '</div>' +
+            '  </div>' +
+            '  <h3 style="font-size:17px;margin:0 0 8px;line-height:1.3;">' + esc(t.title) + '</h3>' +
+            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:14px;">Pass Bar: ' + t.pass_score + '% · Time: ' + t.time_limit_min + 'm · ' + esc(t.category) + '</div>' +
+            '  <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;">' +
+            '    <button type="button" class="btn btn-primary btn-xs" style="flex:1;" data-start-track="' + esc(t.slug) + '">Start Exam →</button>' +
+            '    <a class="btn btn-outline btn-xs" href="go/' + encodeURIComponent(t.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">6-Exam Pack</a>' +
+            '  </div>' +
+            '</div>'
+          );
+        }).join("") || '<div class="card" style="grid-column:1/-1;text-align:center;">No matching certification tracks.</div>';
+
+        host.querySelectorAll("[data-start-track]").forEach((btn) => {
+          btn.addEventListener("click", () => startExam(btn.getAttribute("data-start-track")));
+        });
+      }
+
+      async function startExam(trackSlug) {
+        const mode = document.getElementById("cfgMode").value;
+        const count = Number(document.getElementById("cfgCount").value || 20);
+        try {
+          UI.showToast("Drawing randomized exam from Cloudflare D1...");
+          const data = await API.apiFetch("/api/exams/start", {
+            method: "POST",
+            body: { trackSlug, mode, count },
+          });
+          session = {
+            attemptId: data.attemptId,
+            mode: data.mode,
+            track: data.track,
+            questions: data.questions,
+            answers: {},
+            flagged: new Set(),
+            checked: {},
+            curIdx: 0,
+            startMs: Date.now(),
+            limitSec: Math.round((data.track.time_limit_min || 90) * 60 * (data.questions.length / 60)),
+            timerInt: null,
+          };
+          document.getElementById("examLobby").classList.add("hidden");
+          document.getElementById("examResults").classList.add("hidden");
+          document.getElementById("examActive").classList.remove("hidden");
+          document.getElementById("runTrackMeta").textContent = "// " + data.track.vendor + " · " + data.track.exam_code + " · " + mode.toUpperCase() + " MODE";
+          document.getElementById("runTrackTitle").textContent = data.track.title;
+          document.getElementById("btnCheckPractice").classList.toggle("hidden", mode === "proctored");
+
+          clearInterval(session.timerInt);
+          const tick = () => {
+            const elapsed = Math.floor((Date.now() - session.startMs) / 1000);
+            const rem = Math.max(0, session.limitSec - elapsed);
+            const m = Math.floor(rem / 60), s = rem % 60;
+            document.getElementById("runTimer").textContent = (mode === "proctored" ? "⏱ " : "Elapsed ") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+          };
+          tick();
+          session.timerInt = setInterval(tick, 1000);
+          renderActiveQuestion();
+        } catch (ex) {
+          UI.showToast("Failed to start exam: " + ex.message);
+        }
+      }
+
+      function renderActiveQuestion() {
+        if (!session) return;
+        const q = session.questions[session.curIdx];
+        // Question nav grid
+        const nav = document.getElementById("qNavGrid");
+        nav.innerHTML = session.questions.map((item, i) => {
+          const ans = session.answers[item.id];
+          const hasAns = Array.isArray(ans) ? ans.length > 0 : ans != null;
+          const cls = ["q-pill"];
+          if (i === session.curIdx) cls.push("cur");
+          else if (hasAns) cls.push("ans");
+          if (session.flagged.has(item.id)) cls.push("flg");
+          return '<button type="button" class="' + cls.join(" ") + '" data-qidx="' + i + '">' + (i + 1) + "</button>";
+        }).join("");
+        nav.querySelectorAll("[data-qidx]").forEach((b) => b.addEventListener("click", () => { session.curIdx = Number(b.getAttribute("data-qidx")); renderActiveQuestion(); }));
+
+        const picked = session.answers[q.id] || [];
+        const chk = session.checked[q.id];
+
+        const optsHtml = q.options.map((opt, idx) => {
+          const isPicked = picked.includes(idx);
+          let cls = "diag-opt";
+          if (chk) {
+            if (chk.correctIndices.includes(idx)) cls += " ok";
+            else if (isPicked) cls += " bad";
+          } else if (isPicked) {
+            cls += " picked";
+          }
+          return (
+            '<div class="' + cls + '" data-optidx="' + idx + '">' +
+            '  <span class="opt-letter">' + String.fromCharCode(65 + idx) + '</span>' +
+            '  <div style="font-size:14.5px;color:var(--ink-900);line-height:1.5;">' + esc(opt) + '</div>' +
+            '</div>'
+          );
         }).join("");
 
-        const btn = document.getElementById("ctaPrimary");
-        btn.textContent = track.ctaLabel + " →";
-        btn.href = track.ctaUrl;
-        if (track.ctaUrl.startsWith("go/")) {
-          btn.target = "_blank";
-          btn.rel = "noopener";
-          btn.removeAttribute("data-waitlist");
-        } else if (track.ctaUrl.includes("#full-catalog")) {
-          btn.removeAttribute("target");
-          btn.setAttribute("data-waitlist", track.title);
-        } else {
-          btn.removeAttribute("target");
-          btn.removeAttribute("data-waitlist");
-        }
+        document.getElementById("qStage").innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '  <span class="tag tag-accent">Question ' + (session.curIdx + 1) + ' of ' + session.questions.length + '</span>' +
+          '  <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);">Domain: ' + esc(q.domain) + (q.is_multi ? " · SELECT MULTIPLE" : "") + '</span>' +
+          '</div>' +
+          '<p style="font-size:16px;font-weight:700;color:var(--ink-950);line-height:1.55;margin:0 0 16px;">' + esc(q.question) + '</p>' +
+          optsHtml +
+          (chk
+            ? '<div style="margin-top:14px;padding:15px 18px;border-radius:10px;background:' + (chk.isCorrect ? "#ECFDF5;border:1px solid #10B981;color:#065F46;" : "#FEF2F2;border:1px solid #EF4444;color:#991B1B;") + 'font-size:13.5px;line-height:1.6;">' +
+              '<strong>' + (chk.isCorrect ? "✓ Correct!" : "✗ Incorrect — Correct Answer: " + chk.correctIndices.map((i) => String.fromCharCode(65 + i)).join(", ")) + '</strong><br />' +
+              esc(chk.explanation) + '</div>'
+            : "");
 
-        const shareText = `I just scored ${pct}% (${right}/${qs.length}) on the free ${track.title} scenario diagnostic by DeskSide Academy! Test your readiness here: https://gironagency.com/diagnostic.html?track=${track.key}`;
-        document.getElementById("shareScoreBtn").onclick = function () {
-          UI.copyText(shareText, "Shareable score copied");
-        };
-      };
+        document.getElementById("qStage").querySelectorAll("[data-optidx]").forEach((el) => {
+          el.addEventListener("click", () => {
+            if (session.checked[q.id]) return;
+            const idx = Number(el.getAttribute("data-optidx"));
+            if (q.is_multi) {
+              const cur = new Set(session.answers[q.id] || []);
+              if (cur.has(idx)) cur.delete(idx); else cur.add(idx);
+              session.answers[q.id] = Array.from(cur).sort((a, b) => a - b);
+            } else {
+              session.answers[q.id] = [idx];
+            }
+            renderActiveQuestion();
+          });
+        });
 
-      // Deep-link support (?track=ccar-f etc.)
-      const params = new URLSearchParams(window.location.search);
-      const qTrack = params.get("track");
-      if (qTrack && D.diagnostics[qTrack]) {
-        window.startDiag(qTrack);
+        document.getElementById("btnPrevQ").disabled = session.curIdx === 0;
+        document.getElementById("btnNextQ").textContent = session.curIdx >= session.questions.length - 1 ? "Review & Submit →" : "Next Question →";
       }
+
+      async function checkPracticeQuestion() {
+        if (!session) return;
+        const q = session.questions[session.curIdx];
+        const sel = session.answers[q.id] || [];
+        if (!sel.length) { UI.showToast("Select an answer option first."); return; }
+        const res = await API.apiFetch("/api/exams/check-question", {
+          method: "POST",
+          body: { questionId: q.id, selected: sel },
+        });
+        session.checked[q.id] = res;
+        renderActiveQuestion();
+      }
+
+      async function submitExam() {
+        if (!session) return;
+        clearInterval(session.timerInt);
+        const durationSec = Math.floor((Date.now() - session.startMs) / 1000);
+        try {
+          const res = await API.apiFetch("/api/exams/submit", {
+            method: "POST",
+            body: { attemptId: session.attemptId, answers: session.answers, durationSec },
+          });
+          document.getElementById("examActive").classList.add("hidden");
+          document.getElementById("examResults").classList.remove("hidden");
+          renderResults(res);
+          API.refreshUser();
+        } catch (ex) {
+          UI.showToast("Grading failed: " + ex.message);
+        }
+      }
+
+      function renderResults(res) {
+        const host = document.getElementById("resultsCard");
+        const certBanner = res.issuedCert
+          ? '<div style="margin:18px 0;padding:18px 20px;border-radius:12px;background:#ECFDF5;border:2px solid #10B981;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">' +
+            '  <div><div style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:#047857;">✓ CRYPTOGRAPHIC CERTIFICATE ISSUED &amp; SIGNED IN CLOUDFLARE D1</div>' +
+            '  <div style="font-size:18px;font-weight:800;color:#064E3B;">Credential ID: ' + esc(res.issuedCert.cert_id) + '</div></div>' +
+            '  <a class="btn btn-emerald btn-sm" href="verify.html?id=' + encodeURIComponent(res.issuedCert.cert_id) + '">View &amp; Print Verified Certificate →</a>' +
+            '</div>'
+          : (!API.getUser() && res.passed
+            ? '<div style="margin:16px 0;padding:14px 16px;border-radius:10px;background:#EFF6FF;border:1px solid #93C5FD;font-size:13.5px;"><strong>You passed!</strong> Sign in or launch the Demo Workspace before your next attempt to automatically mint cryptographically verified Certificates &amp; sync SM-2 review queues.</div>'
+            : "");
+
+        const reviewHtml = (res.review || []).map((r, i) =>
+          '<details class="faq-item" style="margin-bottom:8px;">' +
+          '  <summary style="font-size:14px;">' +
+          '    <span><strong style="color:' + (r.isCorrect ? "#047857" : "#DC2626") + ';margin-right:8px;">' + (r.isCorrect ? "✓ PASS" : "✗ MISS") + '</strong> Q' + (i + 1) + ': ' + esc(r.question.slice(0, 120)) + (r.question.length > 120 ? "..." : "") + '</span>' +
+          '  </summary>' +
+          '  <div class="faq-body">' +
+          '    <p style="margin:0 0 8px;font-weight:700;color:var(--ink-950);">' + esc(r.question) + '</p>' +
+          '    <div style="font-family:var(--font-mono);font-size:12px;margin-bottom:8px;">Your Answer: <strong>' + (r.selected.length ? r.selected.map((x) => String.fromCharCode(65 + x)).join(", ") : "Unanswered") + '</strong> · Correct: <strong style="color:#047857;">' + r.correctIndices.map((x) => String.fromCharCode(65 + x)).join(", ") + '</strong> · Domain: ' + esc(r.domain) + '</div>' +
+          '    <p style="margin:0;color:var(--ink-700);">' + esc(r.explanation) + '</p>' +
+          '  </div>' +
+          '</details>'
+        ).join("");
+
+        host.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;">' +
+          '  <div>' +
+          '    <span class="tag ' + (res.passed ? "tag-live" : "tag-accent") + '">' + (res.passed ? "PASSED OFFICIAL CUT-SCORE" : "NEEDS REINFORCEMENT — QUEUED IN SM-2") + '</span>' +
+          '    <h2 style="font-size:28px;margin:8px 0 2px;">' + esc(res.track?.title || "Exam Complete") + '</h2>' +
+          '  </div>' +
+          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '    <button type="button" class="btn btn-outline btn-sm" id="btnBackLobby">← All 26 Tracks</button>' +
+          '    <a class="btn btn-primary btn-sm" href="go/' + encodeURIComponent(res.track?.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Unlock Full 6-Exam Pack ($9.99) →</a>' +
+          '  </div>' +
+          '</div>' +
+          '<div class="metric-strip-4">' +
+          '  <div class="metric-tile"><div class="m-lbl">Score</div><div class="m-val" style="color:' + (res.passed ? "#047857" : "#DC2626") + ';">' + res.scorePct + '%</div></div>' +
+          '  <div class="metric-tile"><div class="m-lbl">Pass Threshold</div><div class="m-val">' + res.passThreshold + '%</div></div>' +
+          '  <div class="metric-tile"><div class="m-lbl">Correct</div><div class="m-val">' + res.correctCount + '/' + res.totalQuestions + '</div></div>' +
+          '  <div class="metric-tile"><div class="m-lbl">Status</div><div class="m-val">' + (res.passed ? "PASS ✓" : "STUDY") + '</div></div>' +
+          '</div>' +
+          certBanner +
+          '<div id="resDomainChart" class="chart-box" style="height:260px;margin-bottom:20px;"></div>' +
+          '<h3 style="margin:0 0 12px;">Complete Question-by-Question Rationale Review</h3>' +
+          reviewHtml;
+
+        document.getElementById("btnBackLobby").addEventListener("click", () => {
+          document.getElementById("examResults").classList.add("hidden");
+          document.getElementById("examLobby").classList.remove("hidden");
+          loadTracks();
+        });
+
+        const domains = res.domainBreakdown || [];
+        const ch = window.echarts.init(document.getElementById("resDomainChart"));
+        ch.setOption({
+          tooltip: { trigger: "axis" },
+          grid: { left: 180, right: 28, top: 18, bottom: 26 },
+          xAxis: { type: "value", max: 100, name: "%" },
+          yAxis: { type: "category", data: domains.map((d) => d.domain.slice(0, 28)) },
+          series: [{
+            type: "bar",
+            data: domains.map((d) => ({ value: d.pct, itemStyle: { color: d.pct >= res.passThreshold ? "#10B981" : "#EF4444" } })),
+          }],
+        });
+      }
+
+      document.getElementById("trackSearch").addEventListener("input", renderTracks);
+      document.getElementById("vendorFilter").addEventListener("change", renderTracks);
+      document.getElementById("btnPrevQ").addEventListener("click", () => { if (session && session.curIdx > 0) { session.curIdx--; renderActiveQuestion(); } });
+      document.getElementById("btnNextQ").addEventListener("click", () => {
+        if (!session) return;
+        if (session.curIdx >= session.questions.length - 1) submitExam();
+        else { session.curIdx++; renderActiveQuestion(); }
+      });
+      document.getElementById("btnFlagQ").addEventListener("click", () => {
+        if (!session) return;
+        const id = session.questions[session.curIdx].id;
+        if (session.flagged.has(id)) session.flagged.delete(id); else session.flagged.add(id);
+        renderActiveQuestion();
+      });
+      document.getElementById("btnCheckPractice").addEventListener("click", checkPracticeQuestion);
+      document.getElementById("btnSubmitExam").addEventListener("click", submitExam);
+      document.getElementById("btnAbortExam").addEventListener("click", () => {
+        if (session) clearInterval(session.timerInt);
+        session = null;
+        document.getElementById("examActive").classList.add("hidden");
+        document.getElementById("examLobby").classList.remove("hidden");
+      });
+
+      API.onAuthChange(() => loadTracks());
+      loadTracks();
     })();
   </script>
 </body>

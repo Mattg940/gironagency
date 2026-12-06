@@ -1,0 +1,1463 @@
+{
+  "total": 93,
+  "tracks": [
+    {
+      "slug": "claude-architect",
+      "name": "Claude Certified Architect Labs",
+      "count": 12,
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "slug": "python-bootcamp",
+      "name": "100 Days Python & Agentic Bootcamp",
+      "count": 51,
+      "languages": [
+        "python"
+      ]
+    },
+    {
+      "slug": "polyglot-bootcamp",
+      "name": "Polyglot Python / JS / SQL Bootcamp",
+      "count": 30,
+      "languages": [
+        "python",
+        "javascript",
+        "sql"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab_01_bounded_stop_reason_loop",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 01 \u2014 Bounded `stop_reason` Agent Loop",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_02_tool_error_recovery",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 02 \u2014 Actionable Tool Error Recovery & Duplicate-Failure Circuit Breaker",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_03_hub_and_spoke_coordinator",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 03 \u2014 Hub-and-Spoke Multi-Agent Coordinator",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_04_isolated_subagent_handoff",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 04 \u2014 Isolated Subagent Handoff & Context Firewall",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_05_pretooluse_security_hook",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 05 \u2014 Deterministic `PreToolUse` Security Hook",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_06_headless_ci_pipeline_parser",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 06 \u2014 Headless CI/CD Pipeline Output Parser & Severity Gate",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_07_strict_json_schema_validator",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 07 \u2014 Strict JSON Schema Validator & Truncation Guard",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_08_prompt_injection_guard",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 08 \u2014 Indirect Prompt Injection Defense-in-Depth Guard",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_09_ambiguity_free_tool_schema",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 09 \u2014 Ambiguity-Free Tool Schema & Ergonomics Linter",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_10_mcp_parameter_validator",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 10 \u2014 Multi-Tenant MCP Parameter Validator & OAuth 2.1 Scope Guard",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_11_prompt_cache_breakpoint_optimizer",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 11 \u2014 Prompt Cache Breakpoint Optimizer & TTL FinOps Calculator",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "lab_12_context_compaction_policy",
+      "track_slug": "claude-architect",
+      "track_name": "Claude Certified Architect (12 Labs)",
+      "course_slug": "claude-architect",
+      "language": "javascript",
+      "difficulty": "Architect",
+      "minutes": 15,
+      "title": "Lab 12 \u2014 Context Compaction & Hygiene Policy Engine",
+      "concepts": [
+        "Claude API",
+        "Agentic Loop",
+        "MCP / Security"
+      ]
+    },
+    {
+      "id": "py49_ex_041_sqlite_fts_document_store",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 041: SQLite 3 FTS5 Full-Text Search Document Store",
+      "concepts": [
+        "sqlite3",
+        "FTS5",
+        "parameterized SQL",
+        "bm25 ranking"
+      ]
+    },
+    {
+      "id": "py49_ex_042_schema_coercion_engine",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 042: Typed Schema Validator & Coercer (Pydantic Mental Model)",
+      "concepts": [
+        "schema validation",
+        "type coercion",
+        "structured errors",
+        "dataclasses"
+      ]
+    },
+    {
+      "id": "py49_ex_043_paginated_api_harvester",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 043: Cursor-Paginated API Harvester With Deduplication",
+      "concepts": [
+        "cursor pagination",
+        "cycle guard",
+        "deduplication",
+        "idempotency"
+      ]
+    },
+    {
+      "id": "py49_ex_044_mini_asgi_router",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 044: FastAPI-Style Path-Parameter HTTP Router",
+      "concepts": [
+        "URL routing",
+        "decorators",
+        "regex path params",
+        "HTTP 404/405"
+      ]
+    },
+    {
+      "id": "py49_ex_045_hmac_signed_token_auth",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 045: Constant-Time HMAC-SHA256 Signed Bearer Tokens",
+      "concepts": [
+        "hmac",
+        "hashlib.sha256",
+        "hmac.compare_digest",
+        "base64url"
+      ]
+    },
+    {
+      "id": "py49_ex_047_columnar_window_analytics",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 047: Columnar GroupBy & Running-Sum Window Analytics",
+      "concepts": [
+        "group by",
+        "window functions",
+        "running total",
+        "rank"
+      ]
+    },
+    {
+      "id": "py49_ex_048_ast_code_quality_auditor",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 048: AST Static Analyzer & Unified Diff Generator",
+      "concepts": [
+        "ast.parse",
+        "ast.walk",
+        "difflib.unified_diff",
+        "static analysis"
+      ]
+    },
+    {
+      "id": "py49_ex_051_parse_agents_md_rules",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 051: AGENTS.md / CLAUDE.md Instruction Rule Extractor",
+      "concepts": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "markdown parsing",
+        "agent governance"
+      ]
+    },
+    {
+      "id": "py49_ex_052_validate_skill_frontmatter",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 052: Agent SKILL.md YAML Frontmatter Validator",
+      "concepts": [
+        "SKILL.md",
+        "frontmatter parsing",
+        "naming rules",
+        "validation"
+      ]
+    },
+    {
+      "id": "py49_ex_053_spec_contract_verifier",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 053: Spec-Driven TDD Red-Green Loop Evaluator",
+      "concepts": [
+        "TDD",
+        "red-green verification",
+        "agent feedback loop"
+      ]
+    },
+    {
+      "id": "py49_ex_054_ast_repo_context_packer",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 054: Token-Budgeted AST Repo Map & Context Packer",
+      "concepts": [
+        "ast",
+        "repo map",
+        "context window budgeting",
+        "token estimation"
+      ]
+    },
+    {
+      "id": "py49_ex_055_safe_patch_applier",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 055: Exact-Match Multi-Edit Patch Applier With Atomic Rollback",
+      "concepts": [
+        "atomic edits",
+        "exact match patching",
+        "rollback",
+        "difflib"
+      ]
+    },
+    {
+      "id": "py49_ex_056_agent_hook_gatekeeper",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 056: Pre-Edit & Pre-Commit Coding-Agent Hook Gatekeeper",
+      "concepts": [
+        "agent hooks",
+        "secret detection",
+        "protected paths",
+        "policy enforcement"
+      ]
+    },
+    {
+      "id": "py49_ex_057_ai_code_security_scanner",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 057: AST Security Scanner for AI-Generated Python Code",
+      "concepts": [
+        "AST security",
+        "OWASP",
+        "command injection",
+        "unsafe deserialization"
+      ]
+    },
+    {
+      "id": "py49_ex_058_complexity_hotspot_detector",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 058: Cyclomatic Complexity Detector (Anti-Vibe-Coding Debt)",
+      "concepts": [
+        "cyclomatic complexity",
+        "AST",
+        "code maintainability"
+      ]
+    },
+    {
+      "id": "py49_ex_059_pr_diff_risk_scorer",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 059: Automated Agent PR Diff Risk Scorer",
+      "concepts": [
+        "diff analysis",
+        "risk scoring",
+        "PR triage"
+      ]
+    },
+    {
+      "id": "py49_ex_061_core_agent_execution_loop",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 061: Deterministic ReAct Tool-Calling Agent Loop",
+      "concepts": [
+        "agent loop",
+        "tool calling",
+        "stop_reason",
+        "max_steps guard"
+      ]
+    },
+    {
+      "id": "py49_ex_063_typed_tool_dispatcher",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 063: Self-Healing Tool Registry & Argument Repair",
+      "concepts": [
+        "tool registry",
+        "argument repair",
+        "JSON decoding",
+        "error contracts"
+      ]
+    },
+    {
+      "id": "py49_ex_064_structured_output_enforcer",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 064: Structured JSON Output Validator With Automatic Retry",
+      "concepts": [
+        "structured outputs",
+        "JSON extraction",
+        "validation retries"
+      ]
+    },
+    {
+      "id": "py49_ex_065_context_window_compactor",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 065: Token-Aware Sliding Window & Context Compactor",
+      "concepts": [
+        "context compaction",
+        "token estimation",
+        "sliding window",
+        "system prompt pinning"
+      ]
+    },
+    {
+      "id": "py49_ex_067_sse_tool_call_assembler",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 067: Streaming SSE Event Parser & Tool-Call Delta Assembler",
+      "concepts": [
+        "SSE streaming",
+        "delta assembly",
+        "incremental JSON",
+        "LLM APIs"
+      ]
+    },
+    {
+      "id": "py49_ex_068_multi_provider_model_router",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 068: Provider-Agnostic Model Router & Automatic Fallback Chain",
+      "concepts": [
+        "model routing",
+        "failover",
+        "provider abstraction",
+        "telemetry"
+      ]
+    },
+    {
+      "id": "py49_ex_069_agent_budget_circuit_breaker",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 069: Token Cost Accounting & Runaway-Loop Circuit Breaker",
+      "concepts": [
+        "cost accounting",
+        "circuit breaker",
+        "loop detection",
+        "Decimal"
+      ]
+    },
+    {
+      "id": "py49_ex_071_mcp_jsonrpc_framer",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 071: MCP 2026 JSON-RPC 2.0 STDIO Framer (Zero stdout Pollution)",
+      "concepts": [
+        "MCP",
+        "JSON-RPC 2.0",
+        "STDIO framing",
+        "error codes"
+      ]
+    },
+    {
+      "id": "py49_ex_073_mcp_resources_prompts_router",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 073: MCP Resources (URI Templates) & Prompt Registry",
+      "concepts": [
+        "MCP resources",
+        "URI templates",
+        "MCP prompts"
+      ]
+    },
+    {
+      "id": "py49_ex_074_mcp_client_tool_aggregator",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 074: Multi-Server MCP Client & Namespaced Tool Aggregator",
+      "concepts": [
+        "MCP client",
+        "tool namespacing",
+        "multi-server routing"
+      ]
+    },
+    {
+      "id": "py49_ex_075_markdown_aware_chunker",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 075: Heading-Aware Markdown Document Chunker for RAG",
+      "concepts": [
+        "RAG chunking",
+        "markdown structure",
+        "overlap windows",
+        "metadata"
+      ]
+    },
+    {
+      "id": "py49_ex_076_bm25_lexical_retriever",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 076: Pure-Python BM25 Lexical Search Engine From Scratch",
+      "concepts": [
+        "BM25",
+        "IDF",
+        "tokenization",
+        "information retrieval"
+      ]
+    },
+    {
+      "id": "py49_ex_077_vector_index_cosine_search",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 077: In-Memory Dense Vector Store With Cosine Similarity & Metadata Filter",
+      "concepts": [
+        "cosine similarity",
+        "vector search",
+        "metadata filtering"
+      ]
+    },
+    {
+      "id": "py49_ex_078_hybrid_rrf_citation_ranker",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 078: Hybrid Reciprocal Rank Fusion (RRF) & Citation Formatter",
+      "concepts": [
+        "Reciprocal Rank Fusion",
+        "hybrid RAG",
+        "citations"
+      ]
+    },
+    {
+      "id": "py49_ex_079_agentic_rag_verifier",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 079: Grounded Citation Verifier & Abstention Gate (Anti-Hallucination)",
+      "concepts": [
+        "citation grounding",
+        "hallucination detection",
+        "abstention"
+      ]
+    },
+    {
+      "id": "py49_ex_081_stateful_graph_runner",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 081: Stateful Cyclic Agent Graph Engine (LangGraph / Pydantic Graph Pattern)",
+      "concepts": [
+        "stateful graph",
+        "conditional edges",
+        "LangGraph pattern",
+        "cycle guard"
+      ]
+    },
+    {
+      "id": "py49_ex_082_checkpoint_interrupt_resume",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 082: Durable Checkpointing & Human-in-the-Loop Interrupt/Resume",
+      "concepts": [
+        "checkpointing",
+        "human-in-the-loop",
+        "interrupt/resume",
+        "serialization"
+      ]
+    },
+    {
+      "id": "py49_ex_083_supervisor_handoff_router",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 083: Multi-Agent Supervisor & Specialist Handoff Router",
+      "concepts": [
+        "handoffs",
+        "supervisor-worker",
+        "multi-agent routing",
+        "cycle guard"
+      ]
+    },
+    {
+      "id": "py49_ex_086_sandboxed_workspace_guard",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 086: Workspace-Rooted Path Jail & Command Allowlist Sandbox",
+      "concepts": [
+        "path traversal prevention",
+        "Path.is_relative_to",
+        "command allowlist"
+      ]
+    },
+    {
+      "id": "py49_ex_088_agent_span_tracer",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 088: OpenTelemetry-Style Agent Span Tracer & p95 Latency Telemetry",
+      "concepts": [
+        "distributed tracing",
+        "contextmanager",
+        "nested spans",
+        "latency"
+      ]
+    },
+    {
+      "id": "py49_ex_089_golden_dataset_ci_gate",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 089: Prompt Regression & Golden-Dataset CI Release Gate",
+      "concepts": [
+        "golden dataset",
+        "regression detection",
+        "CI gate"
+      ]
+    },
+    {
+      "id": "py49_ex_092_durable_dlq_task_queue",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 092: Idempotent Task Queue With Retries & Dead-Letter Queue (DLQ)",
+      "concepts": [
+        "idempotency",
+        "dead-letter queue",
+        "retry semantics",
+        "deque"
+      ]
+    },
+    {
+      "id": "py49_ex_093_token_bucket_rate_governor",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 093: Multi-Tenant Token-Bucket Rate Limiter",
+      "concepts": [
+        "token bucket",
+        "rate limiting",
+        "multi-tenancy",
+        "injectable clock"
+      ]
+    },
+    {
+      "id": "py49_ex_094_incident_triage_agent",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 094: Automated Production Incident Triage & Runbook Matcher",
+      "concepts": [
+        "incident triage",
+        "severity scoring",
+        "runbook matching"
+      ]
+    },
+    {
+      "id": "py49_ex_096_ab_eval_comparator",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 096: A/B Prompt & Model Leaderboard Statistical Comparator",
+      "concepts": [
+        "A/B evals",
+        "Pareto ranking",
+        "cost per success",
+        "statistics"
+      ]
+    },
+    {
+      "id": "py49_ex_101_code_mode_sandbox_executor",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 18,
+      "title": "Day 101: Code Mode Agent Sandbox Executor (Pydantic Monty Pattern)",
+      "concepts": [
+        "Code Mode",
+        "Monty sandbox pattern",
+        "AST allowlist",
+        "restricted exec"
+      ]
+    },
+    {
+      "id": "py49_ex_102_mcp2_stateless_http_router",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 102: MCP 2.0 (2026-07-28) Stateless Streamable HTTP Header Router",
+      "concepts": [
+        "MCP 2.0",
+        "Streamable HTTP",
+        "Mcp-Method",
+        "Mcp-Name"
+      ]
+    },
+    {
+      "id": "py49_ex_103_mcp2_elicitation_task_engine",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 103: MCP 2.0 Elicitation (Form Mode) & Long-Running Tasks Engine",
+      "concepts": [
+        "MCP Elicitation",
+        "accept/decline/cancel",
+        "MCP Tasks",
+        "state transitions"
+      ]
+    },
+    {
+      "id": "py49_ex_104_a2a_agent_card_delegator",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 104: Agent-to-Agent (A2A) Protocol Agent Card Discovery & Delegation",
+      "concepts": [
+        "A2A protocol",
+        "Agent Card",
+        "skill discovery",
+        "cross-agent delegation"
+      ]
+    },
+    {
+      "id": "py49_ex_105_property_based_fuzzer_engine",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 18,
+      "title": "Day 105: Hypothesis-Style Property-Based Testing & Counterexample Shrinker",
+      "concepts": [
+        "property-based testing",
+        "Hypothesis pattern",
+        "shrinking",
+        "anti-reward-hacking"
+      ]
+    },
+    {
+      "id": "py49_ex_106_marimo_reactive_dag_cells",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 18,
+      "title": "Day 106: marimo-Style Reactive Notebook Cell Dependency Graph",
+      "concepts": [
+        "marimo reactive DAG",
+        "ast Load/Store",
+        "topological execution"
+      ]
+    },
+    {
+      "id": "py49_ex_107_vibe_forensics_sql_and_auth",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 107: Vibe-Code Forensics #1: Fix AI SQL Injection & Timing-Attack Auth",
+      "concepts": [
+        "Vibe-Code Forensics",
+        "SQL injection fix",
+        "hmac.compare_digest"
+      ]
+    },
+    {
+      "id": "py49_ex_108_vibe_forensics_async_and_locks",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 108: Vibe-Code Forensics #2: Fix AI-Generated Async Check-Then-Act Race",
+      "concepts": [
+        "Vibe-Code Forensics",
+        "asyncio.Lock",
+        "TOCTOU race condition"
+      ]
+    },
+    {
+      "id": "py49_ex_109_vibe_forensics_memory_and_perf",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Day 109: Vibe-Code Forensics #3: Eliminate AI-Generated O(N^2) Bottleneck",
+      "concepts": [
+        "Vibe-Code Forensics",
+        "O(N) hash join",
+        "algorithmic complexity"
+      ]
+    },
+    {
+      "id": "py49_ex_110_agent_team_worktree_scheduler",
+      "track_slug": "python-bootcamp",
+      "track_name": "100 Days Python & Agentic Bootcamp (51 Labs)",
+      "course_slug": "python-in-excel",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 18,
+      "title": "Day 110: Multi-Agent Team Domain Partitioner & Merge-Conflict Guard",
+      "concepts": [
+        "Agent Teams",
+        "git worktrees",
+        "domain partitioning",
+        "contract locking"
+      ]
+    },
+    {
+      "id": "poly_py_01_slugify",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 URL Slug & Whitespace Normalizer",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_02_cents_tax",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Exact Integer-Cent Invoice Tax Calculator",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_03_topk_words",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Top-K Word Frequency Ranker",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_04_group_rev",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Group-By Region Revenue Aggregator",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_05_stable_dedupe",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Order-Preserving Deduplication",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_06_window_max",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Sliding Window Maximum",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_07_email_guard",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Strict Email & Role Payload Validator",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_08_bfs_hops",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Graph Shortest-Path Hop Counter (BFS)",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_09_lru_tiny",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Fixed-Capacity LRU Cache",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_py_10_score_router",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "Python \u00b7 Multi-Signal Weighted Lead Scorer",
+      "concepts": [
+        "Python",
+        "Algorithms",
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "poly_jsts_01_slugify",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 TypeScript/JS URL Slugifier",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_02_cents_tax",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Safe Integer-Cent Invoice Math",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_03_topk_freq",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Map-Based Top-K Frequency Ranker",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_04_group_rev",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Reduce Group-By Revenue Summary",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_05_stable_dedupe",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Set-Based Stable Deduplication",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_06_moving_avg",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Sliding-Window Moving Averages",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_07_schema_guard",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Type-Safe Payload Guard",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_08_dep_cycle",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Module Dependency Cycle Detector",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_09_rate_limiter",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Token-Bucket Rate Limiter Class",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_jsts_10_async_retry",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "claude-code-mastery",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "JS/TS \u00b7 Async Exponential-Backoff Retry Helper",
+      "concepts": [
+        "JavaScript",
+        "TypeScript",
+        "ES Modules"
+      ]
+    },
+    {
+      "id": "poly_sql_01_trim_lower",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Normalized Customer Name & Region Query",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_02_paid_sum",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Total Paid Order Revenue Rollup",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_03_topk_region",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Top Regions by Paid Revenue (GROUP BY)",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_04_left_join_zero",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 LEFT JOIN Finding Customers With Zero Paid Orders",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_05_distinct_tiers",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Distinct Active Customer Tiers",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_06_running_sum",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Window Function Running Paid Revenue by Date",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_07_having_high",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 HAVING Filter for High-Value Customers (>= 500)",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_08_recursive_cte",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Recursive CTE Management Hierarchy Depth",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_09_case_bucket",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 CASE Expression Order Size Bucketing",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    },
+    {
+      "id": "poly_sql_10_monthly_cohort",
+      "track_slug": "polyglot-bootcamp",
+      "track_name": "Polyglot Python / JS / SQL Bootcamp (30 Labs)",
+      "course_slug": "mba-financial-modeling",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 12,
+      "title": "SQL \u00b7 Monthly Paid Revenue & Order Count KPI Report",
+      "concepts": [
+        "SQLite 3",
+        "Analytics",
+        "Window Functions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+[
+  {
+    "id": "47_M47_01_10K_Anatomy_and_FAST_Model_Setup",
+    "title": "Anatomy of a Real SEC Form 10-K & FAST-Standard Excel Architecture",
+    "file_name": "M47_01_10K_Anatomy_and_FAST_Model_Setup.xlsx",
+    "download_url": "downloads/workbooks/M47_01_10K_Anatomy_and_FAST_Model_Setup.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 274,
+    "challenge_count": 6,
+    "sheets": [
+      "01_10K_Extract",
+      "02_FAST_Inputs",
+      "03_Three_Stmt_Map",
+      "04_Audit_Checks"
+    ]
+  },
+  {
+    "id": "47_M47_03_Full_3Statement_Linkage_and_Cash_Bridge",
+    "title": "Dynamic 3-Statement Integration: Income Statement, Balance Sheet & Indirect Cash Flow",
+    "file_name": "M47_03_Full_3Statement_Linkage_and_Cash_Bridge.xlsx",
+    "download_url": "downloads/workbooks/M47_03_Full_3Statement_Linkage_and_Cash_Bridge.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 267,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Assumptions",
+      "02_IS_BS_Integrated",
+      "03_Indirect_CFS",
+      "04_TieOut_Audit"
+    ]
+  },
+  {
+    "id": "47_M47_06_ASC842_Lease_Capitalization_ROU_Model",
+    "title": "ASC 842 & IFRS 16 Lease Accounting: ROU Assets, Lease Liabilities & EBITDAR",
+    "file_name": "M47_06_ASC842_Lease_Capitalization_ROU_Model.xlsx",
+    "download_url": "downloads/workbooks/M47_06_ASC842_Lease_Capitalization_ROU_Model.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 203,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Lease_Footnote",
+      "02_ROU_Amort_Sched",
+      "03_EBIT_ROIC_Impact",
+      "04_Audit_Checks"
+    ]
+  },
+  {
+    "id": "47_M47_07_ASC740_Deferred_Taxes_DTA_DTL_NOL",
+    "title": "ASC 740 Income Taxes: Book vs. Tax Depreciation, DTA/DTL & NOL Valuation Allowances",
+    "file_name": "M47_07_ASC740_Deferred_Taxes_DTA_DTL_NOL.xlsx",
+    "download_url": "downloads/workbooks/M47_07_ASC740_Deferred_Taxes_DTA_DTL_NOL.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 148,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Book_vs_Tax_Dep",
+      "02_DTA_DTL_Schedule",
+      "03_Effective_Rate_Bridge",
+      "04_NOL_Carryfwd"
+    ]
+  },
+  {
+    "id": "47_M47_11_Diluted_EPS_TSM_and_Convertible_Debt",
+    "title": "Basic vs. Diluted EPS: Treasury Stock Method (TSM), RSUs & If-Converted Method",
+    "file_name": "M47_11_Diluted_EPS_TSM_and_Convertible_Debt.xlsx",
+    "download_url": "downloads/workbooks/M47_11_Diluted_EPS_TSM_and_Convertible_Debt.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 122,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Security_Tranches",
+      "02_TSM_Option_Calc",
+      "03_If_Converted_Test",
+      "04_Diluted_EPS_Bridge"
+    ]
+  },
+  {
+    "id": "47_M47_15_Five_Step_DuPont_ROE_Decomposition",
+    "title": "5-Step DuPont ROE Decomposition: Separating Operating Skill From Financial Leverage",
+    "file_name": "M47_15_Five_Step_DuPont_ROE_Decomposition.xlsx",
+    "download_url": "downloads/workbooks/M47_15_Five_Step_DuPont_ROE_Decomposition.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 172,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Two_Firm_Data",
+      "02_3Step_vs_5Step",
+      "03_Variance_Attribution",
+      "04_CFO_Takeaways"
+    ]
+  },
+  {
+    "id": "47_M47_20_Altman_ZScore_Bankruptcy_Prediction",
+    "title": "Altman Z-Score Bankruptcy Prediction (Public Manufacturing, Private Z' & Non-Mfg Z'')",
+    "file_name": "M47_20_Altman_ZScore_Bankruptcy_Prediction.xlsx",
+    "download_url": "downloads/workbooks/M47_20_Altman_ZScore_Bankruptcy_Prediction.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 103,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Financial_Inputs",
+      "02_Z_ZPrime_ZDouble",
+      "03_Zone_Heatmap",
+      "04_Stress_Triggers"
+    ]
+  },
+  {
+    "id": "47_M47_25_Institutional_Peer_Benchmarking_Forensic_Scorecard",
+    "title": "Tier 2 Capstone: Institutional Peer Benchmarking & Forensic Quality Scorecard",
+    "file_name": "M47_25_Institutional_Peer_Benchmarking_Forensic_Scorecard.xlsx",
+    "download_url": "downloads/workbooks/M47_25_Institutional_Peer_Benchmarking_Forensic_Scorecard.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 283,
+    "challenge_count": 6,
+    "sheets": [
+      "01_8Peer_Data_Matrix",
+      "02_ZScore_MScore_ROIC",
+      "03_Percentile_Ranks",
+      "04_Exec_Scorecard"
+    ]
+  },
+  {
+    "id": "47_M47_32_Modigliani_Miller_Tax_Shield_Optimal_Leverage",
+    "title": "Capital Structure Theory in Practice: Modigliani-Miller Tax Shield vs. Distress Cost",
+    "file_name": "M47_32_Modigliani_Miller_Tax_Shield_Optimal_Leverage.xlsx",
+    "download_url": "downloads/workbooks/M47_32_Modigliani_Miller_Tax_Shield_Optimal_Leverage.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 334,
+    "challenge_count": 6,
+    "sheets": [
+      "01_MM_NoTax_vs_Tax",
+      "02_Dynamic_WACC_Grid",
+      "03_Distress_TradeOff",
+      "04_Optimal_Debt_Memo"
+    ]
+  },
+  {
+    "id": "47_M47_40_MultiStage_and_HModel_DDM_Transition",
+    "title": "2-Stage & Fuller-Hsia H-Model DDM: Modeling Growth Decay to Mature Equilibrium",
+    "file_name": "M47_40_MultiStage_and_HModel_DDM_Transition.xlsx",
+    "download_url": "downloads/workbooks/M47_40_MultiStage_and_HModel_DDM_Transition.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 147,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Growth_Assumptions",
+      "02_TwoStage_DDM",
+      "03_HModel_LinearDecay",
+      "04_Model_Reconcile"
+    ]
+  },
+  {
+    "id": "47_M47_50_EV_to_Equity_Bridge_and_Implied_Share_Price",
+    "title": "Enterprise Value to Implied Share Price Bridge: Cash, Debt, Minority Interest, Converts & Options",
+    "file_name": "M47_50_EV_to_Equity_Bridge_and_Implied_Share_Price.xlsx",
+    "download_url": "downloads/workbooks/M47_50_EV_to_Equity_Bridge_and_Implied_Share_Price.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 110,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Capital_Structure",
+      "02_EV_to_Equity_Bridge",
+      "03_Iterative_TSM_Price",
+      "04_Bridge_Audit"
+    ]
+  },
+  {
+    "id": "47_M47_60_Energy_OilGas_Reserves_NAV_EBITDAX_Hedge",
+    "title": "Oil & Gas / Energy Modeling: Proved Reserves (1P/2P) NAV, Decline Curves & EV/EBITDAX",
+    "file_name": "M47_60_Energy_OilGas_Reserves_NAV_EBITDAX_Hedge.xlsx",
+    "download_url": "downloads/workbooks/M47_60_Energy_OilGas_Reserves_NAV_EBITDAX_Hedge.xlsx",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Wall Street Core",
+    "sheet_count": 4,
+    "formula_count": 293,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Decline_Curve_BOE",
+      "02_Strip_Hedge_Book",
+      "03_1P_2P_NAV_Model",
+      "04_EV_EBITDAX_Comps"
+    ]
+  },
+  {
+    "id": "45_01_Messy_CRM_Sales_Data_Cleaning_Solution",
+    "title": "Power Query Quick-Start & Complete Module 01 CRM Cleaning Lab",
+    "file_name": "01_Messy_CRM_Sales_Data_Cleaning_Solution.xlsx",
+    "download_url": "downloads/workbooks/01_Messy_CRM_Sales_Data_Cleaning_Solution.xlsx",
+    "course_slug": "excel-ai-mastery",
+    "course_title": "Zero to CFO Excel AI",
+    "category": "CFO Excel AI",
+    "sheet_count": 5,
+    "formula_count": 701,
+    "challenge_count": 4,
+    "sheets": [
+      "README_Instructions",
+      "Raw_Data",
+      "Analysis_Model",
+      "Executive_Dashboard",
+      "Copilot_&_Python_Prompts"
+    ]
+  },
+  {
+    "id": "45_04_Multi_Region_Sales_Pivot_and_KPI_Dashboard_Solution",
+    "title": "Boardroom Dashboard Packaging, Print/PDF Polish & Copilot Interactive Canvas",
+    "file_name": "04_Multi_Region_Sales_Pivot_and_KPI_Dashboard_Solution.xlsx",
+    "download_url": "downloads/workbooks/04_Multi_Region_Sales_Pivot_and_KPI_Dashboard_Solution.xlsx",
+    "course_slug": "excel-ai-mastery",
+    "course_title": "Zero to CFO Excel AI",
+    "category": "CFO Excel AI",
+    "sheet_count": 5,
+    "formula_count": 161,
+    "challenge_count": 4,
+    "sheets": [
+      "README_Instructions",
+      "Raw_Data",
+      "Analysis_Model",
+      "Executive_Dashboard",
+      "Copilot_&_Python_Prompts"
+    ]
+  },
+  {
+    "id": "45_07_SaaS_MRR_Churn_and_Cohort_Retention_Model_Solution",
+    "title": "SaaS Unit Economics: MRR Waterfall, Net Dollar Retention & Cohort Heatmaps",
+    "file_name": "07_SaaS_MRR_Churn_and_Cohort_Retention_Model_Solution.xlsx",
+    "download_url": "downloads/workbooks/07_SaaS_MRR_Churn_and_Cohort_Retention_Model_Solution.xlsx",
+    "course_slug": "excel-ai-mastery",
+    "course_title": "Zero to CFO Excel AI",
+    "category": "CFO Excel AI",
+    "sheet_count": 5,
+    "formula_count": 406,
+    "challenge_count": 4,
+    "sheets": [
+      "README_Instructions",
+      "Raw_Data",
+      "Analysis_Model",
+      "Executive_Dashboard",
+      "Copilot_&_Python_Prompts"
+    ]
+  },
+  {
+    "id": "45_10_Python_in_Excel_Forecasting_and_Anomaly_Detection_Solution",
+    "title": "Copilot Advanced Analysis, Fast vs. Standard Compute & Cloud Sandbox Security",
+    "file_name": "10_Python_in_Excel_Forecasting_and_Anomaly_Detection_Solution.xlsx",
+    "download_url": "downloads/workbooks/10_Python_in_Excel_Forecasting_and_Anomaly_Detection_Solution.xlsx",
+    "course_slug": "excel-ai-mastery",
+    "course_title": "Zero to CFO Excel AI",
+    "category": "CFO Excel AI",
+    "sheet_count": 6,
+    "formula_count": 276,
+    "challenge_count": 4,
+    "sheets": [
+      "README_Instructions",
+      "Raw_TimeSeries",
+      "Raw_Transactions",
+      "Analysis_Model",
+      "Python_in_Excel_Lab",
+      "Executive_Dashboard"
+    ]
+  },
+  {
+    "id": "46_C46_01_Copilot_Licensing_AutoSave_Readiness_Matrix",
+    "title": "Copilot 2027 Architecture, Licensing Tiers, Local Chat vs. Cloud Edit & Readiness Audit",
+    "file_name": "C46_01_Copilot_Licensing_AutoSave_Readiness_Matrix.xlsx",
+    "download_url": "downloads/workbooks/C46_01_Copilot_Licensing_AutoSave_Readiness_Matrix.xlsx",
+    "course_slug": "copilot-excel-agents",
+    "course_title": "Copilot Excel AI Agents",
+    "category": "Copilot Agents",
+    "sheet_count": 4,
+    "formula_count": 274,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Copilot_Readiness_Audit",
+      "02_Billing_Ticket_Ledger",
+      "03_Licensing_Parity_Matrix",
+      "04_Executive_Summary"
+    ]
+  },
+  {
+    "id": "46_C46_10_Tier1_Capstone_Chaotic_Workbook_to_Audited_Deck",
+    "title": "Tier 1 Capstone: Turning a Chaotic Multi-Tab Workbook into an Audited Executive Deck",
+    "file_name": "C46_10_Tier1_Capstone_Chaotic_Workbook_to_Audited_Deck.xlsx",
+    "download_url": "downloads/workbooks/C46_10_Tier1_Capstone_Chaotic_Workbook_to_Audited_Deck.xlsx",
+    "course_slug": "copilot-excel-agents",
+    "course_title": "Copilot Excel AI Agents",
+    "category": "Copilot Agents",
+    "sheet_count": 4,
+    "formula_count": 267,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Raw_Aircraft_MRO_Log",
+      "02_Fleet_Utilization_Hours",
+      "03_Reserve_Reconciliation",
+      "04_Committee_Executive_Brief"
+    ]
+  },
+  {
+    "id": "46_C46_25_Custom_SKILLmd_Open_Standard_Architecture",
+    "title": "Custom Skills Architecture (SKILL.md): YAML Frontmatter, OneDrive Sync & Folder Gating",
+    "file_name": "C46_25_Custom_SKILLmd_Open_Standard_Architecture.xlsx",
+    "download_url": "downloads/workbooks/C46_25_Custom_SKILLmd_Open_Standard_Architecture.xlsx",
+    "course_slug": "copilot-excel-agents",
+    "course_title": "Copilot Excel AI Agents",
+    "category": "Copilot Agents",
+    "sheet_count": 3,
+    "formula_count": 53,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Night_Audit_Folio_Raw",
+      "02_SKILL_MD_Blueprint",
+      "03_Formatted_Audit_Report"
+    ]
+  },
+  {
+    "id": "46_C46_45_SupplyChain_OTIF_Carrier_Scorecard_Playbook",
+    "title": "Supply Chain & Logistics Playbook: Carrier OTIF, Cost-per-Mile & Port-Delay Exposure",
+    "file_name": "C46_45_SupplyChain_OTIF_Carrier_Scorecard_Playbook.xlsx",
+    "download_url": "downloads/workbooks/C46_45_SupplyChain_OTIF_Carrier_Scorecard_Playbook.xlsx",
+    "course_slug": "copilot-excel-agents",
+    "course_title": "Copilot Excel AI Agents",
+    "category": "Copilot Agents",
+    "sheet_count": 4,
+    "formula_count": 207,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Carrier_Shipment_Log",
+      "02_Contract_Rate_Cards",
+      "03_Carrier_OTIF_Scorecard",
+      "04_COO_Lane_Risk_Brief"
+    ]
+  },
+  {
+    "id": "48_P48_01_Environment_Shortcuts_First_PY_Calculation",
+    "title": "Python in Excel 2027 Architecture, Ctrl+Alt+Shift+P & First Cloud Calculation",
+    "file_name": "P48_01_Environment_Shortcuts_First_PY_Calculation.xlsx",
+    "download_url": "downloads/workbooks/P48_01_Environment_Shortcuts_First_PY_Calculation.xlsx",
+    "course_slug": "python-in-excel",
+    "course_title": "Python in Excel (=PY)",
+    "category": "Python Quant",
+    "sheet_count": 3,
+    "formula_count": 68,
+    "challenge_count": 5,
+    "sheets": [
+      "Flight_Ledger_120",
+      "Python_PY_Lab",
+      "Aviation_KPI_TieOut"
+    ]
+  },
+  {
+    "id": "48_P48_15_Datetime_Timezone_Parsing_and_SLA_Engineering",
+    "title": "Datetime & Timezone Parsing, Business-Hours Math & .dt Accessors",
+    "file_name": "P48_15_Datetime_Timezone_Parsing_and_SLA_Engineering.xlsx",
+    "download_url": "downloads/workbooks/P48_15_Datetime_Timezone_Parsing_and_SLA_Engineering.xlsx",
+    "course_slug": "python-in-excel",
+    "course_title": "Python in Excel (=PY)",
+    "category": "Python Quant",
+    "sheet_count": 3,
+    "formula_count": 273,
+    "challenge_count": 6,
+    "sheets": [
+      "NOC_Tickets_165",
+      "Python_PY_Lab",
+      "SLA_Breach_Dashboard"
+    ]
+  },
+  {
+    "id": "48_P48_30_Executive_Visual_Design_System_and_Branding",
+    "title": "Reusable Corporate Visual Design System (rcParams, Accessibility & excel.FontPath)",
+    "file_name": "P48_30_Executive_Visual_Design_System_and_Branding.xlsx",
+    "download_url": "downloads/workbooks/P48_30_Executive_Visual_Design_System_and_Branding.xlsx",
+    "course_slug": "python-in-excel",
+    "course_title": "Python in Excel (=PY)",
+    "category": "Python Quant",
+    "sheet_count": 4,
+    "formula_count": 72,
+    "challenge_count": 6,
+    "sheets": [
+      "Global_Plants_160",
+      "Brand_Palette_Spec",
+      "Python_PY_Lab",
+      "Executive_Deck_Board"
+    ]
+  },
+  {
+    "id": "48_P48_45_Random_Forest_Churn_and_Permutation_Importance",
+    "title": "Random Forest Subscriber Churn Classifier & Permutation Feature Importance",
+    "file_name": "P48_45_Random_Forest_Churn_and_Permutation_Importance.xlsx",
+    "download_url": "downloads/workbooks/P48_45_Random_Forest_Churn_and_Permutation_Importance.xlsx",
+    "course_slug": "python-in-excel",
+    "course_title": "Python in Excel (=PY)",
+    "category": "Python Quant",
+    "sheet_count": 3,
+    "formula_count": 197,
+    "challenge_count": 5,
+    "sheets": [
+      "Broadband_Subs_220",
+      "Python_PY_Lab",
+      "Churn_Risk_Scorecard"
+    ]
+  }
+]

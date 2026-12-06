@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise B2B Team &amp; Cohort Admin Console — DeskSide Academy</title>
+  <meta name="description" content="Manage enterprise training cohorts, provision team seats, assign mandatory certification and coding tracks, inspect live ECharts team skill matrices, and export compliance audit CSVs." />
+  <link rel="icon" href="assets/deskside_academy_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="bg-grid-light" style="padding:30px 0 24px;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+        <div>
+          <span class="code-eyebrow">// enterprise b2b cohort console · seat provisioning · compliance csv export</span>
+          <h1 id="orgHeaderTitle" style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">Enterprise Team &amp; Cohort Admin</h1>
+          <p id="orgHeaderSub" style="margin:0;color:var(--ink-500);font-size:14.5px;">Real-time organizational skill telemetry, mandatory certification assignments, and audit-ready CSV exports backed by Cloudflare D1.</p>
+        </div>
+        <div id="orgTopBtns" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-emerald btn-sm" href="/api/org/export.csv" download>⬇ Export Compliance Audit CSV</a>
+          <a class="btn btn-outline btn-sm" href="enterprise.html">SCORM 1.2 LMS Packages →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:28px 0 64px;background:var(--bg-canvas);">
+    <div class="container">
+      <!-- Gate when signed out -->
+      <div id="adminGate" class="card hidden" style="max-width:660px;margin:16px auto;padding:34px;text-align:center;">
+        <span class="tag tag-accent" style="align-self:center;">Fortune 500 L&amp;D &amp; VP Engineering Console</span>
+        <h2 style="font-size:28px;margin:12px 0 8px;">Launch the Live Enterprise Team Portal</h2>
+        <p style="color:var(--ink-500);font-size:14.5px;margin:0 0 20px;">Test real Cloudflare D1 seat provisioning, team skill heatmaps, assignment tracking, and CSV compliance exports immediately using our pre-seeded <strong>Apex Global Capital</strong> demo organization, or create your own organization workspace.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy" id="btnAdminDemo">⚡ Launch Live Enterprise Demo Org</button>
+          <button type="button" class="btn btn-primary" id="btnAdminSignIn">Sign In / Create Org →</button>
+        </div>
+      </div>
+
+      <!-- Create Org Form (when signed in without org) -->
+      <div id="createOrgCard" class="card hidden" style="max-width:560px;margin:16px auto;padding:30px;">
+        <span class="tag tag-live">Enterprise Provisioning</span>
+        <h2 style="font-size:24px;margin:10px 0 6px;">Create Your Organization Workspace</h2>
+        <p style="font-size:13.5px;color:var(--ink-500);margin:0 0 16px;">Become your organization's Team Admin to provision learner seats, assign certification tracks, and download compliance audit reports.</p>
+        <form id="createOrgForm" style="display:grid;gap:12px;">
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Company / Department Name</label><input id="coName" class="input" required placeholder="Vanguard AI Engineering" style="width:100%;" /></div>
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">SSO Email Domain (Optional)</label><input id="coDomain" class="input" placeholder="company.com" style="width:100%;" /></div>
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Seat Allocation</label><input id="coSeats" class="input" type="number" min="5" max="10000" value="50" style="width:100%;" /></div>
+          <button type="submit" class="btn btn-primary">Provision Organization in D1 →</button>
+        </form>
+      </div>
+
+      <!-- Active Enterprise Org Dashboard -->
+      <div id="orgMain" class="hidden" style="display:grid;gap:22px;">
+        <div class="metric-strip-4" id="orgKpis"></div>
+
+        <!-- Team Analytics Chart -->
+        <div class="card" style="padding:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:19px;">📊 Cohort Skill Velocity &amp; Certification Readiness (Apache ECharts)</h3>
+            <span class="tag tag-live" id="orgPlanBadge">ENTERPRISE PLAN</span>
+          </div>
+          <div id="orgVelocityChart" class="chart-box" style="height:290px;"></div>
+        </div>
+
+        <!-- Provision Seat + Assign Track Forms -->
+        <div class="grid-2" id="orgAdminForms">
+          <div class="card" style="padding:22px;">
+            <h3 style="margin:0 0 12px;font-size:18px;">➕ Provision Enterprise Learner Seat</h3>
+            <form id="addMemberForm" style="display:grid;gap:10px;">
+              <input id="memName" class="input" required placeholder="Full Name (e.g. Morgan Ellis)" />
+              <input id="memEmail" class="input" type="email" required placeholder="work.email@company.com" />
+              <input id="memTitle" class="input" placeholder="Title (e.g. Senior ML Engineer)" />
+              <button type="submit" class="btn btn-primary btn-sm">Provision Seat in Cloudflare D1 →</button>
+            </form>
+            <div id="memResult" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#ECFDF5;border:1px solid #10B981;font-size:12.5px;color:#065F46;"></div>
+          </div>
+
+          <div class="card" style="padding:22px;">
+            <h3 style="margin:0 0 12px;font-size:18px;">🎯 Assign Mandatory Certification / Track</h3>
+            <form id="addAssignForm" style="display:grid;gap:10px;">
+              <select id="asgnType">
+                <option value="course">Interactive Course Track</option>
+                <option value="exam_track">Proctored Certification Exam</option>
+                <option value="lab_track">Auto-Graded Coding Lab Track</option>
+              </select>
+              <select id="asgnTarget">
+                <option value="claude-architect">Claude Certified Architect (CCAR-F)</option>
+                <option value="mba-financial-modeling">MBA Wall Street Financial Modeling</option>
+                <option value="excel-ai-mastery">Zero to CFO Excel AI Mastery</option>
+                <option value="python-in-excel">Python in Excel (=PY) Quant</option>
+                <option value="claude-ccar-f">CCAR-F Proctored Mock Exam (>=72%)</option>
+                <option value="aws-aif-c01">AWS Certified AI Practitioner (AIF-C01)</option>
+                <option value="ms-sc-500">Microsoft AI Security Specialist (SC-500)</option>
+                <option value="python-bootcamp">100 Days Python &amp; Agentic Labs (51)</option>
+              </select>
+              <input id="asgnDue" class="input" type="date" value="2027-03-31" />
+              <button type="submit" class="btn btn-navy btn-sm">Assign to Entire Cohort →</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Team Member Skill Matrix Table -->
+        <div class="card" style="padding:22px;">
+          <h3 style="margin:0 0 12px;font-size:19px;">👥 Enterprise Cohort Skill Matrix &amp; Compliance Roster</h3>
+          <div class="table-wrap" id="orgMembersTable"></div>
+        </div>
+
+        <!-- Active Assignments List -->
+        <div class="card" style="padding:22px;">
+          <h3 style="margin:0 0 12px;font-size:19px;">📋 Active Mandatory Cohort Assignments</h3>
+          <div id="orgAssignmentsList" class="grid-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const UI = window.DESKSIDE_UI;
+      const API = window.DESKSIDE_API;
+      const esc = UI.esc;
+      UI.renderShell("admin");
+
+      async function loadOrg() {
+        const user = API.getUser();
+        if (!user) {
+          document.getElementById("adminGate").classList.remove("hidden");
+          document.getElementById("createOrgCard").classList.add("hidden");
+          document.getElementById("orgMain").classList.add("hidden");
+          document.getElementById("orgTopBtns").classList.add("hidden");
+          return;
+        }
+        try {
+          const d = await API.apiFetch("/api/org/overview");
+          document.getElementById("adminGate").classList.add("hidden");
+          if (!d.hasOrg) {
+            document.getElementById("createOrgCard").classList.remove("hidden");
+            document.getElementById("orgMain").classList.add("hidden");
+            document.getElementById("orgTopBtns").classList.add("hidden");
+            return;
+          }
+          document.getElementById("createOrgCard").classList.add("hidden");
+          document.getElementById("orgMain").classList.remove("hidden");
+          document.getElementById("orgTopBtns").classList.remove("hidden");
+          document.getElementById("orgHeaderTitle").textContent = d.organization.name + " — Cohort Console";
+          document.getElementById("orgHeaderSub").textContent =
+            "Org Slug: " + d.organization.slug + (d.organization.sso_domain ? " · SSO Domain: " + d.organization.sso_domain : "") + " · Cloudflare D1 Live Compliance Telemetry";
+
+          const members = d.members || [];
+          const avgPct = members.length ? Math.round(members.reduce((s, m) => s + Number(m.avg_course_pct || 0), 0) / members.length) : 0;
+          const totalLabs = members.reduce((s, m) => s + Number(m.labs_passed || 0), 0);
+          const totalCerts = members.reduce((s, m) => s + Number(m.certs_earned || 0), 0);
+
+          document.getElementById("orgKpis").innerHTML = [
+            ["Active Seats", members.length + " / " + d.organization.seat_limit],
+            ["Avg Course Mastery", avgPct + "%"],
+            ["Cohort Labs Passed", totalLabs + " Verified"],
+            ["Cryptographic Certs", totalCerts + " Issued"],
+          ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+
+          document.getElementById("orgAdminForms").classList.toggle("hidden", !d.canManage);
+
+          // ECharts Cohort Velocity
+          const ch = window.echarts.init(document.getElementById("orgVelocityChart"));
+          ch.setOption({
+            tooltip: { trigger: "axis" },
+            legend: { top: 0 },
+            xAxis: { type: "category", data: members.map((m) => m.full_name.split(" ")[0]) },
+            yAxis: [{ type: "value", name: "XP" }, { type: "value", name: "Course %", max: 100 }],
+            series: [
+              { name: "Mastery XP", type: "bar", data: members.map((m) => m.xp), itemStyle: { color: "#2563EB" } },
+              { name: "Avg Course %", type: "line", yAxisIndex: 1, smooth: true, data: members.map((m) => Math.round(m.avg_course_pct || 0)), itemStyle: { color: "#10B981" } },
+            ],
+          });
+
+          // Roster Table
+          document.getElementById("orgMembersTable").innerHTML =
+            "<table><thead><tr><th>Learner</th><th>Role / Title</th><th>XP</th><th>Avg Course %</th><th>Labs Passed</th><th>Top Exam %</th><th>Verified Certs</th><th>Last Active</th></tr></thead><tbody>" +
+            members.map((m) =>
+              `<tr>
+                <td><strong>${esc(m.full_name)}</strong><div style="font-size:11.5px;color:var(--ink-500);">${esc(m.email)}</div></td>
+                <td>${esc(m.job_title)} <span class="tag">${esc(m.role)}</span></td>
+                <td><strong>${Number(m.xp || 0).toLocaleString()}</strong></td>
+                <td><div style="min-width:90px;"><strong style="font-family:var(--font-mono);font-size:12px;">${Math.round(m.avg_course_pct || 0)}%</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.round(m.avg_course_pct || 0)}%;"></div></div></div></td>
+                <td>${m.labs_passed}</td>
+                <td>${m.top_exam_score ? m.top_exam_score + "%" : "—"}</td>
+                <td><span class="tag ${m.certs_earned > 0 ? "tag-live" : ""}">${m.certs_earned}</span></td>
+                <td style="font-family:var(--font-mono);font-size:11.5px;">${esc(m.last_active_date || "")}</td>
+              </tr>`
+            ).join("") + "</tbody></table>";
+
+          // Assignments
+          document.getElementById("orgAssignmentsList").innerHTML = (d.assignments || []).map((a) =>
+            '<div style="padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--bg-canvas);">' +
+            '  <span class="tag tag-accent">' + esc(a.target_type.toUpperCase()) + '</span>' +
+            '  <div style="font-weight:800;font-size:15px;margin:6px 0 4px;">' + esc(a.title) + '</div>' +
+            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);">Due Date: ' + esc(a.due_date || "Rolling") + '</div>' +
+            '</div>'
+          ).join("") || '<div style="font-size:13.5px;color:var(--ink-500);">No active cohort assignments yet.</div>';
+        } catch (ex) {
+          UI.showToast(ex.message);
+        }
+      }
+
+      document.getElementById("createOrgForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await API.apiFetch("/api/org/create", {
+            method: "POST",
+            body: {
+              name: document.getElementById("coName").value.trim(),
+              ssoDomain: document.getElementById("coDomain").value.trim(),
+              seatLimit: Number(document.getElementById("coSeats").value || 50),
+            },
+          });
+          await API.refreshUser();
+          loadOrg();
+          UI.showToast("Enterprise Organization provisioned in Cloudflare D1!");
+        } catch (ex) { UI.showToast(ex.message); }
+      });
+
+      document.getElementById("addMemberForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await API.apiFetch("/api/org/members", {
+            method: "POST",
+            body: {
+              fullName: document.getElementById("memName").value.trim(),
+              email: document.getElementById("memEmail").value.trim(),
+              jobTitle: document.getElementById("memTitle").value.trim() || "Enterprise Learner",
+            },
+          });
+          const box = document.getElementById("memResult");
+          box.classList.remove("hidden");
+          box.innerHTML = res.tempPassword
+            ? "<strong>Seat Provisioned!</strong> Email: <code>" + esc(res.email) + "</code> · Temp Password: <code>" + esc(res.tempPassword) + "</code>"
+            : "<strong>Existing user linked to your organization!</strong>";
+          document.getElementById("addMemberForm").reset();
+          loadOrg();
+        } catch (ex) { UI.showToast(ex.message); }
+      });
+
+      document.getElementById("addAssignForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sel = document.getElementById("asgnTarget");
+        try {
+          await API.apiFetch("/api/org/assignments", {
+            method: "POST",
+            body: {
+              targetType: document.getElementById("asgnType").value,
+              targetId: sel.value,
+              title: sel.options[sel.selectedIndex].text,
+              dueDate: document.getElementById("asgnDue").value,
+            },
+          });
+          UI.showToast("Mandatory assignment published to entire team!");
+          loadOrg();
+        } catch (ex) { UI.showToast(ex.message); }
+      });
+
+      document.getElementById("btnAdminDemo").addEventListener("click", () => API.launchDemo());
+      document.getElementById("btnAdminSignIn").addEventListener("click", () => API.openAuthModal("login"));
+      API.onAuthChange(loadOrg);
+    })();
+  </script>
+</body>
+</html>
