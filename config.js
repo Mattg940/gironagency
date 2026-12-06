@@ -16,12 +16,11 @@ window.DESKSIDE_CONFIG = {
   // While empty, forms gracefully confirm and offer instant 1-click email registration.
   waitlistEndpoint: "",
 
-  // Optional: Paste live Gumroad / Stripe Payment Links for 1-click checkout on vault.html.
-  // While empty, checkout buttons open a pre-filled direct order & invoice request.
+  // Live Stripe Payment Links for 1-click checkout on vault.html (Stripe Tax inclusive + auto PDF invoice + instant ZIP delivery).
   checkoutUrls: {
-    singleVault: "",   // $97 Single Pillar Vault
-    masterVault: "",   // $297 Complete 285-Workbook Master Vault
-    teamVault: "",     // $997 10-Seat Commercial Team Vault
+    singleVault: "https://buy.stripe.com/eVq28rdVd09bgnp8ZTbZe07",   // $97 Single Pillar Vault
+    masterVault: "https://buy.stripe.com/bJedR904n1df6MPcc5bZe08",   // $297 Complete 285-Workbook Master Vault
+    teamVault: "https://buy.stripe.com/aFa5kD7wP2hjfjl1xrbZe09",     // $997 10-Seat Commercial Team Vault + SCORM 1.2
   },
 
   // Countdown deadline for the current 5-day $9.99 Anthropic launch wave
