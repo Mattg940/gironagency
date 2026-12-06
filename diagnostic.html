@@ -3,55 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise Certification Exam Center (26 Tracks · 4,680 D1 Questions) — DeskSide Academy</title>
-  <meta name="description" content="Take server-graded timed proctored certification exams, guided study mode, and SM-2 adaptive spaced repetition across 26 AI, Cloud, Coding, and MBA Finance tracks backed by Cloudflare D1." />
+  <title>Certification Exam Center — DeskSide Academy</title>
+  <meta name="description" content="Take timed proctored certification exams, guided study sessions, and adaptive spaced-repetition reviews across 26 AI, Cloud, Engineering, and Finance tracks." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="siteHeader"></div>
 
-  <!-- Header -->
-  <section class="bg-grid-light" style="padding:28px 0 22px;border-bottom:1px solid var(--border);">
+  <section class="bg-grid-light" style="padding:36px 0 28px;border-bottom:1px solid var(--border);">
     <div class="container">
-      <span class="code-eyebrow">// cloudflare d1 proctored exam engine · 26 tracks · 4,680 verified questions · sm-2 spaced repetition</span>
-      <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 6px;">Enterprise Certification Exam Simulator</h1>
-      <p style="margin:0;color:var(--ink-500);font-size:14.5px;max-width:74ch;">Server-side graded timed mock exams, guided instant-rationale study mode, and SM-2 adaptive spaced repetition. Score ≥ pass threshold on any 10+ question exam while signed in to automatically mint a cryptographically verified DeskSide Certificate.</p>
+      <span class="eyebrow">// certification readiness &amp; exam simulation</span>
+      <h1 style="font-size:clamp(28px,3.2vw,40px);margin:8px 0 8px;">Certification Exam Center</h1>
+      <p style="margin:0;color:var(--ink-500);font-size:15.5px;max-width:66ch;">Benchmark exam readiness across 26 AI, Cloud, Engineering, and Finance certification tracks with timed simulations, domain diagnostics, adaptive review, and verifiable completion certificates.</p>
     </div>
   </section>
 
-  <!-- SCREEN 1: TRACK SELECTION & CONFIGURATION -->
-  <section id="examLobby" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <section id="examLobby" style="padding:26px 0 56px;background:var(--bg-subtle);">
     <div class="container">
-      <div class="card" style="padding:20px;margin-bottom:20px;">
+      <div class="card" style="padding:18px 20px;margin-bottom:22px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;">
           <div>
-            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">STUDY / EXAM MODE</label>
+            <label class="eyebrow" style="display:block;margin-bottom:5px;">Exam Mode</label>
             <select id="cfgMode" style="width:100%;">
-              <option value="proctored">⏱️ Timed Proctored Exam (Server-Graded + Auto-Cert)</option>
-              <option value="practice">📖 Guided Study Mode (Instant Explanations)</option>
-              <option value="spaced_rep">🧠 SM-2 Spaced Repetition (Weak/Due Questions)</option>
+              <option value="proctored">Timed Proctored Exam</option>
+              <option value="practice">Guided Study Mode (Instant Rationale)</option>
+              <option value="spaced_rep">Adaptive Spaced Repetition</option>
             </select>
           </div>
           <div>
-            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">EXAM LENGTH</label>
+            <label class="eyebrow" style="display:block;margin-bottom:5px;">Length</label>
             <select id="cfgCount" style="width:100%;">
-              <option value="10">10 Questions (Rapid Diagnostic · Cert Eligible)</option>
-              <option value="20" selected>20 Questions (Domain Readiness Check)</option>
-              <option value="30">30 Questions (Half-Length Simulation)</option>
-              <option value="60">60 Questions (Full Official Exam Simulation)</option>
+              <option value="10">10 Questions (Rapid Diagnostic)</option>
+              <option value="20" selected>20 Questions (Readiness Check)</option>
+              <option value="30">30 Questions (Half Simulation)</option>
+              <option value="60">60 Questions (Full Exam)</option>
             </select>
           </div>
           <div>
-            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">FILTER TRACKS</label>
-            <input type="search" id="trackSearch" class="input" placeholder="Search Claude, AWS, Azure, SQL, MBA..." style="width:100%;" />
+            <label class="eyebrow" style="display:block;margin-bottom:5px;">Search Tracks</label>
+            <input type="search" id="trackSearch" class="input" placeholder="Claude, AWS, Azure, SQL, Finance..." style="width:100%;" />
           </div>
           <div>
-            <label style="display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-bottom:5px;">VENDOR</label>
-            <select id="vendorFilter" style="width:100%;"><option value="all">All Vendors (26 Tracks)</option></select>
+            <label class="eyebrow" style="display:block;margin-bottom:5px;">Provider</label>
+            <select id="vendorFilter" style="width:100%;"><option value="all">All Providers</option></select>
           </div>
         </div>
       </div>
@@ -60,42 +58,39 @@
     </div>
   </section>
 
-  <!-- SCREEN 2: ACTIVE EXAM RUNNER -->
-  <section id="examActive" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <section id="examActive" class="hidden" style="padding:26px 0 56px;background:var(--bg-subtle);">
     <div class="container-narrow">
-      <div class="card" style="padding:24px;">
+      <div class="card" style="padding:26px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border);">
           <div>
-            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--brand-600);font-weight:700;" id="runTrackMeta">TRACK</div>
-            <h2 id="runTrackTitle" style="font-size:22px;margin:2px 0 0;">Exam</h2>
+            <div class="eyebrow" id="runTrackMeta">Exam</div>
+            <h2 id="runTrackTitle" style="font-size:22px;margin-top:3px;">Certification Exam</h2>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="tag tag-accent" id="runTimer" style="font-family:var(--font-mono);font-size:13px;">00:00</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-blue" id="runTimer" style="font-size:12.5px;">00:00</span>
             <button type="button" class="btn btn-outline btn-xs" id="btnAbortExam">Exit</button>
-            <button type="button" class="btn btn-emerald btn-xs" id="btnSubmitExam">Submit &amp; Grade →</button>
+            <button type="button" class="btn btn-primary btn-xs" id="btnSubmitExam">Submit Exam</button>
           </div>
         </div>
 
         <div class="q-nav-grid" id="qNavGrid"></div>
+        <div id="qStage" style="margin-top:8px;"></div>
 
-        <div id="qStage" style="margin-top:10px;"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--border);">
           <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnPrevQ">← Previous</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnFlagQ">⚑ Flag for Review</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevQ">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnFlagQ">Flag for Review</button>
           </div>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-navy btn-sm hidden" id="btnCheckPractice">Check Answer Now</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnNextQ">Next Question →</button>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="btnCheckPractice">Check Answer</button>
+            <button type="button" class="btn btn-dark btn-sm" id="btnNextQ">Next Question</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 3: SERVER-GRADED SCORE REPORT & CERTIFICATE -->
-  <section id="examResults" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <section id="examResults" class="hidden" style="padding:26px 0 56px;background:var(--bg-subtle);">
     <div class="container-narrow">
       <div class="card" style="padding:28px;" id="resultsCard"></div>
     </div>
@@ -105,7 +100,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
@@ -114,25 +108,17 @@
       const esc = UI.esc;
       UI.renderShell("diagnostic");
 
-      let allTracks = [];
-      let session = null; // { attemptId, mode, track, questions, answers, flagged, checked, curIdx, startMs, timerInt }
+      let allTracks = [], session = null;
 
       async function loadTracks() {
         const res = await API.apiFetch("/api/exams/tracks");
         allTracks = res.tracks || [];
         const vendors = Array.from(new Set(allTracks.map((t) => t.vendor))).sort();
-        const vf = document.getElementById("vendorFilter");
-        vf.innerHTML = '<option value="all">All Vendors (' + allTracks.length + ' Tracks)</option>' +
-          vendors.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join("");
-        renderTracks();
-
-        // Auto-highlight track from query param if provided
+        document.getElementById("vendorFilter").innerHTML = '<option value="all">All Providers (' + allTracks.length + ')</option>' + vendors.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
         const qs = new URLSearchParams(location.search);
         const initTrack = qs.get("track");
-        if (initTrack && allTracks.some((t) => t.slug === initTrack)) {
-          document.getElementById("trackSearch").value = initTrack.replace(/-/g, " ");
-          renderTracks();
-        }
+        if (initTrack && allTracks.some((t) => t.slug === initTrack)) document.getElementById("trackSearch").value = initTrack.replace(/-/g, " ");
+        renderTracks();
       }
 
       function renderTracks() {
@@ -143,266 +129,152 @@
           if (q && !(t.title.toLowerCase().includes(q) || t.exam_code.toLowerCase().includes(q) || t.vendor.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, "-")))) return false;
           return true;
         });
-
         const host = document.getElementById("tracksGrid");
         host.innerHTML = filtered.map((t) => {
           const scoreBadge = t.best_score != null
-            ? '<span class="tag ' + (t.best_score >= t.pass_score ? "tag-live" : "tag-accent") + '">Best: ' + t.best_score + '%</span>'
-            : '<span class="tag">' + t.question_count + ' D1 Qs</span>';
-          const dueBadge = t.due_reviews > 0 ? '<span class="tag" style="background:#FEF3C7;color:#92400E;">' + t.due_reviews + ' SM-2 Due</span>' : "";
+            ? '<span class="badge ' + (t.best_score >= t.pass_score ? "badge-green" : "badge-blue") + '">Best: ' + t.best_score + '%</span>'
+            : '<span class="badge">' + t.question_count + ' Questions</span>';
+          const dueBadge = t.due_reviews > 0 ? '<span class="badge badge-amber">' + t.due_reviews + ' Due</span>' : "";
           return (
-            '<div class="card" style="padding:20px;">' +
+            '<div class="card card-hover" style="padding:20px;">' +
             '  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '    <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--brand-600);">' + esc(t.vendor + " · " + t.exam_code) + '</span>' +
+            '    <span class="eyebrow" style="color:var(--ink-700);">' + esc(t.vendor + " · " + t.exam_code) + '</span>' +
             '    <div style="display:flex;gap:5px;">' + scoreBadge + dueBadge + '</div>' +
             '  </div>' +
-            '  <h3 style="font-size:17px;margin:0 0 8px;line-height:1.3;">' + esc(t.title) + '</h3>' +
-            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:14px;">Pass Bar: ' + t.pass_score + '% · Time: ' + t.time_limit_min + 'm · ' + esc(t.category) + '</div>' +
-            '  <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;">' +
-            '    <button type="button" class="btn btn-primary btn-xs" style="flex:1;" data-start-track="' + esc(t.slug) + '">Start Exam →</button>' +
-            '    <a class="btn btn-outline btn-xs" href="go/' + encodeURIComponent(t.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">6-Exam Pack</a>' +
+            '  <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:700;margin:0 0 8px;line-height:1.35;">' + esc(t.title) + '</h3>' +
+            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:16px;">Passing Score: ' + t.pass_score + '% · ' + t.time_limit_min + ' min</div>' +
+            '  <div style="margin-top:auto;display:flex;gap:8px;">' +
+            '    <button type="button" class="btn btn-dark btn-xs" style="flex:1;" data-start-track="' + esc(t.slug) + '">Start Exam</button>' +
+            '    <a class="btn btn-outline btn-xs" href="go/' + encodeURIComponent(t.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Full Suite</a>' +
             '  </div>' +
             '</div>'
           );
         }).join("") || '<div class="card" style="grid-column:1/-1;text-align:center;">No matching certification tracks.</div>';
-
-        host.querySelectorAll("[data-start-track]").forEach((btn) => {
-          btn.addEventListener("click", () => startExam(btn.getAttribute("data-start-track")));
-        });
+        host.querySelectorAll("[data-start-track]").forEach((b) => b.addEventListener("click", () => startExam(b.getAttribute("data-start-track"))));
       }
 
       async function startExam(trackSlug) {
-        const mode = document.getElementById("cfgMode").value;
-        const count = Number(document.getElementById("cfgCount").value || 20);
+        const mode = document.getElementById("cfgMode").value, count = Number(document.getElementById("cfgCount").value || 20);
         try {
-          UI.showToast("Drawing randomized exam from Cloudflare D1...");
-          const data = await API.apiFetch("/api/exams/start", {
-            method: "POST",
-            body: { trackSlug, mode, count },
-          });
-          session = {
-            attemptId: data.attemptId,
-            mode: data.mode,
-            track: data.track,
-            questions: data.questions,
-            answers: {},
-            flagged: new Set(),
-            checked: {},
-            curIdx: 0,
-            startMs: Date.now(),
-            limitSec: Math.round((data.track.time_limit_min || 90) * 60 * (data.questions.length / 60)),
-            timerInt: null,
-          };
+          const data = await API.apiFetch("/api/exams/start", { method: "POST", body: { trackSlug, mode, count } });
+          session = { attemptId: data.attemptId, mode: data.mode, track: data.track, questions: data.questions, answers: {}, flagged: new Set(), checked: {}, curIdx: 0, startMs: Date.now(), limitSec: Math.round((data.track.time_limit_min || 90) * 60 * (data.questions.length / 60)), timerInt: null };
           document.getElementById("examLobby").classList.add("hidden");
           document.getElementById("examResults").classList.add("hidden");
           document.getElementById("examActive").classList.remove("hidden");
-          document.getElementById("runTrackMeta").textContent = "// " + data.track.vendor + " · " + data.track.exam_code + " · " + mode.toUpperCase() + " MODE";
+          document.getElementById("runTrackMeta").textContent = data.track.vendor + " · " + data.track.exam_code + " · " + mode.replace("_", " ").toUpperCase();
           document.getElementById("runTrackTitle").textContent = data.track.title;
           document.getElementById("btnCheckPractice").classList.toggle("hidden", mode === "proctored");
-
           clearInterval(session.timerInt);
           const tick = () => {
-            const elapsed = Math.floor((Date.now() - session.startMs) / 1000);
-            const rem = Math.max(0, session.limitSec - elapsed);
-            const m = Math.floor(rem / 60), s = rem % 60;
-            document.getElementById("runTimer").textContent = (mode === "proctored" ? "⏱ " : "Elapsed ") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+            const rem = Math.max(0, session.limitSec - Math.floor((Date.now() - session.startMs) / 1000));
+            document.getElementById("runTimer").textContent = String(Math.floor(rem / 60)).padStart(2, "0") + ":" + String(rem % 60).padStart(2, "0");
           };
-          tick();
-          session.timerInt = setInterval(tick, 1000);
+          tick(); session.timerInt = setInterval(tick, 1000);
           renderActiveQuestion();
-        } catch (ex) {
-          UI.showToast("Failed to start exam: " + ex.message);
-        }
+        } catch (ex) { UI.showToast(ex.message); }
       }
 
       function renderActiveQuestion() {
         if (!session) return;
         const q = session.questions[session.curIdx];
-        // Question nav grid
         const nav = document.getElementById("qNavGrid");
         nav.innerHTML = session.questions.map((item, i) => {
-          const ans = session.answers[item.id];
-          const hasAns = Array.isArray(ans) ? ans.length > 0 : ans != null;
+          const hasAns = (session.answers[item.id] || []).length > 0;
           const cls = ["q-pill"];
-          if (i === session.curIdx) cls.push("cur");
-          else if (hasAns) cls.push("ans");
+          if (i === session.curIdx) cls.push("cur"); else if (hasAns) cls.push("ans");
           if (session.flagged.has(item.id)) cls.push("flg");
           return '<button type="button" class="' + cls.join(" ") + '" data-qidx="' + i + '">' + (i + 1) + "</button>";
         }).join("");
         nav.querySelectorAll("[data-qidx]").forEach((b) => b.addEventListener("click", () => { session.curIdx = Number(b.getAttribute("data-qidx")); renderActiveQuestion(); }));
 
-        const picked = session.answers[q.id] || [];
-        const chk = session.checked[q.id];
-
+        const picked = session.answers[q.id] || [], chk = session.checked[q.id];
         const optsHtml = q.options.map((opt, idx) => {
           const isPicked = picked.includes(idx);
           let cls = "diag-opt";
-          if (chk) {
-            if (chk.correctIndices.includes(idx)) cls += " ok";
-            else if (isPicked) cls += " bad";
-          } else if (isPicked) {
-            cls += " picked";
-          }
-          return (
-            '<div class="' + cls + '" data-optidx="' + idx + '">' +
-            '  <span class="opt-letter">' + String.fromCharCode(65 + idx) + '</span>' +
-            '  <div style="font-size:14.5px;color:var(--ink-900);line-height:1.5;">' + esc(opt) + '</div>' +
-            '</div>'
-          );
+          if (chk) { if (chk.correctIndices.includes(idx)) cls += " ok"; else if (isPicked) cls += " bad"; }
+          else if (isPicked) cls += " picked";
+          return '<div class="' + cls + '" data-optidx="' + idx + '"><span class="opt-letter">' + String.fromCharCode(65 + idx) + '</span><div style="font-size:14.5px;line-height:1.5;">' + esc(opt) + "</div></div>";
         }).join("");
 
         document.getElementById("qStage").innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
-          '  <span class="tag tag-accent">Question ' + (session.curIdx + 1) + ' of ' + session.questions.length + '</span>' +
-          '  <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);">Domain: ' + esc(q.domain) + (q.is_multi ? " · SELECT MULTIPLE" : "") + '</span>' +
+          '  <span class="badge">Question ' + (session.curIdx + 1) + ' of ' + session.questions.length + '</span>' +
+          '  <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);">' + esc(q.domain) + (q.is_multi ? " · Select multiple" : "") + '</span>' +
           '</div>' +
-          '<p style="font-size:16px;font-weight:700;color:var(--ink-950);line-height:1.55;margin:0 0 16px;">' + esc(q.question) + '</p>' +
+          '<p style="font-size:16px;font-weight:600;color:var(--ink-950);line-height:1.55;margin:0 0 16px;">' + esc(q.question) + '</p>' +
           optsHtml +
-          (chk
-            ? '<div style="margin-top:14px;padding:15px 18px;border-radius:10px;background:' + (chk.isCorrect ? "#ECFDF5;border:1px solid #10B981;color:#065F46;" : "#FEF2F2;border:1px solid #EF4444;color:#991B1B;") + 'font-size:13.5px;line-height:1.6;">' +
-              '<strong>' + (chk.isCorrect ? "✓ Correct!" : "✗ Incorrect — Correct Answer: " + chk.correctIndices.map((i) => String.fromCharCode(65 + i)).join(", ")) + '</strong><br />' +
-              esc(chk.explanation) + '</div>'
-            : "");
+          (chk ? '<div style="margin-top:14px;padding:14px 16px;border-radius:9px;background:' + (chk.isCorrect ? "var(--emerald-soft);color:#065F46;" : "var(--primary-soft);color:#9F1239;") + 'font-size:13.5px;line-height:1.6;"><strong>' + (chk.isCorrect ? "Correct." : "Correct Answer: " + chk.correctIndices.map((i) => String.fromCharCode(65 + i)).join(", ")) + "</strong><br />" + esc(chk.explanation) + "</div>" : "");
 
         document.getElementById("qStage").querySelectorAll("[data-optidx]").forEach((el) => {
           el.addEventListener("click", () => {
             if (session.checked[q.id]) return;
             const idx = Number(el.getAttribute("data-optidx"));
-            if (q.is_multi) {
-              const cur = new Set(session.answers[q.id] || []);
-              if (cur.has(idx)) cur.delete(idx); else cur.add(idx);
-              session.answers[q.id] = Array.from(cur).sort((a, b) => a - b);
-            } else {
-              session.answers[q.id] = [idx];
-            }
+            if (q.is_multi) { const s = new Set(session.answers[q.id] || []); s.has(idx) ? s.delete(idx) : s.add(idx); session.answers[q.id] = Array.from(s).sort((a, b) => a - b); }
+            else session.answers[q.id] = [idx];
             renderActiveQuestion();
           });
         });
-
         document.getElementById("btnPrevQ").disabled = session.curIdx === 0;
-        document.getElementById("btnNextQ").textContent = session.curIdx >= session.questions.length - 1 ? "Review & Submit →" : "Next Question →";
+        document.getElementById("btnNextQ").textContent = session.curIdx >= session.questions.length - 1 ? "Submit Exam" : "Next Question";
       }
 
       async function checkPracticeQuestion() {
-        if (!session) return;
-        const q = session.questions[session.curIdx];
-        const sel = session.answers[q.id] || [];
-        if (!sel.length) { UI.showToast("Select an answer option first."); return; }
-        const res = await API.apiFetch("/api/exams/check-question", {
-          method: "POST",
-          body: { questionId: q.id, selected: sel },
-        });
-        session.checked[q.id] = res;
+        const q = session.questions[session.curIdx], sel = session.answers[q.id] || [];
+        if (!sel.length) { UI.showToast("Select an answer first."); return; }
+        session.checked[q.id] = await API.apiFetch("/api/exams/check-question", { method: "POST", body: { questionId: q.id, selected: sel } });
         renderActiveQuestion();
       }
 
       async function submitExam() {
-        if (!session) return;
         clearInterval(session.timerInt);
-        const durationSec = Math.floor((Date.now() - session.startMs) / 1000);
         try {
-          const res = await API.apiFetch("/api/exams/submit", {
-            method: "POST",
-            body: { attemptId: session.attemptId, answers: session.answers, durationSec },
-          });
+          const res = await API.apiFetch("/api/exams/submit", { method: "POST", body: { attemptId: session.attemptId, answers: session.answers, durationSec: Math.floor((Date.now() - session.startMs) / 1000) } });
           document.getElementById("examActive").classList.add("hidden");
           document.getElementById("examResults").classList.remove("hidden");
           renderResults(res);
           API.refreshUser();
-        } catch (ex) {
-          UI.showToast("Grading failed: " + ex.message);
-        }
+        } catch (ex) { UI.showToast(ex.message); }
       }
 
       function renderResults(res) {
-        const host = document.getElementById("resultsCard");
         const certBanner = res.issuedCert
-          ? '<div style="margin:18px 0;padding:18px 20px;border-radius:12px;background:#ECFDF5;border:2px solid #10B981;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">' +
-            '  <div><div style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:#047857;">✓ CRYPTOGRAPHIC CERTIFICATE ISSUED &amp; SIGNED IN CLOUDFLARE D1</div>' +
-            '  <div style="font-size:18px;font-weight:800;color:#064E3B;">Credential ID: ' + esc(res.issuedCert.cert_id) + '</div></div>' +
-            '  <a class="btn btn-emerald btn-sm" href="verify.html?id=' + encodeURIComponent(res.issuedCert.cert_id) + '">View &amp; Print Verified Certificate →</a>' +
-            '</div>'
-          : (!API.getUser() && res.passed
-            ? '<div style="margin:16px 0;padding:14px 16px;border-radius:10px;background:#EFF6FF;border:1px solid #93C5FD;font-size:13.5px;"><strong>You passed!</strong> Sign in or launch the Demo Workspace before your next attempt to automatically mint cryptographically verified Certificates &amp; sync SM-2 review queues.</div>'
-            : "");
+          ? '<div style="margin:18px 0;padding:16px 20px;border-radius:10px;background:var(--emerald-soft);border:1px solid #A7F3D0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;"><div><div class="eyebrow" style="color:#047857;">Certificate Issued</div><div style="font-size:17px;font-weight:700;color:#064E3B;">Credential ID: ' + esc(res.issuedCert.cert_id) + '</div></div><a class="btn btn-emerald btn-xs" href="verify.html?id=' + encodeURIComponent(res.issuedCert.cert_id) + '">View &amp; Download Certificate</a></div>' : "";
 
-        const reviewHtml = (res.review || []).map((r, i) =>
-          '<details class="faq-item" style="margin-bottom:8px;">' +
-          '  <summary style="font-size:14px;">' +
-          '    <span><strong style="color:' + (r.isCorrect ? "#047857" : "#DC2626") + ';margin-right:8px;">' + (r.isCorrect ? "✓ PASS" : "✗ MISS") + '</strong> Q' + (i + 1) + ': ' + esc(r.question.slice(0, 120)) + (r.question.length > 120 ? "..." : "") + '</span>' +
-          '  </summary>' +
-          '  <div class="faq-body">' +
-          '    <p style="margin:0 0 8px;font-weight:700;color:var(--ink-950);">' + esc(r.question) + '</p>' +
-          '    <div style="font-family:var(--font-mono);font-size:12px;margin-bottom:8px;">Your Answer: <strong>' + (r.selected.length ? r.selected.map((x) => String.fromCharCode(65 + x)).join(", ") : "Unanswered") + '</strong> · Correct: <strong style="color:#047857;">' + r.correctIndices.map((x) => String.fromCharCode(65 + x)).join(", ") + '</strong> · Domain: ' + esc(r.domain) + '</div>' +
-          '    <p style="margin:0;color:var(--ink-700);">' + esc(r.explanation) + '</p>' +
-          '  </div>' +
-          '</details>'
-        ).join("");
-
-        host.innerHTML =
+        document.getElementById("resultsCard").innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;">' +
-          '  <div>' +
-          '    <span class="tag ' + (res.passed ? "tag-live" : "tag-accent") + '">' + (res.passed ? "PASSED OFFICIAL CUT-SCORE" : "NEEDS REINFORCEMENT — QUEUED IN SM-2") + '</span>' +
-          '    <h2 style="font-size:28px;margin:8px 0 2px;">' + esc(res.track?.title || "Exam Complete") + '</h2>' +
-          '  </div>' +
-          '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '    <button type="button" class="btn btn-outline btn-sm" id="btnBackLobby">← All 26 Tracks</button>' +
-          '    <a class="btn btn-primary btn-sm" href="go/' + encodeURIComponent(res.track?.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Unlock Full 6-Exam Pack ($9.99) →</a>' +
-          '  </div>' +
+          '  <div><span class="badge ' + (res.passed ? "badge-green" : "badge-primary") + '">' + (res.passed ? "Passed" : "Needs Review") + '</span><h2 style="font-size:26px;margin-top:8px;">' + esc(res.track?.title || "Exam Results") + '</h2></div>' +
+          '  <div style="display:flex;gap:8px;"><button type="button" class="btn btn-outline btn-xs" id="btnBackLobby">All Tracks</button><a class="btn btn-primary btn-xs" href="go/' + encodeURIComponent(res.track?.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Full 6-Exam Course</a></div>' +
           '</div>' +
-          '<div class="metric-strip-4">' +
-          '  <div class="metric-tile"><div class="m-lbl">Score</div><div class="m-val" style="color:' + (res.passed ? "#047857" : "#DC2626") + ';">' + res.scorePct + '%</div></div>' +
-          '  <div class="metric-tile"><div class="m-lbl">Pass Threshold</div><div class="m-val">' + res.passThreshold + '%</div></div>' +
+          '<div class="metric-strip-4" style="margin-bottom:16px;">' +
+          '  <div class="metric-tile"><div class="m-lbl">Score</div><div class="m-val">' + res.scorePct + '%</div></div>' +
+          '  <div class="metric-tile"><div class="m-lbl">Pass Score</div><div class="m-val">' + res.passThreshold + '%</div></div>' +
           '  <div class="metric-tile"><div class="m-lbl">Correct</div><div class="m-val">' + res.correctCount + '/' + res.totalQuestions + '</div></div>' +
-          '  <div class="metric-tile"><div class="m-lbl">Status</div><div class="m-val">' + (res.passed ? "PASS ✓" : "STUDY") + '</div></div>' +
-          '</div>' +
-          certBanner +
-          '<div id="resDomainChart" class="chart-box" style="height:260px;margin-bottom:20px;"></div>' +
-          '<h3 style="margin:0 0 12px;">Complete Question-by-Question Rationale Review</h3>' +
-          reviewHtml;
+          '  <div class="metric-tile"><div class="m-lbl">Outcome</div><div class="m-val">' + (res.passed ? "Pass" : "Review") + '</div></div>' +
+          '</div>' + certBanner +
+          '<div id="resDomainChart" class="chart-box" style="height:240px;margin-bottom:20px;"></div>' +
+          '<h3 style="font-family:var(--font-sans);font-size:16px;font-weight:700;margin-bottom:10px;">Question Review</h3>' +
+          (res.review || []).map((r, i) =>
+            '<details class="faq-item" style="margin-bottom:8px;"><summary><span><strong style="color:' + (r.isCorrect ? "var(--emerald)" : "var(--primary)") + ';margin-right:8px;">' + (r.isCorrect ? "Correct" : "Missed") + '</strong> Q' + (i + 1) + ': ' + esc(r.question.slice(0, 115)) + '</span></summary>' +
+            '<div class="faq-body"><p style="margin:0 0 8px;font-weight:600;">' + esc(r.question) + '</p><div style="font-family:var(--font-mono);font-size:11.5px;margin-bottom:8px;">Your Answer: ' + (r.selected.length ? r.selected.map((x) => String.fromCharCode(65 + x)).join(", ") : "None") + ' · Correct: ' + r.correctIndices.map((x) => String.fromCharCode(65 + x)).join(", ") + '</div><p style="margin:0;">' + esc(r.explanation) + '</p></div></details>'
+          ).join("");
 
-        document.getElementById("btnBackLobby").addEventListener("click", () => {
-          document.getElementById("examResults").classList.add("hidden");
-          document.getElementById("examLobby").classList.remove("hidden");
-          loadTracks();
-        });
-
+        document.getElementById("btnBackLobby").addEventListener("click", () => { document.getElementById("examResults").classList.add("hidden"); document.getElementById("examLobby").classList.remove("hidden"); loadTracks(); });
         const domains = res.domainBreakdown || [];
-        const ch = window.echarts.init(document.getElementById("resDomainChart"));
-        ch.setOption({
-          tooltip: { trigger: "axis" },
-          grid: { left: 180, right: 28, top: 18, bottom: 26 },
-          xAxis: { type: "value", max: 100, name: "%" },
-          yAxis: { type: "category", data: domains.map((d) => d.domain.slice(0, 28)) },
-          series: [{
-            type: "bar",
-            data: domains.map((d) => ({ value: d.pct, itemStyle: { color: d.pct >= res.passThreshold ? "#10B981" : "#EF4444" } })),
-          }],
+        window.echarts.init(document.getElementById("resDomainChart")).setOption({
+          tooltip: { trigger: "axis" }, grid: { left: 170, right: 24, top: 14, bottom: 24 },
+          xAxis: { type: "value", max: 100 }, yAxis: { type: "category", data: domains.map((d) => d.domain.slice(0, 26)) },
+          series: [{ type: "bar", data: domains.map((d) => ({ value: d.pct, itemStyle: { color: d.pct >= res.passThreshold ? "#059669" : "#E11D48" } })) }],
         });
       }
 
       document.getElementById("trackSearch").addEventListener("input", renderTracks);
       document.getElementById("vendorFilter").addEventListener("change", renderTracks);
       document.getElementById("btnPrevQ").addEventListener("click", () => { if (session && session.curIdx > 0) { session.curIdx--; renderActiveQuestion(); } });
-      document.getElementById("btnNextQ").addEventListener("click", () => {
-        if (!session) return;
-        if (session.curIdx >= session.questions.length - 1) submitExam();
-        else { session.curIdx++; renderActiveQuestion(); }
-      });
-      document.getElementById("btnFlagQ").addEventListener("click", () => {
-        if (!session) return;
-        const id = session.questions[session.curIdx].id;
-        if (session.flagged.has(id)) session.flagged.delete(id); else session.flagged.add(id);
-        renderActiveQuestion();
-      });
+      document.getElementById("btnNextQ").addEventListener("click", () => { if (!session) return; if (session.curIdx >= session.questions.length - 1) submitExam(); else { session.curIdx++; renderActiveQuestion(); } });
+      document.getElementById("btnFlagQ").addEventListener("click", () => { if (!session) return; const id = session.questions[session.curIdx].id; session.flagged.has(id) ? session.flagged.delete(id) : session.flagged.add(id); renderActiveQuestion(); });
       document.getElementById("btnCheckPractice").addEventListener("click", checkPracticeQuestion);
       document.getElementById("btnSubmitExam").addEventListener("click", submitExam);
-      document.getElementById("btnAbortExam").addEventListener("click", () => {
-        if (session) clearInterval(session.timerInt);
-        session = null;
-        document.getElementById("examActive").classList.add("hidden");
-        document.getElementById("examLobby").classList.remove("hidden");
-      });
+      document.getElementById("btnAbortExam").addEventListener("click", () => { if (session) clearInterval(session.timerInt); session = null; document.getElementById("examActive").classList.add("hidden"); document.getElementById("examLobby").classList.remove("hidden"); });
 
       API.onAuthChange(() => loadTracks());
       loadTracks();

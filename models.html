@@ -3,243 +3,211 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Excel Formula Engine (24 Real Wall Street Models) &amp; Quant Lab — DeskSide Academy</title>
-  <meta name="description" content="Edit real multi-sheet Wall Street Excel financial models (5,411 live formulas) in your browser with cascading recalculation, guided MBA formula grading, Apache ECharts quant simulators, and Mermaid architecture blueprints." />
+  <title>Financial Modeling Workbench — DeskSide Academy</title>
+  <meta name="description" content="Edit 24 live institutional Excel financial models in your browser with real-time formula recalculation, guided checkpoints, valuation simulators, and architecture diagrams." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="siteHeader"></div>
 
-  <!-- Top Workbench Hero & Mode Switcher -->
-  <section class="bg-grid-light" style="padding:26px 0 22px;border-bottom:1px solid var(--border);">
-    <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
-        <div>
-          <span class="code-eyebrow">// live institutional spreadsheet engine · 24 real .xlsx models · 5,411 formulas + echarts + mermaid</span>
-          <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">Wall Street Live Excel Workbench &amp; Quantitative Modeling Lab</h1>
-          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Click any cell to edit live formulas (<code>=D6*(1+'01_Assumptions'!E8)</code>, <code>=SUM()</code>, <code>=NPV()</code>, <code>=IRR()</code>), watch cross-sheet models recalculate in real time, and pass auto-graded MBA modeling checkpoints.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <div class="view-toggle">
-            <button type="button" id="tabBtnExcel" class="active">📊 Live Excel Engine (24)</button>
-            <button type="button" id="tabBtnQuant">📈 Quant &amp; FinOps Sims (5)</button>
-            <button type="button" id="tabBtnArch">🗺️ AI Blueprints (5)</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnClaimFinCert">🏅 Claim Finance Cert</button>
+  <!-- Compact Single-Row Workspace Toolbar -->
+  <div class="ws-bar">
+    <div class="ws-bar-inner">
+      <div class="ws-title-group">
+        <h1 class="ws-title">Financial Modeling Lab</h1>
+        <div class="seg-toggle">
+          <button type="button" id="tabBtnExcel" class="active">Live Spreadsheets (24)</button>
+          <button type="button" id="tabBtnQuant">Valuation &amp; Risk Simulators</button>
+          <button type="button" id="tabBtnArch">Architecture Blueprints</button>
         </div>
       </div>
+      <button type="button" class="btn btn-dark btn-xs" id="btnClaimFinCert">Claim Finance Certificate</button>
     </div>
-  </section>
+  </div>
 
-  <!-- ====================================================================== -->
-  <!-- TAB 1: LIVE INTERACTIVE EXCEL WORKBOOK ENGINE (24 REAL .XLSX MODELS)   -->
-  <!-- ====================================================================== -->
-  <section id="paneExcel" style="padding:24px 0 56px;background:var(--bg-canvas);">
-    <div class="container">
-      <div class="workbench-grid" style="grid-template-columns:300px minmax(0,1fr);">
-        <!-- Left Workbook Selector -->
-        <aside class="card" style="padding:14px;max-height:calc(100vh - 110px);position:sticky;top:86px;overflow:hidden;display:flex;flex-direction:column;">
-          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--brand-600);margin-bottom:8px;">// 24 REAL .XLSX WORKBOOKS</div>
+  <!-- TAB 1: LIVE INTERACTIVE EXCEL WORKBOOKS -->
+  <section id="paneExcel" style="padding:18px 0 48px;background:var(--bg-subtle);">
+    <div class="container-wide">
+      <div class="workbench-grid" style="grid-template-columns:290px minmax(0,1fr);">
+        <aside class="card" style="padding:12px;max-height:calc(100vh - 140px);position:sticky;top:82px;overflow:hidden;display:flex;flex-direction:column;">
           <select id="wbCatFilter" style="width:100%;padding:7px 9px;font-size:13px;margin-bottom:10px;">
-            <option value="all">All Categories (24 Workbooks)</option>
-            <option value="Wall Street Core">MBA Wall Street Core (12)</option>
-            <option value="CFO Excel AI">Zero-to-CFO Excel AI (4)</option>
-            <option value="Copilot Agents">Copilot Excel Agents (4)</option>
-            <option value="Python Quant">Python in Excel Quant (4)</option>
+            <option value="all">All Models (24)</option>
+            <option value="Wall Street Core">Wall Street Core (12)</option>
+            <option value="CFO Excel AI">Executive FP&amp;A (4)</option>
+            <option value="Copilot Agents">Copilot Workflows (4)</option>
+            <option value="Python Quant">Python Quant Models (4)</option>
           </select>
-          <div id="wbListHost" style="overflow-y:auto;display:grid;gap:7px;flex:1;"></div>
+          <div id="wbListHost" style="overflow-y:auto;display:grid;gap:6px;flex:1;"></div>
         </aside>
 
-        <!-- Right Interactive Spreadsheet + Guided Challenge + Live Chart -->
         <main style="min-width:0;display:grid;gap:14px;">
-          <!-- Guided Formula Challenge Bar -->
-          <div class="card" style="padding:18px 20px;" id="wbChallengeCard">
+          <div class="card" style="padding:16px 20px;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
               <div>
-                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:5px;" id="wbBadges"></div>
-                <h2 id="wbTitle" style="font-size:22px;margin:0;">Loading institutional workbook...</h2>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;" id="wbBadges"></div>
+                <h2 id="wbTitle" style="font-size:22px;">Loading workbook...</h2>
               </div>
               <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                <a id="wbDownloadLink" class="btn btn-outline btn-xs" href="#" download>⬇ Download .xlsx</a>
-                <a id="wbLearnLink" class="btn btn-outline btn-xs" href="learn.html?course=mba-financial-modeling">📖 Open Guided Lesson</a>
+                <a id="wbDownloadLink" class="btn btn-outline btn-xs" href="#" download>Download .xlsx</a>
+                <a id="wbLearnLink" class="btn btn-outline btn-xs" href="learn.html?course=mba-financial-modeling">Open Guided Lesson</a>
               </div>
             </div>
-            <div id="wbChallengeControls" style="margin-top:12px;padding:13px 15px;border-radius:10px;background:var(--bg-canvas);border:1px solid var(--border);"></div>
+            <div id="wbChallengeControls" style="margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);"></div>
           </div>
 
-          <!-- Real Excel Formula Grid Shell -->
           <div class="xl-shell">
             <div class="xl-toolbar">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                 <strong id="xlToolbarName">Workbook</strong>
-                <span style="font-family:var(--font-mono);font-size:11px;color:#93C5FD;">Blue = Hardcoded Input · Black = Formula · Green = Cross-Sheet Link</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;">Blue: Input · Black: Formula · Green: Cross-Sheet Link</span>
               </div>
-              <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnToggleShowFormulas">fx Show Formulas</button>
-                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnResetWorkbook">↺ Reset Model</button>
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="btn btn-ghost-dark btn-xs" id="btnToggleShowFormulas">Show Formulas</button>
+                <button type="button" class="btn btn-ghost-dark btn-xs" id="btnResetWorkbook">Reset Model</button>
               </div>
             </div>
             <div class="xl-formula-bar">
-              <div class="xl-cell-ref" id="xlCellRef">A1</div>
+              <div class="xl-cell-ref" id="xlCellRef">C8</div>
               <span class="xl-fx-badge">fx</span>
-              <input type="text" id="xlFormulaInput" class="xl-formula-input" placeholder="Select a cell or type an Excel formula starting with = (Press Enter to recalculate)" />
-              <button type="button" class="btn btn-primary btn-xs" id="btnApplyCell">Apply (Enter)</button>
+              <input type="text" id="xlFormulaInput" class="xl-formula-input" placeholder="Select a cell or enter a formula starting with = ..." />
+              <button type="button" class="btn btn-dark btn-xs" id="btnApplyCell">Apply</button>
             </div>
             <div class="xl-grid-wrap" id="xlGridWrap"></div>
             <div class="xl-tabs" id="xlTabs"></div>
           </div>
 
-          <!-- Live Apache ECharts Graph Synced Automatically to Current Sheet Numeric Rows -->
-          <div class="card" style="padding:18px 20px;">
+          <div class="card" style="padding:16px 20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
               <div>
-                <span class="code-eyebrow">// live sheet-linked apache echarts visualization</span>
-                <div style="font-weight:800;font-size:16px;color:var(--ink-950);">Real-Time Financial Series (Updates Instantly When You Edit Spreadsheet Inputs!)</div>
+                <span class="eyebrow">Live Model Output</span>
+                <div style="font-weight:700;font-size:15px;color:var(--ink-950);">Dynamic Financial Series (Recalculates on Cell Edit)</div>
               </div>
-              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--emerald-600);font-weight:700;" id="xlChartMeta">Auto-synced to active tab</span>
+              <span class="badge" id="xlChartMeta">Active sheet</span>
             </div>
-            <div id="xlLiveChart" class="chart-box" style="height:290px;"></div>
+            <div id="xlLiveChart" class="chart-box" style="height:270px;"></div>
           </div>
         </main>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================== -->
-  <!-- TAB 2: 5 INTERACTIVE QUANTITATIVE & LLM FINOPS SIMULATORS              -->
-  <!-- ====================================================================== -->
-  <section id="paneQuant" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <!-- TAB 2: VALUATION & RISK SIMULATORS -->
+  <section id="paneQuant" class="hidden" style="padding:22px 0 48px;background:var(--bg-subtle);">
     <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;" id="simPills">
-        <button type="button" class="choice-pill active" data-sim="dcf">1. Wall Street 5-Yr DCF + 25-Cell Heatmap</button>
-        <button type="button" class="choice-pill" data-sim="lbo">2. LBO IRR / MOIC &amp; Debt Paydown</button>
-        <button type="button" class="choice-pill" data-sim="bsm">3. Black-Scholes Options &amp; Greeks</button>
-        <button type="button" class="choice-pill" data-sim="mc">4. 1,000-Trial Live Monte Carlo</button>
-        <button type="button" class="choice-pill" data-sim="finops">5. Enterprise LLM Prompt-Cache FinOps</button>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;" id="simPills">
+        <button type="button" class="pill-btn active" data-sim="dcf">5-Year DCF &amp; Sensitivity</button>
+        <button type="button" class="pill-btn" data-sim="lbo">LBO Returns &amp; Paydown</button>
+        <button type="button" class="pill-btn" data-sim="bsm">Black-Scholes &amp; Greeks</button>
+        <button type="button" class="pill-btn" data-sim="mc">Monte Carlo Risk</button>
+        <button type="button" class="pill-btn" data-sim="finops">AI Infrastructure Cost</button>
       </div>
 
-      <!-- SIM 1: DCF -->
       <div id="sim_dcf" class="card" style="padding:24px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <span class="code-eyebrow">// institutional dcf valuation · wacc × terminal growth matrix</span>
-            <h2 style="font-size:24px;margin:2px 0 0;">5-Year Unlevered Free Cash Flow &amp; Implied Share Price</h2>
-          </div>
-          <button type="button" class="btn btn-outline btn-xs" id="btnExportDcfCsv">⬇ Export Model CSV</button>
+          <div><span class="eyebrow">Discounted Cash Flow</span><h2 style="font-size:24px;margin-top:3px;">5-Year Unlevered FCF &amp; WACC Sensitivity</h2></div>
+          <button type="button" class="btn btn-outline btn-xs" id="btnExportDcfCsv">Export CSV</button>
         </div>
-        <div class="metric-strip-4" id="dcfMetrics"></div>
-        <div class="grid-2" style="grid-template-columns:minmax(250px,0.75fr) minmax(0,1.25fr);align-items:start;">
-          <div style="display:grid;gap:12px;padding:16px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:10px;">
-            <label style="font-size:13px;font-weight:700;">Base Revenue ($M): <strong id="vDcfRev">250</strong><input type="range" id="sDcfRev" min="50" max="2000" step="25" value="250" /></label>
-            <label style="font-size:13px;font-weight:700;">Year-1 Growth (%): <strong id="vDcfG">22%</strong><input type="range" id="sDcfG" min="4" max="45" step="1" value="22" /></label>
-            <label style="font-size:13px;font-weight:700;">EBITDA Margin (%): <strong id="vDcfM">28%</strong><input type="range" id="sDcfM" min="10" max="55" step="1" value="28" /></label>
-            <label style="font-size:13px;font-weight:700;">WACC (%): <strong id="vDcfWacc">9.5%</strong><input type="range" id="sDcfWacc" min="6.5" max="15" step="0.5" value="9.5" /></label>
-            <label style="font-size:13px;font-weight:700;">Terminal Growth (%): <strong id="vDcfTg">3.0%</strong><input type="range" id="sDcfTg" min="1.5" max="4.5" step="0.5" value="3.0" /></label>
-            <label style="font-size:13px;font-weight:700;">Net Debt ($M): <strong id="vDcfDebt">120</strong><input type="range" id="sDcfDebt" min="-200" max="800" step="20" value="120" /></label>
+        <div class="metric-strip-4" id="dcfMetrics" style="margin-bottom:16px;"></div>
+        <div class="grid-2" style="grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);align-items:start;">
+          <div style="display:grid;gap:11px;padding:16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;">
+            <label style="font-size:13px;font-weight:600;">Base Revenue ($M): <strong id="vDcfRev">250</strong><input type="range" id="sDcfRev" min="50" max="2000" step="25" value="250" /></label>
+            <label style="font-size:13px;font-weight:600;">Year-1 Growth (%): <strong id="vDcfG">22%</strong><input type="range" id="sDcfG" min="4" max="45" step="1" value="22" /></label>
+            <label style="font-size:13px;font-weight:600;">EBITDA Margin (%): <strong id="vDcfM">28%</strong><input type="range" id="sDcfM" min="10" max="55" step="1" value="28" /></label>
+            <label style="font-size:13px;font-weight:600;">WACC (%): <strong id="vDcfWacc">9.5%</strong><input type="range" id="sDcfWacc" min="6.5" max="15" step="0.5" value="9.5" /></label>
+            <label style="font-size:13px;font-weight:600;">Terminal Growth (%): <strong id="vDcfTg">3.0%</strong><input type="range" id="sDcfTg" min="1.5" max="4.5" step="0.5" value="3.0" /></label>
+            <label style="font-size:13px;font-weight:600;">Net Debt ($M): <strong id="vDcfDebt">120</strong><input type="range" id="sDcfDebt" min="-200" max="800" step="20" value="120" /></label>
           </div>
           <div>
-            <div id="dcfChart" class="chart-box" style="height:280px;margin-bottom:14px;"></div>
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-700);margin-bottom:6px;">25-CELL IMPLIED SHARE PRICE SENSITIVITY (WACC vs TERMINAL GROWTH · 50M SHARES)</div>
+            <div id="dcfChart" class="chart-box" style="height:260px;margin-bottom:14px;"></div>
+            <div class="eyebrow" style="margin-bottom:6px;">Implied Share Price Sensitivity (WACC vs. Terminal Growth)</div>
             <div class="table-wrap" id="dcfHeatmap"></div>
           </div>
         </div>
       </div>
 
-      <!-- SIM 2: LBO -->
       <div id="sim_lbo" class="card hidden" style="padding:24px;">
-        <span class="code-eyebrow">// private equity leveraged buyout model</span>
-        <h2 style="font-size:24px;margin:2px 0 14px;">LBO IRR, MOIC &amp; 5-Year Debt Paydown Waterfall</h2>
-        <div class="metric-strip-4" id="lboMetrics"></div>
-        <div class="grid-2" style="grid-template-columns:minmax(250px,0.75fr) minmax(0,1.25fr);">
-          <div style="display:grid;gap:12px;padding:16px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:10px;">
-            <label style="font-size:13px;font-weight:700;">Entry EBITDA ($M): <strong id="vLboEb">100</strong><input type="range" id="sLboEb" min="25" max="400" step="5" value="100" /></label>
-            <label style="font-size:13px;font-weight:700;">Entry Multiple (x): <strong id="vLboEm">10.0x</strong><input type="range" id="sLboEm" min="6" max="16" step="0.5" value="10" /></label>
-            <label style="font-size:13px;font-weight:700;">Exit Multiple (x): <strong id="vLboXm">11.0x</strong><input type="range" id="sLboXm" min="6" max="18" step="0.5" value="11" /></label>
-            <label style="font-size:13px;font-weight:700;">Initial Leverage (x EBITDA): <strong id="vLboLev">5.5x</strong><input type="range" id="sLboLev" min="2" max="7.5" step="0.5" value="5.5" /></label>
-            <label style="font-size:13px;font-weight:700;">EBITDA Growth / Yr (%): <strong id="vLboG">9%</strong><input type="range" id="sLboG" min="2" max="20" step="1" value="9" /></label>
+        <span class="eyebrow">Private Equity Modeling</span>
+        <h2 style="font-size:24px;margin:3px 0 14px;">LBO IRR, MOIC &amp; Debt Paydown</h2>
+        <div class="metric-strip-4" id="lboMetrics" style="margin-bottom:16px;"></div>
+        <div class="grid-2" style="grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);">
+          <div style="display:grid;gap:11px;padding:16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;">
+            <label style="font-size:13px;font-weight:600;">Entry EBITDA ($M): <strong id="vLboEb">100</strong><input type="range" id="sLboEb" min="25" max="400" step="5" value="100" /></label>
+            <label style="font-size:13px;font-weight:600;">Entry Multiple: <strong id="vLboEm">10.0x</strong><input type="range" id="sLboEm" min="6" max="16" step="0.5" value="10" /></label>
+            <label style="font-size:13px;font-weight:600;">Exit Multiple: <strong id="vLboXm">11.0x</strong><input type="range" id="sLboXm" min="6" max="18" step="0.5" value="11" /></label>
+            <label style="font-size:13px;font-weight:600;">Leverage (x EBITDA): <strong id="vLboLev">5.5x</strong><input type="range" id="sLboLev" min="2" max="7.5" step="0.5" value="5.5" /></label>
+            <label style="font-size:13px;font-weight:600;">EBITDA Growth / Yr: <strong id="vLboG">9%</strong><input type="range" id="sLboG" min="2" max="20" step="1" value="9" /></label>
           </div>
-          <div id="lboChart" class="chart-box" style="height:340px;"></div>
+          <div id="lboChart" class="chart-box" style="height:320px;"></div>
         </div>
       </div>
 
-      <!-- SIM 3: Black-Scholes -->
       <div id="sim_bsm" class="card hidden" style="padding:24px;">
-        <span class="code-eyebrow">// quantitative derivatives · black-scholes-merton</span>
-        <h2 style="font-size:24px;margin:2px 0 14px;">European Option Pricing, Full Greeks &amp; Payoff Curve</h2>
-        <div class="metric-strip-4" id="bsmMetrics"></div>
-        <div class="grid-2" style="grid-template-columns:minmax(250px,0.75fr) minmax(0,1.25fr);">
-          <div style="display:grid;gap:12px;padding:16px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:10px;">
-            <label style="font-size:13px;font-weight:700;">Spot Price S ($): <strong id="vBsmS">100</strong><input type="range" id="sBsmS" min="50" max="200" step="1" value="100" /></label>
-            <label style="font-size:13px;font-weight:700;">Strike Price K ($): <strong id="vBsmK">105</strong><input type="range" id="sBsmK" min="50" max="200" step="1" value="105" /></label>
-            <label style="font-size:13px;font-weight:700;">Volatility σ (%): <strong id="vBsmV">28%</strong><input type="range" id="sBsmV" min="5" max="90" step="1" value="28" /></label>
-            <label style="font-size:13px;font-weight:700;">Time to Expiry T (Yrs): <strong id="vBsmT">0.50</strong><input type="range" id="sBsmT" min="0.05" max="2.5" step="0.05" value="0.50" /></label>
-            <label style="font-size:13px;font-weight:700;">Risk-Free Rate r (%): <strong id="vBsmR">4.5%</strong><input type="range" id="sBsmR" min="0.5" max="8" step="0.25" value="4.5" /></label>
+        <span class="eyebrow">Derivatives Valuation</span>
+        <h2 style="font-size:24px;margin:3px 0 14px;">Black-Scholes Option Pricing &amp; Greeks</h2>
+        <div class="metric-strip-4" id="bsmMetrics" style="margin-bottom:16px;"></div>
+        <div class="grid-2" style="grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);">
+          <div style="display:grid;gap:11px;padding:16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;">
+            <label style="font-size:13px;font-weight:600;">Spot Price ($): <strong id="vBsmS">100</strong><input type="range" id="sBsmS" min="50" max="200" step="1" value="100" /></label>
+            <label style="font-size:13px;font-weight:600;">Strike Price ($): <strong id="vBsmK">105</strong><input type="range" id="sBsmK" min="50" max="200" step="1" value="105" /></label>
+            <label style="font-size:13px;font-weight:600;">Volatility (%): <strong id="vBsmV">28%</strong><input type="range" id="sBsmV" min="5" max="90" step="1" value="28" /></label>
+            <label style="font-size:13px;font-weight:600;">Time to Expiry (Yrs): <strong id="vBsmT">0.50</strong><input type="range" id="sBsmT" min="0.05" max="2.5" step="0.05" value="0.50" /></label>
+            <label style="font-size:13px;font-weight:600;">Risk-Free Rate (%): <strong id="vBsmR">4.5%</strong><input type="range" id="sBsmR" min="0.5" max="8" step="0.25" value="4.5" /></label>
           </div>
           <div>
-            <div id="bsmChart" class="chart-box" style="height:260px;margin-bottom:12px;"></div>
+            <div id="bsmChart" class="chart-box" style="height:250px;margin-bottom:12px;"></div>
             <div class="table-wrap" id="bsmGreeksTable"></div>
           </div>
         </div>
       </div>
 
-      <!-- SIM 4: Monte Carlo -->
       <div id="sim_mc" class="card hidden" style="padding:24px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <span class="code-eyebrow">// stochastic simulation · box-muller gbm · 1,000 trials</span>
-            <h2 style="font-size:24px;margin:2px 0 0;">Live Portfolio Monte Carlo VaR &amp; Quantile Distribution</h2>
-          </div>
-          <button type="button" class="btn btn-primary btn-xs" id="btnRerunMc">🎲 Re-Simulate 1,000 Paths</button>
+          <div><span class="eyebrow">Stochastic Risk</span><h2 style="font-size:24px;margin-top:3px;">1,000-Trial Portfolio Monte Carlo Simulation</h2></div>
+          <button type="button" class="btn btn-dark btn-xs" id="btnRerunMc">Run New Simulation</button>
         </div>
-        <div class="metric-strip-4" id="mcMetrics"></div>
-        <div class="grid-2" style="grid-template-columns:minmax(250px,0.7fr) minmax(0,1.3fr);">
-          <div style="display:grid;gap:12px;padding:16px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:10px;">
-            <label style="font-size:13px;font-weight:700;">Initial Capital ($K): <strong id="vMcCap">500</strong><input type="range" id="sMcCap" min="100" max="5000" step="100" value="500" /></label>
-            <label style="font-size:13px;font-weight:700;">Expected Return μ (%): <strong id="vMcMu">11%</strong><input type="range" id="sMcMu" min="3" max="22" step="1" value="11" /></label>
-            <label style="font-size:13px;font-weight:700;">Annual Volatility σ (%): <strong id="vMcSig">18%</strong><input type="range" id="sMcSig" min="5" max="45" step="1" value="18" /></label>
-            <label style="font-size:13px;font-weight:700;">Horizon (Years): <strong id="vMcYrs">10</strong><input type="range" id="sMcYrs" min="3" max="30" step="1" value="10" /></label>
+        <div class="metric-strip-4" id="mcMetrics" style="margin-bottom:16px;"></div>
+        <div class="grid-2" style="grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);">
+          <div style="display:grid;gap:11px;padding:16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;">
+            <label style="font-size:13px;font-weight:600;">Initial Capital ($K): <strong id="vMcCap">500</strong><input type="range" id="sMcCap" min="100" max="5000" step="100" value="500" /></label>
+            <label style="font-size:13px;font-weight:600;">Expected Return (%): <strong id="vMcMu">11%</strong><input type="range" id="sMcMu" min="3" max="22" step="1" value="11" /></label>
+            <label style="font-size:13px;font-weight:600;">Annual Volatility (%): <strong id="vMcSig">18%</strong><input type="range" id="sMcSig" min="5" max="45" step="1" value="18" /></label>
+            <label style="font-size:13px;font-weight:600;">Horizon (Years): <strong id="vMcYrs">10</strong><input type="range" id="sMcYrs" min="3" max="30" step="1" value="10" /></label>
           </div>
-          <div id="mcChart" class="chart-box" style="height:330px;"></div>
+          <div id="mcChart" class="chart-box" style="height:310px;"></div>
         </div>
       </div>
 
-      <!-- SIM 5: Enterprise LLM FinOps -->
       <div id="sim_finops" class="card hidden" style="padding:24px;">
-        <span class="code-eyebrow">// anthropic claude finops · 90% prompt caching + 50% batch api stack</span>
-        <h2 style="font-size:24px;margin:2px 0 14px;">Production AI Agent Monthly Token Cost &amp; Cache Optimization</h2>
-        <div class="metric-strip-4" id="finMetrics"></div>
-        <div class="grid-2" style="grid-template-columns:minmax(250px,0.75fr) minmax(0,1.25fr);">
-          <div style="display:grid;gap:12px;padding:16px;background:var(--bg-canvas);border:1px solid var(--border);border-radius:10px;">
-            <label style="font-size:13px;font-weight:700;">Monthly Agent Calls (K): <strong id="vFinCalls">500K</strong><input type="range" id="sFinCalls" min="50" max="5000" step="50" value="500" /></label>
-            <label style="font-size:13px;font-weight:700;">Shared Context Prefix (Tokens): <strong id="vFinPref">12,000</strong><input type="range" id="sFinPref" min="2000" max="60000" step="2000" value="12000" /></label>
-            <label style="font-size:13px;font-weight:700;">Cache Hit Rate (%): <strong id="vFinHit">85%</strong><input type="range" id="sFinHit" min="0" max="98" step="2" value="85" /></label>
-            <label style="font-size:13px;font-weight:700;">Batchable Async Share (%): <strong id="vFinBatch">40%</strong><input type="range" id="sFinBatch" min="0" max="100" step="5" value="40" /></label>
+        <span class="eyebrow">AI FinOps Modeling</span>
+        <h2 style="font-size:24px;margin:3px 0 14px;">Enterprise LLM Token Budget &amp; Prompt Caching</h2>
+        <div class="metric-strip-4" id="finMetrics" style="margin-bottom:16px;"></div>
+        <div class="grid-2" style="grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);">
+          <div style="display:grid;gap:11px;padding:16px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;">
+            <label style="font-size:13px;font-weight:600;">Monthly Agent Calls (K): <strong id="vFinCalls">500K</strong><input type="range" id="sFinCalls" min="50" max="5000" step="50" value="500" /></label>
+            <label style="font-size:13px;font-weight:600;">Shared Context Prefix (Tokens): <strong id="vFinPref">12,000</strong><input type="range" id="sFinPref" min="2000" max="60000" step="2000" value="12000" /></label>
+            <label style="font-size:13px;font-weight:600;">Cache Hit Rate (%): <strong id="vFinHit">85%</strong><input type="range" id="sFinHit" min="0" max="98" step="2" value="85" /></label>
+            <label style="font-size:13px;font-weight:600;">Async Batch Share (%): <strong id="vFinBatch">40%</strong><input type="range" id="sFinBatch" min="0" max="100" step="5" value="40" /></label>
           </div>
-          <div id="finChart" class="chart-box" style="height:330px;"></div>
+          <div id="finChart" class="chart-box" style="height:310px;"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================== -->
-  <!-- TAB 3: 5 INTERACTIVE MERMAID.JS ENTERPRISE ARCHITECTURE BLUEPRINTS     -->
-  <!-- ====================================================================== -->
-  <section id="paneArch" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <!-- TAB 3: ARCHITECTURE BLUEPRINTS -->
+  <section id="paneArch" class="hidden" style="padding:22px 0 48px;background:var(--bg-subtle);">
     <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="archPills"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;" id="archPills"></div>
       <div class="card" style="padding:24px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <span class="code-eyebrow">// live mermaid.js v11 interactive system architecture</span>
-            <h2 id="archTitle" style="font-size:24px;margin:2px 0 0;">Architecture Blueprint</h2>
-          </div>
-          <button type="button" class="btn btn-outline btn-xs" id="btnCopyMermaid">Copy Mermaid Source</button>
+          <div><span class="eyebrow">Reference Architecture</span><h2 id="archTitle" style="font-size:24px;margin-top:3px;">System Blueprint</h2></div>
+          <button type="button" class="btn btn-outline btn-xs" id="btnCopyMermaid">Copy Diagram Spec</button>
         </div>
-        <div id="mermaidHost" style="background:#FFFFFF;border:1px solid var(--border);border-radius:10px;padding:24px;overflow-x:auto;text-align:center;"></div>
+        <div id="mermaidHost" style="background:#FFFFFF;border:1px solid var(--border);border-radius:9px;padding:24px;overflow-x:auto;text-align:center;"></div>
       </div>
     </div>
   </section>
@@ -249,7 +217,6 @@
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
   <script src="excel-engine.js"></script>
   <script>
@@ -260,25 +227,13 @@
       const esc = UI.esc;
       UI.renderShell("models");
 
-      /* ==================================================================
-         PART 1: LIVE EXCEL ENGINE OVER 24 REAL INSTITUTIONAL WORKBOOKS
-         ================================================================== */
-      let wbIndex = [];
-      let activeWbMeta = null;
-      let engine = null;
-      let activeSheetIdx = 0;
-      let selectedCell = "A1";
-      let showFormulas = false;
-      let activeChallengeIdx = -1;
-      let completedSteps = new Set();
-      let xlChart = null;
+      let wbIndex = [], activeWbMeta = null, engine = null, activeSheetIdx = 0, selectedCell = "C8", showFormulas = false, activeChallengeIdx = -1, completedSteps = new Set(), xlChart = null;
 
       async function loadWorkbooksIndex() {
         const res = await fetch("content/workbooks/index.json");
         wbIndex = await res.json();
-        await syncWorkbookCloudProgress();
         renderWbList();
-
+        syncWorkbookCloudProgress();
         const qs = new URLSearchParams(location.search);
         const initWb = qs.get("wb");
         const pick = (initWb && wbIndex.find((w) => w.id === initWb)) || wbIndex.find((w) => w.id.includes("M47_03")) || wbIndex[0];
@@ -288,9 +243,7 @@
       async function syncWorkbookCloudProgress() {
         try {
           const res = await API.apiFetch("/api/workbooks/progress");
-          if (res.authenticated) {
-            (res.completed || []).forEach((r) => completedSteps.add(r.workbook_id + ":" + r.step_id));
-          }
+          if (res.authenticated) (res.completed || []).forEach((r) => completedSteps.add(r.workbook_id + ":" + r.step_id));
         } catch (_) {}
       }
 
@@ -302,11 +255,8 @@
           const isAct = activeWbMeta && activeWbMeta.id === w.id;
           return (
             '<button type="button" class="lab-list-item' + (isAct ? " active" : "") + '" data-wbid="' + esc(w.id) + '">' +
-            '  <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--brand-600);font-weight:700;">' +
-            '    <span>' + esc(w.category) + '</span><span>' + w.formula_count + ' fx</span>' +
-            '  </div>' +
-            '  <div style="font-size:13px;font-weight:700;color:var(--ink-950);line-height:1.3;">' + esc(w.title) + '</div>' +
-            '  <div style="font-size:11px;color:var(--ink-500);">' + w.sheet_count + ' tabs · ' + w.challenge_count + ' graded checkpoints</div>' +
+            '  <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);"><span>' + esc(w.category) + '</span><span>' + w.formula_count + ' formulas</span></div>' +
+            '  <div style="font-size:13px;font-weight:600;color:var(--ink-950);line-height:1.3;">' + esc(w.title) + '</div>' +
             '</button>'
           );
         }).join("");
@@ -314,33 +264,25 @@
       }
 
       async function openWorkbook(wbId) {
-        const meta = wbIndex.find((w) => w.id === wbId);
-        if (!meta) return;
+        const meta = wbIndex.find((w) => w.id === wbId); if (!meta) return;
         activeWbMeta = meta;
-        const res = await fetch("content/workbooks/" + encodeURIComponent(wbId) + ".json");
-        const wbData = await res.json();
+        const wbData = await (await fetch("content/workbooks/" + encodeURIComponent(wbId) + ".json")).json();
         engine = new XL.WorkbookEngine(wbData);
         activeSheetIdx = 0;
-        // Auto-select first live formula cell on tab 1 so the Formula Bar showcases a real formula immediately!
         const firstSheet = wbData.sheets[0];
-        const firstFxRef = firstSheet && Object.keys(firstSheet.cells).find((r) => firstSheet.cells[r].f);
-        selectedCell = firstFxRef || "C6";
+        selectedCell = (firstSheet && Object.keys(firstSheet.cells).find((r) => firstSheet.cells[r].f)) || "C6";
         activeChallengeIdx = -1;
 
-        const u = new URL(location.href);
-        u.searchParams.set("wb", wbId);
-        history.replaceState(null, "", u.toString());
-
+        const u = new URL(location.href); u.searchParams.set("wb", wbId); history.replaceState(null, "", u.toString());
         renderWbList();
         document.getElementById("wbTitle").textContent = wbData.title;
         document.getElementById("xlToolbarName").textContent = wbData.file_name;
         document.getElementById("wbDownloadLink").href = wbData.download_url;
         document.getElementById("wbLearnLink").href = "learn.html?course=" + encodeURIComponent(wbData.course_slug);
         document.getElementById("wbBadges").innerHTML =
-          '<span class="tag tag-accent">' + esc(wbData.category) + '</span>' +
-          '<span class="tag">' + wbData.sheet_count + ' Worksheets</span>' +
-          '<span class="tag tag-live">' + wbData.formula_count + ' Live Excel Formulas</span>';
-
+          '<span class="badge">' + esc(wbData.category) + '</span>' +
+          '<span class="badge">' + wbData.sheet_count + ' Worksheets</span>' +
+          '<span class="badge badge-green">' + wbData.formula_count + ' Live Formulas</span>';
         renderChallengeBar();
         renderExcelGrid();
         renderLiveSheetChart();
@@ -350,126 +292,90 @@
         const host = document.getElementById("wbChallengeControls");
         const chs = engine?.data?.challenges || [];
         if (!chs.length) {
-          host.innerHTML = '<div style="font-size:13.5px;color:var(--ink-700);">Free-form institutional modeling mode: click any blue input cell below to stress-test assumptions and watch every sheet recalculate live.</div>';
+          host.innerHTML = '<div style="font-size:13.5px;color:var(--ink-700);">Click any blue input cell to stress-test assumptions and observe live cross-sheet recalculation.</div>';
           return;
         }
         if (activeChallengeIdx < 0) {
           host.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
-            '  <div><strong style="color:var(--ink-950);">🎯 ' + chs.length + ' Auto-Graded Wall Street Formula Checkpoints Available</strong>' +
-            '  <div style="font-size:13px;color:var(--ink-500);">Blank a live formula cell, write the institutional Excel formula yourself in the Formula Bar, and earn +35 XP synced to Cloudflare D1.</div></div>' +
-            '  <button type="button" class="btn btn-emerald btn-xs" id="btnStartChallenge">Start Checkpoint #1 →</button>' +
+            '  <div><strong style="font-size:14px;color:var(--ink-950);">' + chs.length + ' Guided Modeling Checkpoints</strong><div style="font-size:13px;color:var(--ink-500);">Rebuild key institutional formulas in the formula bar to test your financial modeling proficiency.</div></div>' +
+            '  <button type="button" class="btn btn-emerald btn-xs" id="btnStartChallenge">Start Checkpoint 1</button>' +
             '</div>';
           document.getElementById("btnStartChallenge").addEventListener("click", () => startChallenge(0));
           return;
         }
         const ch = chs[activeChallengeIdx];
-        const doneKey = engine.data.id + ":" + ch.step_id;
-        const isDone = completedSteps.has(doneKey);
+        const isDone = completedSteps.has(engine.data.id + ":" + ch.step_id);
         host.innerHTML =
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
-          '  <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:#B45309;">CHECKPOINT ' + (activeChallengeIdx + 1) + '/' + chs.length + ' · TARGET: ' + esc(ch.sheet + '!' + ch.cell) + (isDone ? ' · ✓ PASSED' : '') + '</span>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">' +
+          '  <span class="badge badge-amber">Checkpoint ' + (activeChallengeIdx + 1) + '/' + chs.length + ' · ' + esc(ch.sheet + '!' + ch.cell) + (isDone ? ' · Passed' : '') + '</span>' +
           '  <div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '    <button type="button" class="btn btn-outline btn-xs" id="btnHintFormula">💡 Reveal Hint</button>' +
-          '    <button type="button" class="btn btn-emerald btn-xs" id="btnGradeFormula">✓ Grade Cell ' + esc(ch.cell) + ' (+35 XP)</button>' +
-          (activeChallengeIdx + 1 < chs.length ? '<button type="button" class="btn btn-outline btn-xs" id="btnNextChallenge">Next Checkpoint →</button>' : "") +
+          '    <button type="button" class="btn btn-outline btn-xs" id="btnHintFormula">Hint</button>' +
+          '    <button type="button" class="btn btn-emerald btn-xs" id="btnGradeFormula">Check Cell ' + esc(ch.cell) + '</button>' +
+          (activeChallengeIdx + 1 < chs.length ? '<button type="button" class="btn btn-outline btn-xs" id="btnNextChallenge">Next</button>' : "") +
           '    <button type="button" class="btn btn-outline btn-xs" id="btnExitChallenge">Exit</button>' +
           '  </div>' +
           '</div>' +
-          '<div style="font-weight:700;color:var(--ink-950);font-size:14.5px;margin-bottom:4px;">' + esc(ch.phase) + '</div>' +
-          '<div style="font-size:13px;color:var(--ink-700);line-height:1.55;">' + esc(ch.narration) + '</div>' +
-          '<div id="chFeedback" style="margin-top:8px;font-size:13px;font-weight:700;"></div>';
-
-        document.getElementById("btnHintFormula").addEventListener("click", () => {
-          document.getElementById("chFeedback").innerHTML = '<span style="color:var(--brand-600);">Expected formula pattern: <code>' + esc(ch.expected_formula) + '</code></span>';
-        });
+          '<div style="font-weight:700;font-size:14px;margin-bottom:3px;">' + esc(ch.phase) + '</div>' +
+          '<div style="font-size:13px;color:var(--ink-500);line-height:1.55;">' + esc(ch.narration) + '</div>' +
+          '<div id="chFeedback" style="margin-top:8px;font-size:13px;font-weight:600;"></div>';
+        document.getElementById("btnHintFormula").addEventListener("click", () => { document.getElementById("chFeedback").innerHTML = 'Expected pattern: <code>' + esc(ch.expected_formula) + '</code>'; });
         document.getElementById("btnGradeFormula").addEventListener("click", () => gradeActiveChallenge(ch));
-        const nb = document.getElementById("btnNextChallenge");
-        if (nb) nb.addEventListener("click", () => startChallenge(activeChallengeIdx + 1));
+        const nb = document.getElementById("btnNextChallenge"); if (nb) nb.addEventListener("click", () => startChallenge(activeChallengeIdx + 1));
         document.getElementById("btnExitChallenge").addEventListener("click", () => { engine.reset(); activeChallengeIdx = -1; renderChallengeBar(); renderExcelGrid(); });
       }
 
       function startChallenge(idx) {
-        const ch = engine.data.challenges[idx];
-        if (!ch) return;
-        engine.reset();
-        activeChallengeIdx = idx;
+        const ch = engine.data.challenges[idx]; if (!ch) return;
+        engine.reset(); activeChallengeIdx = idx;
         const sIdx = engine.data.sheets.findIndex((s) => s.name === ch.sheet);
         if (sIdx >= 0) activeSheetIdx = sIdx;
-        // Blank target cell so the student builds it live!
         engine.setCellInput(ch.sheet, ch.cell, "");
         selectedCell = ch.cell;
-        renderChallengeBar();
-        renderExcelGrid();
+        renderChallengeBar(); renderExcelGrid();
         document.getElementById("xlFormulaInput").focus();
       }
 
       async function gradeActiveChallenge(ch) {
-        const sheetName = ch.sheet;
-        const cellObj = engine.getCellObj(sheetName, ch.cell);
+        const cellObj = engine.getCellObj(ch.sheet, ch.cell);
         const submitted = String(cellObj?.f || cellObj?.raw || "").trim();
-        const evalVal = engine.getComputedValue(sheetName, ch.cell);
+        const evalVal = engine.getComputedValue(ch.sheet, ch.cell);
         const normSub = submitted.replace(/\s+/g, "").toUpperCase();
         const normExp = String(ch.expected_formula || "").replace(/\s+/g, "").toUpperCase();
-
         let numMatch = false;
         if (typeof ch.expected_value === "number" && typeof evalVal === "number" && isFinite(evalVal)) {
-          const tol = Math.max(0.01, Math.abs(ch.expected_value) * 0.005);
-          numMatch = Math.abs(evalVal - ch.expected_value) <= tol && submitted.startsWith("=");
+          numMatch = Math.abs(evalVal - ch.expected_value) <= Math.max(0.01, Math.abs(ch.expected_value) * 0.005) && submitted.startsWith("=");
         }
         const passed = normSub === normExp || numMatch;
         const fb = document.getElementById("chFeedback");
         if (passed) {
           completedSteps.add(engine.data.id + ":" + ch.step_id);
-          fb.innerHTML = '<span style="color:#047857;">✓ PASSED! Formula <code>' + esc(submitted) + '</code> evaluated to <strong>' + esc(XL.formatCellValue(evalVal, cellObj?.fmt)) + '</strong>. Synced to Cloudflare D1!</span>';
-          try {
-            const resp = await API.apiFetch("/api/workbooks/submit", {
-              method: "POST",
-              body: {
-                workbookId: engine.data.id,
-                stepId: ch.step_id,
-                cellRef: ch.sheet + "!" + ch.cell,
-                submittedFormula: submitted,
-                evaluatedValue: String(evalVal),
-                passed: true,
-              },
-            });
-            if (resp.xpAwarded) { UI.showToast("Excel Checkpoint Passed! +" + resp.xpAwarded + " XP!"); API.refreshUser(); }
-          } catch (_) {}
+          fb.innerHTML = '<span style="color:var(--emerald);">Passed. Formula evaluated to ' + esc(XL.formatCellValue(evalVal, cellObj?.fmt)) + '.</span>';
+          API.apiFetch("/api/workbooks/submit", { method: "POST", body: { workbookId: engine.data.id, stepId: ch.step_id, cellRef: ch.sheet + "!" + ch.cell, submittedFormula: submitted, evaluatedValue: String(evalVal), passed: true } }).then(() => API.refreshUser()).catch(() => {});
         } else {
-          fb.innerHTML = '<span style="color:#DC2626;">✗ Not quite yet. Cell ' + esc(ch.cell) + ' currently evaluates to <strong>' + esc(String(evalVal)) + '</strong> (expected ~' + esc(String(ch.expected_value)) + '). Ensure your formula starts with <code>=</code> and press Apply/Enter first.</span>';
+          fb.innerHTML = '<span style="color:var(--primary);">Not yet matching. Cell currently evaluates to ' + esc(String(evalVal)) + ' (expected ~' + esc(String(ch.expected_value)) + '). Press Apply after editing.</span>';
         }
       }
 
       function renderExcelGrid() {
         if (!engine) return;
-        const sheet = engine.data.sheets[activeSheetIdx];
-        if (!sheet) return;
+        const sheet = engine.data.sheets[activeSheetIdx]; if (!sheet) return;
         const ch = activeChallengeIdx >= 0 ? engine.data.challenges[activeChallengeIdx] : null;
         const hoverSet = new Set((ch && ch.sheet === sheet.name ? ch.hover_cells : []).map((x) => x.toUpperCase()));
         const targetRef = ch && ch.sheet === sheet.name ? ch.cell.toUpperCase() : null;
 
         let html = '<table class="xl-table"><colgroup><col style="width:38px;" />';
-        for (let c = 1; c <= sheet.cols; c++) {
-          const w = c === 1 ? 92 : c === 2 ? 236 : 96;
-          html += '<col style="width:' + w + 'px;" />';
-        }
+        for (let c = 1; c <= sheet.cols; c++) html += '<col style="width:' + (c === 1 ? 92 : c === 2 ? 236 : 96) + 'px;" />';
         html += '</colgroup><thead><tr><th class="xl-corner"></th>';
-        for (let c = 1; c <= sheet.cols; c++) {
-          const letter = XL.indexToCol(c);
-          html += "<th>" + letter + "</th>";
-        }
+        for (let c = 1; c <= sheet.cols; c++) html += "<th>" + XL.indexToCol(c) + "</th>";
         html += "</tr></thead><tbody>";
 
         for (let r = 1; r <= sheet.rows; r++) {
           html += '<tr><td class="xl-row-hdr">' + r + "</td>";
           for (let c = 1; c <= sheet.cols; c++) {
-            const ref = XL.indexToCol(c) + r;
-            const cell = sheet.cells[ref];
+            const ref = XL.indexToCol(c) + r, cell = sheet.cells[ref];
             const val = cell ? engine.getComputedValue(sheet.name, ref) : "";
-            const disp = cell
-              ? (showFormulas && cell.f ? cell.f : XL.formatCellValue(val, cell.fmt))
-              : "";
+            const disp = cell ? (showFormulas && cell.f ? cell.f : XL.formatCellValue(val, cell.fmt)) : "";
             const cls = [];
             if (cell && cell.role) cls.push("xl-r-" + cell.role);
             if (ref === selectedCell) cls.push("xl-active");
@@ -479,445 +385,146 @@
           }
           html += "</tr>";
         }
-        html += "</tbody></table>";
         const wrap = document.getElementById("xlGridWrap");
-        wrap.innerHTML = html;
-
+        wrap.innerHTML = html + "</tbody></table>";
         wrap.querySelectorAll("td[data-ref]").forEach((td) => {
-          td.addEventListener("click", () => {
-            selectedCell = td.getAttribute("data-ref");
-            syncFormulaBar();
-            wrap.querySelectorAll("td.xl-active").forEach((x) => x.classList.remove("xl-active"));
-            td.classList.add("xl-active");
-          });
-          td.addEventListener("dblclick", () => {
-            document.getElementById("xlFormulaInput").focus();
-          });
+          td.addEventListener("click", () => { selectedCell = td.getAttribute("data-ref"); syncFormulaBar(); wrap.querySelectorAll("td.xl-active").forEach((x) => x.classList.remove("xl-active")); td.classList.add("xl-active"); });
+          td.addEventListener("dblclick", () => document.getElementById("xlFormulaInput").focus());
         });
 
-        // Sheet tabs
         const tabsHost = document.getElementById("xlTabs");
-        tabsHost.innerHTML = engine.data.sheets.map((s, i) =>
-          '<button type="button" class="xl-tab' + (i === activeSheetIdx ? " active" : "") + '" data-sidx="' + i + '">' + esc(s.name) + '</button>'
-        ).join("");
-        tabsHost.querySelectorAll("[data-sidx]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeSheetIdx = Number(btn.getAttribute("data-sidx"));
-            selectedCell = "A1";
-            renderExcelGrid();
-            renderLiveSheetChart();
-          });
-        });
-
+        tabsHost.innerHTML = engine.data.sheets.map((s, i) => '<button type="button" class="xl-tab' + (i === activeSheetIdx ? " active" : "") + '" data-sidx="' + i + '">' + esc(s.name) + "</button>").join("");
+        tabsHost.querySelectorAll("[data-sidx]").forEach((b) => b.addEventListener("click", () => { activeSheetIdx = Number(b.getAttribute("data-sidx")); selectedCell = "C6"; renderExcelGrid(); renderLiveSheetChart(); }));
         syncFormulaBar();
       }
 
       function syncFormulaBar() {
-        if (!engine) return;
-        const sheet = engine.data.sheets[activeSheetIdx];
-        const cell = sheet.cells[selectedCell];
+        const sheet = engine.data.sheets[activeSheetIdx], cell = sheet.cells[selectedCell];
         document.getElementById("xlCellRef").textContent = selectedCell;
         document.getElementById("xlFormulaInput").value = cell ? (cell.f || (cell.raw ?? "")) : "";
       }
 
       function applyFormulaBar() {
-        if (!engine) return;
         const sheet = engine.data.sheets[activeSheetIdx];
-        const raw = document.getElementById("xlFormulaInput").value;
-        engine.setCellInput(sheet.name, selectedCell, raw);
-        renderExcelGrid();
-        renderLiveSheetChart();
-        UI.showToast("Recalculated " + sheet.name + "!" + selectedCell + " across all linked tabs");
+        engine.setCellInput(sheet.name, selectedCell, document.getElementById("xlFormulaInput").value);
+        renderExcelGrid(); renderLiveSheetChart();
+        UI.showToast("Recalculated " + sheet.name + "!" + selectedCell);
       }
 
       function renderLiveSheetChart() {
         if (!engine) return;
         const sheet = engine.data.sheets[activeSheetIdx];
-        // Auto-detect header periods (e.g., FY2024A..FY2028E) and top numeric financial series!
         let headerRow = -1, xLabels = [], colIndices = [];
         for (let r = 1; r <= Math.min(12, sheet.rows); r++) {
-          const texts = [];
-          const cols = [];
+          const texts = [], cols = [];
           for (let c = 2; c <= sheet.cols; c++) {
-            const cell = sheet.cells[XL.indexToCol(c) + r];
-            const v = cell ? String(cell.raw ?? "") : "";
-            if (/FY|20\d\d|Year|Yr|Q[1-4]|Month|Jan|Base|Bull|Bear/i.test(v)) {
-              texts.push(v); cols.push(c);
-            }
+            const v = String(sheet.cells[XL.indexToCol(c) + r]?.raw ?? "");
+            if (/FY|20\d\d|Year|Yr|Q[1-4]|Base|Bull|Bear/i.test(v)) { texts.push(v); cols.push(c); }
           }
           if (texts.length >= 3) { headerRow = r; xLabels = texts; colIndices = cols; break; }
         }
-        if (!colIndices.length) {
-          colIndices = [3, 4, 5, 6, 7].filter((c) => c <= sheet.cols);
-          xLabels = colIndices.map((c) => "Col " + XL.indexToCol(c));
-        }
-
-        const series = [];
-        const palette = ["#2563EB", "#10B981", "#F59E0B", "#7C3AED"];
+        if (!colIndices.length) { colIndices = [3, 4, 5, 6, 7].filter((c) => c <= sheet.cols); xLabels = colIndices.map((c) => "Col " + XL.indexToCol(c)); }
+        const series = [], palette = ["#13131C", "#E11D48", "#2563EB", "#059669"];
         for (let r = Math.max(1, headerRow + 1); r <= sheet.rows && series.length < 4; r++) {
           const lbl = String(sheet.cells["B" + r]?.raw || sheet.cells["A" + r]?.raw || "").trim();
           if (!lbl || lbl.length > 52) continue;
-          const nums = colIndices.map((c) => {
-            const v = engine.getComputedValue(sheet.name, XL.indexToCol(c) + r);
-            return typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : null;
-          });
-          const validCount = nums.filter((x) => x !== null && x !== 0).length;
-          if (validCount >= 3) {
-            series.push({
-              name: lbl.slice(0, 32),
-              type: series.length === 0 ? "bar" : "line",
-              smooth: true,
-              data: nums,
-              itemStyle: { color: palette[series.length % palette.length] },
-            });
+          const nums = colIndices.map((c) => { const v = engine.getComputedValue(sheet.name, XL.indexToCol(c) + r); return typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : null; });
+          if (nums.filter((x) => x !== null && x !== 0).length >= 3) {
+            series.push({ name: lbl.slice(0, 32), type: series.length === 0 ? "bar" : "line", smooth: true, data: nums, itemStyle: { color: palette[series.length % palette.length] } });
           }
         }
-        const chartDom = document.getElementById("xlLiveChart");
-        if (!xlChart) xlChart = window.echarts.init(chartDom);
-        document.getElementById("xlChartMeta").textContent = sheet.name + " · " + series.length + " live series plotted";
-        xlChart.setOption({
-          tooltip: { trigger: "axis" },
-          legend: { top: 0, textStyle: { fontSize: 11 } },
-          grid: { left: 56, right: 20, top: 38, bottom: 28 },
-          xAxis: { type: "category", data: xLabels },
-          yAxis: { type: "value" },
-          series: series.length ? series : [{ name: "Edit numeric inputs above", type: "bar", data: [0, 0, 0] }],
-        }, true);
+        if (!xlChart) xlChart = window.echarts.init(document.getElementById("xlLiveChart"));
+        document.getElementById("xlChartMeta").textContent = sheet.name;
+        xlChart.setOption({ tooltip: { trigger: "axis" }, legend: { top: 0, textStyle: { fontSize: 11 } }, grid: { left: 54, right: 18, top: 36, bottom: 26 }, xAxis: { type: "category", data: xLabels }, yAxis: { type: "value" }, series: series.length ? series : [{ name: "Series", type: "bar", data: [0, 0, 0] }] }, true);
       }
 
       document.getElementById("wbCatFilter").addEventListener("change", renderWbList);
       document.getElementById("btnApplyCell").addEventListener("click", applyFormulaBar);
       document.getElementById("xlFormulaInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyFormulaBar(); } });
-      document.getElementById("btnToggleShowFormulas").addEventListener("click", (e) => {
-        showFormulas = !showFormulas;
-        e.target.textContent = showFormulas ? "123 Show Values" : "fx Show Formulas";
-        renderExcelGrid();
-      });
-      document.getElementById("btnResetWorkbook").addEventListener("click", () => {
-        if (engine) { engine.reset(); renderExcelGrid(); renderLiveSheetChart(); UI.showToast("Workbook reset to institutional baseline."); }
-      });
+      document.getElementById("btnToggleShowFormulas").addEventListener("click", (e) => { showFormulas = !showFormulas; e.target.textContent = showFormulas ? "Show Values" : "Show Formulas"; renderExcelGrid(); });
+      document.getElementById("btnResetWorkbook").addEventListener("click", () => { if (engine) { engine.reset(); renderExcelGrid(); renderLiveSheetChart(); UI.showToast("Model reset."); } });
 
-      /* ==================================================================
-         PART 2: 5 INTERACTIVE QUANT & FINOPS SIMULATORS (ECHARTS)
-         ================================================================== */
+      /* Simulators */
       const charts = {};
-      function getChart(id) {
-        if (!charts[id]) charts[id] = window.echarts.init(document.getElementById(id));
-        return charts[id];
-      }
-
+      const getChart = (id) => (charts[id] || (charts[id] = window.echarts.init(document.getElementById(id))));
       function computeDcf() {
-        const rev0 = +document.getElementById("sDcfRev").value;
-        const g1 = +document.getElementById("sDcfG").value / 100;
-        const m = +document.getElementById("sDcfM").value / 100;
-        const wacc = +document.getElementById("sDcfWacc").value / 100;
-        const tg = +document.getElementById("sDcfTg").value / 100;
-        const debt = +document.getElementById("sDcfDebt").value;
-        document.getElementById("vDcfRev").textContent = rev0;
-        document.getElementById("vDcfG").textContent = Math.round(g1 * 100) + "%";
-        document.getElementById("vDcfM").textContent = Math.round(m * 100) + "%";
-        document.getElementById("vDcfWacc").textContent = (wacc * 100).toFixed(1) + "%";
-        document.getElementById("vDcfTg").textContent = (tg * 100).toFixed(1) + "%";
-        document.getElementById("vDcfDebt").textContent = debt;
-
-        const fcfs = [], revs = [];
-        let rev = rev0;
-        for (let y = 1; y <= 5; y++) {
-          const gy = Math.max(tg, g1 - (y - 1) * 0.025);
-          rev *= (1 + gy);
-          revs.push(Math.round(rev * 10) / 10);
-          fcfs.push(Math.round(rev * m * 0.79 * 0.88 * 10) / 10);
-        }
-        const evalPrice = (w, t) => {
-          if (w <= t + 0.005) return 0;
-          const pvF = fcfs.reduce((a, f, i) => a + f / Math.pow(1 + w, i + 1), 0);
-          const pvT = (fcfs[4] * (1 + t) / (w - t)) / Math.pow(1 + w, 5);
-          return (pvF + pvT - debt) / 50;
-        };
-        const pvF = fcfs.reduce((a, f, i) => a + f / Math.pow(1 + wacc, i + 1), 0);
-        const pvT = wacc > tg ? (fcfs[4] * (1 + tg) / (wacc - tg)) / Math.pow(1 + wacc, 5) : 0;
-        const ev = pvF + pvT;
-        const eq = ev - debt;
-        const px = eq / 50;
-
-        document.getElementById("dcfMetrics").innerHTML = [
-          ["Enterprise Value", "$" + Math.round(ev).toLocaleString() + "M"],
-          ["Equity Value", "$" + Math.round(eq).toLocaleString() + "M"],
-          ["Implied Share Price", "$" + px.toFixed(2)],
-          ["EV / Yr-1 EBITDA", (ev / (revs[0] * m)).toFixed(1) + "x"],
-        ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
-
-        getChart("dcfChart").setOption({
-          tooltip: { trigger: "axis" },
-          legend: { top: 0 },
-          xAxis: { type: "category", data: ["Yr 1", "Yr 2", "Yr 3", "Yr 4", "Yr 5"] },
-          yAxis: { type: "value", name: "$M" },
-          series: [
-            { name: "Revenue ($M)", type: "bar", data: revs, itemStyle: { color: "#93C5FD" } },
-            { name: "Unlevered FCF ($M)", type: "line", smooth: true, data: fcfs, itemStyle: { color: "#1D4ED8" } },
-          ],
-        });
-
-        const waccs = [wacc - 0.01, wacc - 0.005, wacc, wacc + 0.005, wacc + 0.01];
-        const tgs = [tg - 0.01, tg - 0.005, tg, tg + 0.005, tg + 0.01];
+        const rev0 = +sDcfRev.value, g1 = +sDcfG.value / 100, m = +sDcfM.value / 100, wacc = +sDcfWacc.value / 100, tg = +sDcfTg.value / 100, debt = +sDcfDebt.value;
+        vDcfRev.textContent = rev0; vDcfG.textContent = Math.round(g1 * 100) + "%"; vDcfM.textContent = Math.round(m * 100) + "%"; vDcfWacc.textContent = (wacc * 100).toFixed(1) + "%"; vDcfTg.textContent = (tg * 100).toFixed(1) + "%"; vDcfDebt.textContent = debt;
+        const fcfs = [], revs = []; let rev = rev0;
+        for (let y = 1; y <= 5; y++) { rev *= (1 + Math.max(tg, g1 - (y - 1) * 0.025)); revs.push(Math.round(rev * 10) / 10); fcfs.push(Math.round(rev * m * 0.79 * 0.88 * 10) / 10); }
+        const evalPrice = (w, t) => w <= t + 0.005 ? 0 : (fcfs.reduce((a, f, i) => a + f / Math.pow(1 + w, i + 1), 0) + (fcfs[4] * (1 + t) / (w - t)) / Math.pow(1 + w, 5) - debt) / 50;
+        const ev = fcfs.reduce((a, f, i) => a + f / Math.pow(1 + wacc, i + 1), 0) + (wacc > tg ? (fcfs[4] * (1 + tg) / (wacc - tg)) / Math.pow(1 + wacc, 5) : 0);
+        const eq = ev - debt, px = eq / 50;
+        dcfMetrics.innerHTML = [["Enterprise Value", "$" + Math.round(ev).toLocaleString() + "M"], ["Equity Value", "$" + Math.round(eq).toLocaleString() + "M"], ["Implied Share Price", "$" + px.toFixed(2)], ["EV / Yr-1 EBITDA", (ev / (revs[0] * m)).toFixed(1) + "x"]].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+        getChart("dcfChart").setOption({ tooltip: { trigger: "axis" }, legend: { top: 0 }, xAxis: { type: "category", data: ["Yr 1", "Yr 2", "Yr 3", "Yr 4", "Yr 5"] }, yAxis: { type: "value" }, series: [{ name: "Revenue ($M)", type: "bar", data: revs, itemStyle: { color: "#13131C" } }, { name: "Unlevered FCF ($M)", type: "line", smooth: true, data: fcfs, itemStyle: { color: "#E11D48" } }] });
+        const waccs = [wacc - 0.01, wacc - 0.005, wacc, wacc + 0.005, wacc + 0.01], tgs = [tg - 0.01, tg - 0.005, tg, tg + 0.005, tg + 0.01];
         let hm = "<table><thead><tr><th>WACC \\ g</th>" + tgs.map((t) => "<th>" + (t * 100).toFixed(1) + "%</th>").join("") + "</tr></thead><tbody>";
-        waccs.forEach((w) => {
-          hm += "<tr><th>" + (w * 100).toFixed(1) + "%</th>";
-          tgs.forEach((t) => {
-            const p = evalPrice(w, t);
-            const ratio = px > 0 ? p / px : 1;
-            const bg = ratio >= 1.08 ? "#DCFCE7" : ratio <= 0.92 ? "#FEE2E2" : "#EFF6FF";
-            hm += '<td class="heatmap-cell" style="background:' + bg + ';">$' + p.toFixed(2) + "</td>";
-          });
-          hm += "</tr>";
-        });
-        document.getElementById("dcfHeatmap").innerHTML = hm + "</tbody></table>";
+        waccs.forEach((w) => { hm += "<tr><th>" + (w * 100).toFixed(1) + "%</th>"; tgs.forEach((t) => { const p = evalPrice(w, t); const bg = p / px >= 1.08 ? "#ECFDF5" : p / px <= 0.92 ? "#FFF1F2" : "#F8FAFC"; hm += '<td class="heatmap-cell" style="background:' + bg + ';">$' + p.toFixed(2) + "</td>"; }); hm += "</tr>"; });
+        dcfHeatmap.innerHTML = hm + "</tbody></table>";
         window.__LAST_DCF_CSV__ = "Year,Revenue_M,FCF_M\n" + revs.map((r, i) => `Yr${i + 1},${r},${fcfs[i]}`).join("\n");
       }
-
       function computeLbo() {
-        const eb0 = +document.getElementById("sLboEb").value;
-        const em = +document.getElementById("sLboEm").value;
-        const xm = +document.getElementById("sLboXm").value;
-        const lev = +document.getElementById("sLboLev").value;
-        const g = +document.getElementById("sLboG").value / 100;
-        document.getElementById("vLboEb").textContent = eb0;
-        document.getElementById("vLboEm").textContent = em.toFixed(1) + "x";
-        document.getElementById("vLboXm").textContent = xm.toFixed(1) + "x";
-        document.getElementById("vLboLev").textContent = lev.toFixed(1) + "x";
-        document.getElementById("vLboG").textContent = Math.round(g * 100) + "%";
-
-        const entryEv = eb0 * em;
-        let debt = eb0 * lev;
-        const sponsorEq = Math.max(10, entryEv - debt);
-        const debtArr = [Math.round(debt)], eqArr = [Math.round(sponsorEq)];
-        let eb = eb0;
-        for (let y = 1; y <= 5; y++) {
-          eb *= (1 + g);
-          const fcf = Math.max(0, eb * 0.62 - debt * 0.085);
-          debt = Math.max(0, debt - fcf);
-          debtArr.push(Math.round(debt));
-          eqArr.push(Math.round(eb * (em + (xm - em) * (y / 5)) - debt));
-        }
-        const exitEq = Math.max(1, eb * xm - debt);
-        const moic = exitEq / sponsorEq;
-        const irr = (Math.pow(moic, 1 / 5) - 1) * 100;
-        document.getElementById("lboMetrics").innerHTML = [
-          ["Sponsor Equity In", "$" + Math.round(sponsorEq) + "M"],
-          ["Exit Equity Value", "$" + Math.round(exitEq) + "M"],
-          ["MOIC Multiple", moic.toFixed(2) + "x"],
-          ["5-Year Sponsor IRR", irr.toFixed(1) + "%"],
-        ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
-
-        getChart("lboChart").setOption({
-          tooltip: { trigger: "axis" }, legend: { top: 0 },
-          xAxis: { type: "category", data: ["Entry", "Yr 1", "Yr 2", "Yr 3", "Yr 4", "Exit Yr 5"] },
-          yAxis: { type: "value", name: "$M" },
-          series: [
-            { name: "Sponsor Equity ($M)", type: "bar", stack: "cap", data: eqArr, itemStyle: { color: "#10B981" } },
-            { name: "Net Debt ($M)", type: "bar", stack: "cap", data: debtArr, itemStyle: { color: "#1E293B" } },
-          ],
-        });
+        const eb0 = +sLboEb.value, em = +sLboEm.value, xm = +sLboXm.value, lev = +sLboLev.value, g = +sLboG.value / 100;
+        vLboEb.textContent = eb0; vLboEm.textContent = em.toFixed(1) + "x"; vLboXm.textContent = xm.toFixed(1) + "x"; vLboLev.textContent = lev.toFixed(1) + "x"; vLboG.textContent = Math.round(g * 100) + "%";
+        let debt = eb0 * lev, eb = eb0; const sponsorEq = Math.max(10, eb0 * em - debt), debtArr = [Math.round(debt)], eqArr = [Math.round(sponsorEq)];
+        for (let y = 1; y <= 5; y++) { eb *= (1 + g); debt = Math.max(0, debt - Math.max(0, eb * 0.62 - debt * 0.085)); debtArr.push(Math.round(debt)); eqArr.push(Math.round(eb * (em + (xm - em) * (y / 5)) - debt)); }
+        const exitEq = Math.max(1, eb * xm - debt), moic = exitEq / sponsorEq, irr = (Math.pow(moic, 0.2) - 1) * 100;
+        lboMetrics.innerHTML = [["Sponsor Equity", "$" + Math.round(sponsorEq) + "M"], ["Exit Equity", "$" + Math.round(exitEq) + "M"], ["MOIC", moic.toFixed(2) + "x"], ["5-Year IRR", irr.toFixed(1) + "%"]].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+        getChart("lboChart").setOption({ tooltip: { trigger: "axis" }, legend: { top: 0 }, xAxis: { type: "category", data: ["Entry", "Yr 1", "Yr 2", "Yr 3", "Yr 4", "Exit"] }, yAxis: { type: "value" }, series: [{ name: "Sponsor Equity ($M)", type: "bar", stack: "cap", data: eqArr, itemStyle: { color: "#059669" } }, { name: "Net Debt ($M)", type: "bar", stack: "cap", data: debtArr, itemStyle: { color: "#13131C" } }] });
       }
-
-      function normCdf(x) {
-        const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
-        const sign = x < 0 ? -1 : 1;
-        const ax = Math.abs(x) / Math.SQRT2;
-        const t = 1 / (1 + p * ax);
-        const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
-        return 0.5 * (1 + sign * y);
-      }
+      function normCdf(x) { const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911, s = x < 0 ? -1 : 1, t = 1 / (1 + p * Math.abs(x) / Math.SQRT2); return 0.5 * (1 + s * (1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x / 2))); }
       function normPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
-
       function computeBsm() {
-        const S = +document.getElementById("sBsmS").value;
-        const K = +document.getElementById("sBsmK").value;
-        const v = +document.getElementById("sBsmV").value / 100;
-        const T = +document.getElementById("sBsmT").value;
-        const r = +document.getElementById("sBsmR").value / 100;
-        document.getElementById("vBsmS").textContent = S;
-        document.getElementById("vBsmK").textContent = K;
-        document.getElementById("vBsmV").textContent = Math.round(v * 100) + "%";
-        document.getElementById("vBsmT").textContent = T.toFixed(2);
-        document.getElementById("vBsmR").textContent = (r * 100).toFixed(2) + "%";
-
-        const bsm = (spot) => {
-          const d1 = (Math.log(spot / K) + (r + 0.5 * v * v) * T) / (v * Math.sqrt(T));
-          const d2 = d1 - v * Math.sqrt(T);
-          const call = spot * normCdf(d1) - K * Math.exp(-r * T) * normCdf(d2);
-          const put = K * Math.exp(-r * T) * normCdf(-d2) - spot * normCdf(-d1);
-          return { call, put, d1, d2 };
-        };
-        const cur = bsm(S);
-        const deltaC = normCdf(cur.d1), deltaP = deltaC - 1;
-        const gamma = normPdf(cur.d1) / (S * v * Math.sqrt(T));
-        const vega = (S * normPdf(cur.d1) * Math.sqrt(T)) / 100;
-        const thetaC = (-(S * normPdf(cur.d1) * v) / (2 * Math.sqrt(T)) - r * K * Math.exp(-r * T) * normCdf(cur.d2)) / 365;
-        const rhoC = (K * T * Math.exp(-r * T) * normCdf(cur.d2)) / 100;
-
-        document.getElementById("bsmMetrics").innerHTML = [
-          ["Call Price", "$" + cur.call.toFixed(2)],
-          ["Put Price", "$" + cur.put.toFixed(2)],
-          ["Call Delta (Δ)", deltaC.toFixed(3)],
-          ["Vega (ν / 1% σ)", "$" + vega.toFixed(3)],
-        ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
-
-        document.getElementById("bsmGreeksTable").innerHTML =
-          "<table><thead><tr><th>Greek</th><th>Call</th><th>Put</th><th>Desk Interpretation</th></tr></thead><tbody>" +
-          `<tr><td><strong>Delta (Δ)</strong></td><td>${deltaC.toFixed(4)}</td><td>${deltaP.toFixed(4)}</td><td>Hedge ratio per $1 spot move</td></tr>` +
-          `<tr><td><strong>Gamma (Γ)</strong></td><td>${gamma.toFixed(4)}</td><td>${gamma.toFixed(4)}</td><td>Delta convexity sensitivity</td></tr>` +
-          `<tr><td><strong>Vega (ν)</strong></td><td>$${vega.toFixed(3)}</td><td>$${vega.toFixed(3)}</td><td>Value change per +1% implied vol</td></tr>` +
-          `<tr><td><strong>Theta (Θ/day)</strong></td><td>$${thetaC.toFixed(3)}</td><td>$${(thetaC + r * K * Math.exp(-r * T) / 365).toFixed(3)}</td><td>Daily time decay</td></tr>` +
-          `<tr><td><strong>Rho (ρ)</strong></td><td>$${rhoC.toFixed(3)}</td><td>$${(-K * T * Math.exp(-r * T) * normCdf(-cur.d2) / 100).toFixed(3)}</td><td>Sensitivity per +1% rate move</td></tr>` +
-          "</tbody></table>";
-
+        const S = +sBsmS.value, K = +sBsmK.value, v = +sBsmV.value / 100, T = +sBsmT.value, r = +sBsmR.value / 100;
+        vBsmS.textContent = S; vBsmK.textContent = K; vBsmV.textContent = Math.round(v * 100) + "%"; vBsmT.textContent = T.toFixed(2); vBsmR.textContent = (r * 100).toFixed(2) + "%";
+        const bsm = (sp) => { const d1 = (Math.log(sp / K) + (r + 0.5 * v * v) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T); return { call: sp * normCdf(d1) - K * Math.exp(-r * T) * normCdf(d2), put: K * Math.exp(-r * T) * normCdf(-d2) - sp * normCdf(-d1), d1, d2 }; };
+        const cur = bsm(S), deltaC = normCdf(cur.d1), gamma = normPdf(cur.d1) / (S * v * Math.sqrt(T)), vega = (S * normPdf(cur.d1) * Math.sqrt(T)) / 100, thetaC = (-(S * normPdf(cur.d1) * v) / (2 * Math.sqrt(T)) - r * K * Math.exp(-r * T) * normCdf(cur.d2)) / 365;
+        bsmMetrics.innerHTML = [["Call Price", "$" + cur.call.toFixed(2)], ["Put Price", "$" + cur.put.toFixed(2)], ["Delta", deltaC.toFixed(3)], ["Vega", "$" + vega.toFixed(3)]].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+        bsmGreeksTable.innerHTML = `<table><thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead><tbody><tr><td>Delta</td><td>${deltaC.toFixed(4)}</td><td>${(deltaC - 1).toFixed(4)}</td></tr><tr><td>Gamma</td><td>${gamma.toFixed(4)}</td><td>${gamma.toFixed(4)}</td></tr><tr><td>Vega</td><td>$${vega.toFixed(3)}</td><td>$${vega.toFixed(3)}</td></tr><tr><td>Theta / day</td><td>$${thetaC.toFixed(3)}</td><td>$${(thetaC + r * K * Math.exp(-r * T) / 365).toFixed(3)}</td></tr></tbody></table>`;
         const spots = [], calls = [], intr = [];
-        for (let sp = Math.round(K * 0.6); sp <= Math.round(K * 1.4); sp += Math.max(2, Math.round(K * 0.04))) {
-          spots.push("$" + sp);
-          calls.push(Math.round(bsm(sp).call * 100) / 100);
-          intr.push(Math.max(0, sp - K));
-        }
-        getChart("bsmChart").setOption({
-          tooltip: { trigger: "axis" }, legend: { top: 0 },
-          xAxis: { type: "category", data: spots }, yAxis: { type: "value", name: "$" },
-          series: [
-            { name: "Black-Scholes Call Value", type: "line", smooth: true, data: calls, itemStyle: { color: "#2563EB" } },
-            { name: "Expiry Intrinsic Payoff", type: "line", data: intr, lineStyle: { type: "dashed" }, itemStyle: { color: "#64748B" } },
-          ],
-        });
+        for (let sp = Math.round(K * 0.6); sp <= Math.round(K * 1.4); sp += Math.max(2, Math.round(K * 0.04))) { spots.push("$" + sp); calls.push(Math.round(bsm(sp).call * 100) / 100); intr.push(Math.max(0, sp - K)); }
+        getChart("bsmChart").setOption({ tooltip: { trigger: "axis" }, legend: { top: 0 }, xAxis: { type: "category", data: spots }, yAxis: { type: "value" }, series: [{ name: "Call Value", type: "line", smooth: true, data: calls, itemStyle: { color: "#E11D48" } }, { name: "Intrinsic", type: "line", data: intr, lineStyle: { type: "dashed" }, itemStyle: { color: "#64748B" } }] });
       }
-
       function computeMc() {
-        const cap = +document.getElementById("sMcCap").value;
-        const mu = +document.getElementById("sMcMu").value / 100;
-        const sig = +document.getElementById("sMcSig").value / 100;
-        const yrs = +document.getElementById("sMcYrs").value;
-        document.getElementById("vMcCap").textContent = cap;
-        document.getElementById("vMcMu").textContent = Math.round(mu * 100) + "%";
-        document.getElementById("vMcSig").textContent = Math.round(sig * 100) + "%";
-        document.getElementById("vMcYrs").textContent = yrs;
-
+        const cap = +sMcCap.value, mu = +sMcMu.value / 100, sig = +sMcSig.value / 100, yrs = +sMcYrs.value;
+        vMcCap.textContent = cap; vMcMu.textContent = Math.round(mu * 100) + "%"; vMcSig.textContent = Math.round(sig * 100) + "%"; vMcYrs.textContent = yrs;
         const finals = [];
-        for (let i = 0; i < 1000; i++) {
-          const u1 = Math.max(1e-7, Math.random()), u2 = Math.random();
-          const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-          finals.push(cap * Math.exp((mu - 0.5 * sig * sig) * yrs + sig * Math.sqrt(yrs) * z));
-        }
+        for (let i = 0; i < 1000; i++) { const z = Math.sqrt(-2 * Math.log(Math.max(1e-7, Math.random()))) * Math.cos(2 * Math.PI * Math.random()); finals.push(cap * Math.exp((mu - 0.5 * sig * sig) * yrs + sig * Math.sqrt(yrs) * z)); }
         finals.sort((a, b) => a - b);
-        const p10 = finals[100], p50 = finals[500], p90 = finals[900], p05 = finals[50];
-        document.getElementById("mcMetrics").innerHTML = [
-          ["5% VaR Floor (P5)", "$" + Math.round(p05).toLocaleString() + "K"],
-          ["Downside P10", "$" + Math.round(p10).toLocaleString() + "K"],
-          ["Median P50", "$" + Math.round(p50).toLocaleString() + "K"],
-          ["Upside P90", "$" + Math.round(p90).toLocaleString() + "K"],
-        ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
-
-        const bins = 18, lo = finals[10], hi = finals[975], step = Math.max(1, (hi - lo) / bins);
-        const counts = new Array(bins).fill(0), labels = [];
+        mcMetrics.innerHTML = [["5% VaR (P5)", "$" + Math.round(finals[50]).toLocaleString() + "K"], ["Downside P10", "$" + Math.round(finals[100]).toLocaleString() + "K"], ["Median P50", "$" + Math.round(finals[500]).toLocaleString() + "K"], ["Upside P90", "$" + Math.round(finals[900]).toLocaleString() + "K"]].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+        const bins = 18, lo = finals[10], hi = finals[975], step = Math.max(1, (hi - lo) / bins), counts = new Array(bins).fill(0), labels = [];
         for (let b = 0; b < bins; b++) labels.push("$" + Math.round(lo + b * step) + "K");
-        finals.forEach((v) => { const idx = Math.min(bins - 1, Math.max(0, Math.floor((v - lo) / step))); counts[idx]++; });
-        getChart("mcChart").setOption({
-          tooltip: { trigger: "axis" },
-          xAxis: { type: "category", data: labels }, yAxis: { type: "value", name: "Trials" },
-          series: [{ name: "1,000-Trial Terminal Value", type: "bar", data: counts, itemStyle: { color: "#4F46E5" } }],
-        });
+        finals.forEach((v) => { counts[Math.min(bins - 1, Math.max(0, Math.floor((v - lo) / step)))]++; });
+        getChart("mcChart").setOption({ tooltip: { trigger: "axis" }, xAxis: { type: "category", data: labels }, yAxis: { type: "value" }, series: [{ name: "Trials", type: "bar", data: counts, itemStyle: { color: "#13131C" } }] });
       }
-
       function computeFinOps() {
-        const calls = +document.getElementById("sFinCalls").value * 1000;
-        const pref = +document.getElementById("sFinPref").value;
-        const hit = +document.getElementById("sFinHit").value / 100;
-        const batch = +document.getElementById("sFinBatch").value / 100;
-        document.getElementById("vFinCalls").textContent = (calls / 1000) + "K";
-        document.getElementById("vFinPref").textContent = pref.toLocaleString();
-        document.getElementById("vFinHit").textContent = Math.round(hit * 100) + "%";
-        document.getElementById("vFinBatch").textContent = Math.round(batch * 100) + "%";
-
-        const outTok = 800, inRate = 3 / 1e6, outRate = 15 / 1e6;
-        const naive = calls * (pref * inRate + outTok * outRate);
-        const cachedOnly = calls * (pref * inRate * (1 - hit + hit * 0.1) + outTok * outRate);
-        const fullOpt = cachedOnly * (1 - batch * 0.5);
-        const savings = naive - fullOpt;
-        document.getElementById("finMetrics").innerHTML = [
-          ["Unoptimized Spend", "$" + Math.round(naive).toLocaleString() + "/mo"],
-          ["With Prompt Caching", "$" + Math.round(cachedOnly).toLocaleString() + "/mo"],
-          ["Cache + Batch Stack", "$" + Math.round(fullOpt).toLocaleString() + "/mo"],
-          ["Annualized Savings", "$" + Math.round(savings * 12).toLocaleString() + "/yr"],
-        ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
-
-        getChart("finChart").setOption({
-          tooltip: { trigger: "axis" },
-          xAxis: { type: "category", data: ["Naive API", "Prompt Cache (90% Read)", "Cache + 50% Batch Stack"] },
-          yAxis: { type: "value", name: "$ / Month" },
-          series: [{
-            type: "bar",
-            data: [
-              { value: Math.round(naive), itemStyle: { color: "#EF4444" } },
-              { value: Math.round(cachedOnly), itemStyle: { color: "#F59E0B" } },
-              { value: Math.round(fullOpt), itemStyle: { color: "#10B981" } },
-            ],
-          }],
-        });
+        const calls = +sFinCalls.value * 1000, pref = +sFinPref.value, hit = +sFinHit.value / 100, batch = +sFinBatch.value / 100;
+        vFinCalls.textContent = (calls / 1000) + "K"; vFinPref.textContent = pref.toLocaleString(); vFinHit.textContent = Math.round(hit * 100) + "%"; vFinBatch.textContent = Math.round(batch * 100) + "%";
+        const naive = calls * (pref * 3e-6 + 800 * 15e-6), cached = calls * (pref * 3e-6 * (1 - hit + hit * 0.1) + 800 * 15e-6), full = cached * (1 - batch * 0.5);
+        finMetrics.innerHTML = [["Baseline Spend", "$" + Math.round(naive).toLocaleString() + "/mo"], ["Prompt Cached", "$" + Math.round(cached).toLocaleString() + "/mo"], ["Cache + Batch", "$" + Math.round(full).toLocaleString() + "/mo"], ["Annual Savings", "$" + Math.round((naive - full) * 12).toLocaleString() + "/yr"]].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
+        getChart("finChart").setOption({ tooltip: { trigger: "axis" }, xAxis: { type: "category", data: ["Baseline", "Prompt Cache", "Cache + Batch"] }, yAxis: { type: "value" }, series: [{ type: "bar", data: [{ value: Math.round(naive), itemStyle: { color: "#94A3B8" } }, { value: Math.round(cached), itemStyle: { color: "#13131C" } }, { value: Math.round(full), itemStyle: { color: "#059669" } }] }] });
       }
 
-      /* ==================================================================
-         PART 3: 5 MERMAID.JS ENTERPRISE ARCHITECTURE BLUEPRINTS
-         ================================================================== */
+      /* Architecture Blueprints */
       const BLUEPRINTS = [
-        {
-          id: "claude", title: "Claude Bounded Agentic Loop & PreToolUse Security Gate",
-          code: `flowchart LR\n  U["Enterprise User / API"] --> C["Coordinator Agent"]\n  C --> M["Claude Messages API\\n(Prompt Cache Breakpoint)"]\n  M --> SR{"stop_reason?"}\n  SR -- "end_turn" --> OUT["Validated Structured Response"]\n  SR -- "tool_use" --> G["PreToolUse Policy Hook\\n(Block Secrets / Destructive Ops)"]\n  G -- "Exit 2 Denied" --> M\n  G -- "Allowed" --> T["MCP Tool Execution\\n(Schema Verified)"]\n  T --> B{"steps < maxSteps &\\ntokens < budget?"}\n  B -- "Yes" --> M\n  B -- "Budget Cap" --> FB["Graceful Degradation Summary"]`,
-        },
-        {
-          id: "mcp", title: "Multi-Tenant Streamable HTTP MCP Server Architecture",
-          code: `flowchart TD\n  CL["Claude Code / IDE / Agent"] --> GW["Cloudflare Edge Gateway\\n(OAuth 2.1 + Tenant Scope)"]\n  GW --> MCP["Streamable HTTP MCP Server"]\n  MCP --> VAL["Strict JSON Schema Validator"]\n  VAL --> T1["SQL Read-Only Tool"]\n  VAL --> T2["ERP / CRM Scoped API"]\n  VAL --> T3["Audit Log Sink (D1 / SIEM)"]`,
-        },
-        {
-          id: "rag", title: "AWS Bedrock Enterprise RAG + Guardrails Pipeline",
-          code: `flowchart LR\n  DOC["SEC 10-K / Policy PDFs"] --> CHK["Semantic Chunker"]\n  CHK --> EMB["Titan Embeddings v2"]\n  EMB --> VEC["OpenSearch Vector Index"]\n  Q["Analyst Query"] --> GR1["Bedrock Input Guardrail\\n(PII + Prompt Injection)"]\n  GR1 --> VEC\n  VEC --> RR["Hybrid Reranker"]\n  RR --> LLM["Claude Sonnet on Bedrock"]\n  LLM --> GR2["Groundedness Check"]\n  GR2 --> ANS["Cited Executive Answer"]`,
-        },
-        {
-          id: "medallion", title: "Databricks / Microsoft Fabric Medallion Lakehouse",
-          code: `flowchart LR\n  SRC["ERP / Stripe / Kafka"] --> BR["Bronze Delta Table\\n(Raw Append-Only)"]\n  BR --> SL["Silver Layer\\n(Deduplicated + Schema Enforced)"]\n  SL --> GL["Gold Marts\\n(ARR, Cohorts, Risk KPIs)"]\n  GL --> UC["Unity Catalog / Purview Governance"]\n  GL --> AI["AI Genie / BI / ML Feature Store"]`,
-        },
-        {
-          id: "cfo", title: "Modern CFO Stack: Excel + Copilot Agent + =PY() Python",
-          code: `flowchart LR\n  ERP["General Ledger / Trial Balance"] --> PQ["Power Query Refresh"]\n  PQ --> FAST["FAST 3-Statement Model\\n(Zero-Circularity Cash Bridge)"]\n  FAST --> PY["=PY() Python Cells\\n(Monte Carlo VaR + Pandas)"]\n  FAST --> COP["Copilot Agent Mode\\n(Variance Narrative + Audit)"]\n  PY --> BD["Board-Ready Executive Deck"]\n  COP --> BD`,
-        },
+        { id: "claude", title: "Bounded Agentic Execution Loop", code: `flowchart LR\n  U["User Request"] --> C["Coordinator"]\n  C --> M["LLM API\\n(Cached Prefix)"]\n  M --> SR{"stop_reason?"}\n  SR -- "end_turn" --> OUT["Structured Response"]\n  SR -- "tool_use" --> G["Policy Gate"]\n  G -- "Denied" --> M\n  G -- "Allowed" --> T["Tool Execution"]\n  T --> B{"Within Budget?"}\n  B -- "Yes" --> M\n  B -- "Cap" --> FB["Graceful Summary"]` },
+        { id: "mcp", title: "Multi-Tenant MCP Gateway", code: `flowchart TD\n  CL["IDE / Agent Client"] --> GW["OAuth 2.1 Edge Gateway"]\n  GW --> MCP["MCP Server"]\n  MCP --> VAL["Schema Validator"]\n  VAL --> T1["Read-Only SQL"]\n  VAL --> T2["Scoped Enterprise API"]\n  VAL --> T3["Audit Log"]` },
+        { id: "rag", title: "Enterprise RAG + Guardrails", code: `flowchart LR\n  DOC["SEC 10-K / Policy Docs"] --> CHK["Semantic Chunker"] --> VEC["Vector Index"]\n  Q["Analyst Query"] --> GR1["Input Guardrail"] --> VEC --> RR["Hybrid Reranker"] --> LLM["Model"] --> GR2["Groundedness Check"] --> ANS["Cited Answer"]` },
+        { id: "medallion", title: "Medallion Lakehouse Architecture", code: `flowchart LR\n  SRC["ERP / Billing / Events"] --> BR["Bronze Raw"] --> SL["Silver Cleansed"] --> GL["Gold Analytics Marts"] --> AI["BI & ML Models"]` },
+        { id: "cfo", title: "Modern FP&A Modeling Stack", code: `flowchart LR\n  ERP["General Ledger"] --> PQ["Automated Refresh"] --> FAST["3-Statement Model"] --> PY["Python Quant Cells"] --> BD["Board Deck"]` },
       ];
       let activeArch = BLUEPRINTS[0];
       window.mermaid.initialize({ startOnLoad: false, theme: "neutral" });
-
-      async function renderArch(bp) {
-        activeArch = bp;
-        document.getElementById("archTitle").textContent = bp.title;
-        const host = document.getElementById("mermaidHost");
-        const { svg } = await window.mermaid.render("mmd_" + bp.id + "_" + Date.now(), bp.code);
-        host.innerHTML = svg;
-      }
-
+      async function renderArch(bp) { activeArch = bp; document.getElementById("archTitle").textContent = bp.title; const { svg } = await window.mermaid.render("mmd_" + bp.id + "_" + Date.now(), bp.code); document.getElementById("mermaidHost").innerHTML = svg; }
       function initArch() {
         const host = document.getElementById("archPills");
-        host.innerHTML = BLUEPRINTS.map((b, i) =>
-          '<button type="button" class="choice-pill' + (i === 0 ? " active" : "") + '" data-bp="' + b.id + '">' + esc(b.title) + "</button>"
-        ).join("");
-        host.querySelectorAll("[data-bp]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            host.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
-            btn.classList.add("active");
-            renderArch(BLUEPRINTS.find((b) => b.id === btn.getAttribute("data-bp")));
-          });
-        });
+        host.innerHTML = BLUEPRINTS.map((b, i) => '<button type="button" class="pill-btn' + (i === 0 ? " active" : "") + '" data-bp="' + b.id + '">' + esc(b.title) + "</button>").join("");
+        host.querySelectorAll("[data-bp]").forEach((btn) => btn.addEventListener("click", () => { host.querySelectorAll("button").forEach((x) => x.classList.remove("active")); btn.classList.add("active"); renderArch(BLUEPRINTS.find((b) => b.id === btn.getAttribute("data-bp"))); }));
         renderArch(BLUEPRINTS[0]);
       }
 
-      // Main Tab Wiring
       function switchMainTab(which) {
-        ["Excel", "Quant", "Arch"].forEach((t) => {
-          document.getElementById("tabBtn" + t).classList.toggle("active", t === which);
-          document.getElementById("pane" + t).classList.toggle("hidden", t !== which);
-        });
+        ["Excel", "Quant", "Arch"].forEach((t) => { document.getElementById("tabBtn" + t).classList.toggle("active", t === which); document.getElementById("pane" + t).classList.toggle("hidden", t !== which); });
         if (which === "Quant") { computeDcf(); setTimeout(() => Object.values(charts).forEach((c) => c.resize()), 50); }
         if (which === "Arch" && !document.getElementById("archPills").children.length) initArch();
         if (which === "Excel" && xlChart) setTimeout(() => xlChart.resize(), 50);
@@ -925,54 +532,30 @@
       document.getElementById("tabBtnExcel").addEventListener("click", () => switchMainTab("Excel"));
       document.getElementById("tabBtnQuant").addEventListener("click", () => switchMainTab("Quant"));
       document.getElementById("tabBtnArch").addEventListener("click", () => switchMainTab("Arch"));
-
-      document.querySelectorAll("#simPills button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#simPills button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const s = btn.getAttribute("data-sim");
-          ["dcf", "lbo", "bsm", "mc", "finops"].forEach((k) => document.getElementById("sim_" + k).classList.toggle("hidden", k !== s));
-          if (s === "dcf") computeDcf();
-          if (s === "lbo") computeLbo();
-          if (s === "bsm") computeBsm();
-          if (s === "mc") computeMc();
-          if (s === "finops") computeFinOps();
-          setTimeout(() => Object.values(charts).forEach((c) => c.resize()), 50);
-        });
-      });
-
+      document.querySelectorAll("#simPills button").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("#simPills button").forEach((b) => b.classList.remove("active")); btn.classList.add("active");
+        const s = btn.getAttribute("data-sim");
+        ["dcf", "lbo", "bsm", "mc", "finops"].forEach((k) => document.getElementById("sim_" + k).classList.toggle("hidden", k !== s));
+        ({ dcf: computeDcf, lbo: computeLbo, bsm: computeBsm, mc: computeMc, finops: computeFinOps })[s]();
+        setTimeout(() => Object.values(charts).forEach((c) => c.resize()), 50);
+      }));
       ["sDcfRev", "sDcfG", "sDcfM", "sDcfWacc", "sDcfTg", "sDcfDebt"].forEach((id) => document.getElementById(id).addEventListener("input", computeDcf));
       ["sLboEb", "sLboEm", "sLboXm", "sLboLev", "sLboG"].forEach((id) => document.getElementById(id).addEventListener("input", computeLbo));
       ["sBsmS", "sBsmK", "sBsmV", "sBsmT", "sBsmR"].forEach((id) => document.getElementById(id).addEventListener("input", computeBsm));
       ["sMcCap", "sMcMu", "sMcSig", "sMcYrs"].forEach((id) => document.getElementById(id).addEventListener("input", computeMc));
       ["sFinCalls", "sFinPref", "sFinHit", "sFinBatch"].forEach((id) => document.getElementById(id).addEventListener("input", computeFinOps));
       document.getElementById("btnRerunMc").addEventListener("click", computeMc);
-
-      document.getElementById("btnExportDcfCsv").addEventListener("click", () => {
-        const blob = new Blob([window.__LAST_DCF_CSV__ || ""], { type: "text/csv" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "deskside-dcf-model.csv";
-        a.click();
-      });
-      document.getElementById("btnCopyMermaid").addEventListener("click", () => UI.copyText(activeArch.code, "Mermaid Source"));
-
+      document.getElementById("btnExportDcfCsv").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([window.__LAST_DCF_CSV__ || ""], { type: "text/csv" })); a.download = "deskside-dcf-model.csv"; a.click(); });
+      document.getElementById("btnCopyMermaid").addEventListener("click", () => UI.copyText(activeArch.code, "Diagram Copied"));
       document.getElementById("btnClaimFinCert").addEventListener("click", async () => {
         if (!API.getUser()) { API.openAuthModal("login"); return; }
         try {
-          const res = await API.apiFetch("/api/certificates/issue", {
-            method: "POST",
-            body: { credentialType: "financial_modeling", targetSlug: "wall-street-modeling", credentialTitle: "DeskSide MBA Wall Street Financial Modeling & Excel AI Proficiency" },
-          });
+          const res = await API.apiFetch("/api/certificates/issue", { method: "POST", body: { credentialType: "financial_modeling", targetSlug: "wall-street-modeling", credentialTitle: "DeskSide Institutional Financial Modeling Proficiency" } });
           location.href = "verify.html?id=" + encodeURIComponent(res.certificate.cert_id);
         } catch (ex) { UI.showToast(ex.message); }
       });
 
-      window.addEventListener("resize", () => {
-        if (xlChart) xlChart.resize();
-        Object.values(charts).forEach((c) => c.resize());
-      });
-
+      window.addEventListener("resize", () => { if (xlChart) xlChart.resize(); Object.values(charts).forEach((c) => c.resize()); });
       API.onAuthChange(() => syncWorkbookCloudProgress());
       loadWorkbooksIndex();
     })();

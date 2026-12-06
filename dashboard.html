@@ -3,82 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learner Command Dashboard — DeskSide Academy</title>
-  <meta name="description" content="Track your enrolled interactive courses, XP, daily learning streak, coding lab mastery, live Excel checkpoints, SM-2 spaced repetition queue, notes, and cryptographically verified certificates." />
+  <title>My Learning — DeskSide Academy</title>
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="siteHeader"></div>
 
-  <section class="bg-grid-light" style="padding:30px 0 24px;border-bottom:1px solid var(--border);">
+  <section class="bg-grid-light" style="padding:32px 0 26px;border-bottom:1px solid var(--border);">
     <div class="container">
-      <span class="code-eyebrow">// cloudflare d1 learner telemetry · cross-device progress sync</span>
-      <h1 id="dashHeading" style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">Learner Command Dashboard</h1>
-      <p id="dashSub" style="margin:0;color:var(--ink-500);font-size:14.5px;">Unified skill telemetry across interactive courses, 93 coding labs, 24 live Excel models, and 4,680 certification exam questions.</p>
+      <span class="eyebrow">// personal workspace</span>
+      <h1 id="dashHeading" style="font-size:clamp(28px,3.2vw,38px);margin:6px 0 6px;">My Learning</h1>
+      <p id="dashSub" style="margin:0;color:var(--ink-500);font-size:15px;">Track enrolled courses, coding lab mastery, exam readiness, personal notes, and earned credentials.</p>
     </div>
   </section>
 
-  <section style="padding:28px 0 64px;background:var(--bg-canvas);">
+  <section style="padding:28px 0 60px;background:var(--bg-subtle);">
     <div class="container">
-      <!-- Unauthenticated Gate -->
-      <div id="dashGate" class="card hidden" style="max-width:640px;margin:16px auto;padding:34px;text-align:center;">
-        <span class="tag tag-accent" style="align-self:center;">Cloudflare D1 Persistent Workspace</span>
-        <h2 style="font-size:28px;margin:12px 0 8px;">Sign In to Your Learning Command Center</h2>
-        <p style="color:var(--ink-500);font-size:14.5px;margin:0 0 20px;">Create a free account to sync lesson completions, coding lab code, SM-2 spaced repetition, and verifiable credentials — or explore immediately with our pre-loaded Fortune 500 Enterprise Demo Workspace.</p>
+      <div id="dashGate" class="card hidden" style="max-width:540px;margin:20px auto;padding:36px;text-align:center;">
+        <h2 style="font-size:28px;margin-bottom:8px;">Sign in to track your progress</h2>
+        <p style="color:var(--ink-500);font-size:14.5px;margin:0 0 22px;">Sync course lessons, coding solutions, adaptive exam reviews, and verifiable certificates across devices.</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-navy" id="btnDashDemo">⚡ Launch 1-Click Enterprise Demo</button>
-          <button type="button" class="btn btn-primary" id="btnDashSignIn">Sign In / Create Account →</button>
+          <button type="button" class="btn btn-primary" id="btnDashSignIn">Log In / Create Account</button>
+          <button type="button" class="btn btn-outline" id="btnDashDemo">Preview Sample Account</button>
         </div>
       </div>
 
-      <!-- Authenticated Dashboard -->
       <div id="dashMain" class="hidden" style="display:grid;gap:22px;">
         <div class="metric-strip-4" id="dashKpis"></div>
 
         <div class="grid-2" style="align-items:start;">
-          <!-- Enrolled Courses -->
           <div class="card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <h3 style="margin:0;font-size:19px;">📚 Active Enrolled Courses</h3>
-              <a href="learn.html" class="btn btn-outline btn-xs">Browse 8 Courses →</a>
+              <h3 style="font-family:var(--font-sans);font-size:16.5px;font-weight:700;">Active Courses</h3>
+              <a href="learn.html" class="btn btn-outline btn-xs">All Courses</a>
             </div>
             <div id="dashEnrollments" style="display:grid;gap:12px;"></div>
           </div>
 
-          <!-- Skill Mastery Radar (Apache ECharts) -->
           <div class="card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <h3 style="margin:0;font-size:19px;">🎯 Enterprise Skill Mastery Radar</h3>
-              <span class="tag tag-live">Live D1 Telemetry</span>
+              <h3 style="font-family:var(--font-sans);font-size:16.5px;font-weight:700;">Skill Mastery Profile</h3>
+              <span class="badge">Live Progress</span>
             </div>
-            <div id="dashRadar" class="chart-box" style="height:290px;"></div>
+            <div id="dashRadar" class="chart-box" style="height:280px;"></div>
           </div>
         </div>
 
-        <!-- Earned Cryptographic Certificates -->
         <div class="card" style="padding:22px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <h3 style="margin:0;font-size:19px;">🏅 Verifiable Cryptographic Certificates</h3>
-            <a href="diagnostic.html" class="btn btn-primary btn-xs">Earn More via Proctored Exams →</a>
+            <h3 style="font-family:var(--font-sans);font-size:16.5px;font-weight:700;">Earned Credentials</h3>
+            <a href="diagnostic.html" class="btn btn-dark btn-xs">Take Certification Exam</a>
           </div>
           <div id="dashCerts" class="grid-3"></div>
         </div>
 
         <div class="grid-2" style="align-items:start;">
-          <!-- Org Assignments & Exam History -->
           <div class="card" style="padding:22px;">
-            <h3 style="margin:0 0 12px;font-size:19px;">📋 Organization Assignments &amp; Recent Exams</h3>
-            <div id="dashAssignments" style="display:grid;gap:10px;margin-bottom:16px;"></div>
+            <h3 style="font-family:var(--font-sans);font-size:16.5px;font-weight:700;margin-bottom:12px;">Assignments &amp; Recent Exams</h3>
+            <div id="dashAssignments" style="display:grid;gap:10px;margin-bottom:14px;"></div>
             <div id="dashAttempts" class="table-wrap"></div>
           </div>
 
-          <!-- Saved Lesson Notes -->
           <div class="card" style="padding:22px;">
-            <h3 style="margin:0 0 12px;font-size:19px;">📝 Recent Lesson Notes (Cloudflare D1)</h3>
+            <h3 style="font-family:var(--font-sans);font-size:16.5px;font-weight:700;margin-bottom:12px;">Saved Lesson Notes</h3>
             <div id="dashNotes" style="display:grid;gap:10px;"></div>
           </div>
         </div>
@@ -90,131 +81,71 @@
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
-      const UI = window.DESKSIDE_UI;
-      const API = window.DESKSIDE_API;
-      const esc = UI.esc;
+      const UI = window.DESKSIDE_UI, API = window.DESKSIDE_API, esc = UI.esc;
       UI.renderShell("dashboard");
-
-      const COURSE_NAMES = {
-        "claude-architect": "Claude Certified Architect (CCAR-F)",
-        "claude-code-mastery": "Claude Code Mastery 2027",
-        "openai-codex-mastery": "OpenAI Codex Mastery",
-        "gemini-cli-mastery": "Gemini CLI Mastery",
-        "mba-financial-modeling": "MBA Wall Street Financial Modeling",
-        "excel-ai-mastery": "Zero to CFO Excel AI Mastery",
-        "copilot-excel-agents": "Microsoft Copilot Excel Agents",
-        "python-in-excel": "Python in Excel (=PY) Quant",
-      };
+      const COURSE_NAMES = { "claude-architect": "Claude Certified Architect (CCAR-F)", "claude-code-mastery": "Claude Code Mastery", "openai-codex-mastery": "OpenAI Codex Mastery", "gemini-cli-mastery": "Gemini CLI Mastery", "mba-financial-modeling": "MBA Wall Street Financial Modeling", "excel-ai-mastery": "Zero to CFO Excel AI", "copilot-excel-agents": "Microsoft Copilot Excel Agents", "python-in-excel": "Python in Excel Quant" };
 
       async function loadDashboard() {
         const user = API.getUser();
-        if (!user) {
-          document.getElementById("dashGate").classList.remove("hidden");
-          document.getElementById("dashMain").classList.add("hidden");
-          return;
-        }
+        if (!user) { document.getElementById("dashGate").classList.remove("hidden"); document.getElementById("dashMain").classList.add("hidden"); return; }
         try {
           const d = await API.apiFetch("/api/dashboard");
           document.getElementById("dashGate").classList.add("hidden");
           document.getElementById("dashMain").classList.remove("hidden");
           document.getElementById("dashHeading").textContent = "Welcome back, " + d.user.full_name;
-          document.getElementById("dashSub").textContent =
-            (d.user.job_title || "Practitioner") + (d.user.org_name ? " · Organization: " + d.user.org_name : " · Personal Enterprise Workspace");
+          document.getElementById("dashSub").textContent = (d.user.job_title || "Member") + (d.user.org_name ? " · " + d.user.org_name : "");
 
           const labsPassed = (d.labs || []).filter((l) => l.passed).length;
           const wbPassed = (d.workbooks || []).reduce((s, w) => s + (w.steps_passed || 0), 0);
           document.getElementById("dashKpis").innerHTML = [
-            ["Total Mastery XP", Number(d.user.xp || 0).toLocaleString() + " XP"],
-            ["Active Streak", (d.user.streak_days || 1) + " Days 🔥"],
+            ["Experience Points", Number(d.user.xp || 0).toLocaleString() + " XP"],
+            ["Learning Streak", (d.user.streak_days || 1) + " Days"],
             ["Coding Labs Passed", labsPassed + " / 93"],
-            ["Verified Certs / SM-2 Due", (d.certificates || []).length + " Certs · " + (d.dueReviews || 0) + " Due"],
+            ["Credentials / Reviews Due", (d.certificates || []).length + " / " + (d.dueReviews || 0)],
           ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
 
-          // Enrollments
           document.getElementById("dashEnrollments").innerHTML = (d.enrollments || []).map((e) =>
-            '<div style="padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-canvas);">' +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-            '    <strong>' + esc(COURSE_NAMES[e.course_slug] || e.course_slug) + '</strong>' +
-            '    <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--brand-600);">' + e.progress_pct + '%</span>' +
-            '  </div>' +
+            '<div style="padding:14px;border:1px solid var(--border);border-radius:9px;background:var(--bg-subtle);">' +
+            '  <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>' + esc(COURSE_NAMES[e.course_slug] || e.course_slug) + '</strong><span style="font-family:var(--font-mono);font-size:12px;">' + e.progress_pct + '%</span></div>' +
             '  <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:' + e.progress_pct + '%;"></div></div>' +
-            '  <a class="btn btn-primary btn-xs" href="learn.html?course=' + encodeURIComponent(e.course_slug) + (e.current_lesson_id ? "&lesson=" + encodeURIComponent(e.current_lesson_id) : "") + '">Resume Course →</a>' +
+            '  <a class="btn btn-dark btn-xs" href="learn.html?course=' + encodeURIComponent(e.course_slug) + (e.current_lesson_id ? "&lesson=" + encodeURIComponent(e.current_lesson_id) : "") + '">Resume</a>' +
             '</div>'
-          ).join("") || '<div style="font-size:14px;color:var(--ink-500);">No courses started yet. <a href="learn.html" style="font-weight:700;">Start your first interactive course →</a></div>';
+          ).join("") || '<div style="font-size:14px;color:var(--ink-500);">No active courses yet. <a href="learn.html" style="font-weight:600;">Browse courses</a></div>';
 
-          // Radar Chart
-          const avgCourse = (d.enrollments || []).length
-            ? Math.round(d.enrollments.reduce((s, e) => s + (e.progress_pct || 0), 0) / d.enrollments.length) : 15;
-          const topExam = (d.attempts || []).length
-            ? Math.max(...d.attempts.map((a) => a.score_pct || 0)) : 20;
-          const ch = window.echarts.init(document.getElementById("dashRadar"));
-          ch.setOption({
-            radar: {
-              indicator: [
-                { name: "Interactive Courses", max: 100 },
-                { name: "Coding Labs", max: 100 },
-                { name: "Excel Modeling", max: 100 },
-                { name: "Proctored Exams", max: 100 },
-                { name: "Consistency Streak", max: 100 },
-              ],
-            },
-            series: [{
-              type: "radar",
-              data: [{
-                value: [
-                  avgCourse,
-                  Math.min(100, Math.round((labsPassed / 20) * 100) + 15),
-                  Math.min(100, wbPassed * 20 + 20),
-                  topExam,
-                  Math.min(100, (d.user.streak_days || 1) * 7),
-                ],
-                name: "Mastery Profile",
-                areaStyle: { color: "rgba(37, 99, 235, 0.22)" },
-                lineStyle: { color: "#2563EB", width: 2.5 },
-              }],
-            }],
+          const avgCourse = (d.enrollments || []).length ? Math.round(d.enrollments.reduce((s, e) => s + (e.progress_pct || 0), 0) / d.enrollments.length) : 15;
+          const topExam = (d.attempts || []).length ? Math.max(...d.attempts.map((a) => a.score_pct || 0)) : 20;
+          window.echarts.init(document.getElementById("dashRadar")).setOption({
+            radar: { indicator: [{ name: "Courses", max: 100 }, { name: "Coding Labs", max: 100 }, { name: "Modeling", max: 100 }, { name: "Exams", max: 100 }, { name: "Consistency", max: 100 }] },
+            series: [{ type: "radar", data: [{ value: [avgCourse, Math.min(100, Math.round((labsPassed / 20) * 100) + 15), Math.min(100, wbPassed * 20 + 20), topExam, Math.min(100, (d.user.streak_days || 1) * 7)], areaStyle: { color: "rgba(225,29,72,0.16)" }, lineStyle: { color: "#E11D48", width: 2 }, itemStyle: { color: "#E11D48" } }] }],
           });
 
-          // Certificates
           document.getElementById("dashCerts").innerHTML = (d.certificates || []).map((c) =>
-            '<div style="padding:16px;border:1.5px solid var(--ink-950);border-radius:10px;background:var(--bg-canvas);">' +
-            '  <span class="tag tag-live">HMAC Verified</span>' +
-            '  <div style="font-weight:800;font-size:15px;margin:8px 0 4px;">' + esc(c.credential_title) + '</div>' +
-            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:12px;">ID: ' + esc(c.cert_id) + (c.score_pct != null ? " · Score: " + c.score_pct + "%" : "") + '</div>' +
-            '  <a class="btn btn-navy btn-xs" href="verify.html?id=' + encodeURIComponent(c.cert_id) + '">Verify &amp; Print Diploma →</a>' +
+            '<div style="padding:16px;border:1px solid var(--border);border-radius:9px;background:var(--bg-subtle);">' +
+            '  <span class="badge badge-green">Verified</span>' +
+            '  <div style="font-weight:700;font-size:14.5px;margin:8px 0 4px;">' + esc(c.credential_title) + '</div>' +
+            '  <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-500);margin-bottom:12px;">' + esc(c.cert_id) + (c.score_pct != null ? " · " + c.score_pct + "%" : "") + '</div>' +
+            '  <a class="btn btn-dark btn-xs" href="verify.html?id=' + encodeURIComponent(c.cert_id) + '">View Certificate</a>' +
             '</div>'
-          ).join("") || '<div style="font-size:13.5px;color:var(--ink-500);grid-column:1/-1;">No certificates minted yet. Pass any 10+ question proctored exam or complete 3 interactive lessons to mint your first cryptographically verified credential!</div>';
+          ).join("") || '<div style="font-size:13.5px;color:var(--ink-500);grid-column:1/-1;">Complete a course milestone or pass a timed certification exam to earn your first verifiable certificate.</div>';
 
-          // Assignments
           document.getElementById("dashAssignments").innerHTML = (d.orgAssignments || []).map((a) =>
-            '<div style="padding:10px 12px;border-radius:8px;background:#EFF6FF;border:1px solid #BFDBFE;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-            '  <div><strong style="font-size:13.5px;">' + esc(a.title) + '</strong><div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-500);">Due: ' + esc(a.due_date || "Rolling") + '</div></div>' +
-            '  <a class="btn btn-primary btn-xs" href="' + (a.target_type === "exam_track" ? "diagnostic.html?track=" + encodeURIComponent(a.target_id) : a.target_type === "lab_track" ? "labs.html?track=" + encodeURIComponent(a.target_id) : "learn.html?course=" + encodeURIComponent(a.target_id)) + '">Launch →</a>' +
+            '<div style="padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '  <div><strong style="font-size:13.5px;">' + esc(a.title) + '</strong><div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-500);">Due ' + esc(a.due_date || "Open") + '</div></div>' +
+            '  <a class="btn btn-outline btn-xs" href="' + (a.target_type === "exam_track" ? "diagnostic.html?track=" + encodeURIComponent(a.target_id) : a.target_type === "lab_track" ? "labs.html?track=" + encodeURIComponent(a.target_id) : "learn.html?course=" + encodeURIComponent(a.target_id)) + '">Open</a>' +
             '</div>'
           ).join("");
 
-          // Recent Exam Attempts
           document.getElementById("dashAttempts").innerHTML = (d.attempts || []).length
-            ? "<table><thead><tr><th>Track</th><th>Mode</th><th>Score</th><th>Result</th></tr></thead><tbody>" +
-              d.attempts.slice(0, 8).map((a) =>
-                `<tr><td><strong>${esc(a.exam_code)}</strong></td><td>${esc(a.mode)}</td><td><strong>${a.score_pct}%</strong> (${a.correct_count}/${a.total_questions})</td><td><span class="tag ${a.passed ? "tag-live" : ""}">${a.passed ? "PASS" : "STUDY"}</span></td></tr>`
-              ).join("") + "</tbody></table>"
-            : '<div style="padding:14px;font-size:13.5px;color:var(--ink-500);">No completed exams yet. <a href="diagnostic.html" style="font-weight:700;">Start a proctored exam →</a></div>';
+            ? "<table><thead><tr><th>Track</th><th>Score</th><th>Result</th></tr></thead><tbody>" + d.attempts.slice(0, 8).map((a) => `<tr><td><strong>${esc(a.exam_code)}</strong></td><td>${a.score_pct}% (${a.correct_count}/${a.total_questions})</td><td><span class="badge ${a.passed ? "badge-green" : ""}">${a.passed ? "Pass" : "Review"}</span></td></tr>`).join("") + "</tbody></table>"
+            : '<div style="padding:12px;font-size:13.5px;color:var(--ink-500);">No exam attempts recorded yet.</div>';
 
-          // Notes
           document.getElementById("dashNotes").innerHTML = (d.notes || []).map((n) =>
-            '<div style="padding:11px 13px;border-radius:8px;background:var(--bg-canvas);border:1px solid var(--border);font-size:13px;">' +
-            '  <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--brand-600);margin-bottom:4px;">' + esc(n.course_slug + " · " + n.lesson_id) + '</div>' +
-            '  <div>' + esc(n.note_text) + '</div>' +
-            '</div>'
-          ).join("") || '<div style="font-size:13.5px;color:var(--ink-500);">Notes you take inside the <a href="learn.html" style="font-weight:700;">Interactive Course Player</a> appear here automatically.</div>';
-        } catch (ex) {
-          UI.showToast(ex.message);
-        }
+            '<div style="padding:11px 13px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);font-size:13px;"><div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);margin-bottom:4px;">' + esc(n.course_slug + " · " + n.lesson_id) + '</div><div>' + esc(n.note_text) + '</div></div>'
+          ).join("") || '<div style="font-size:13.5px;color:var(--ink-500);">Notes saved inside any course lesson appear here.</div>';
+        } catch (ex) { UI.showToast(ex.message); }
       }
 
       document.getElementById("btnDashDemo").addEventListener("click", () => API.launchDemo());

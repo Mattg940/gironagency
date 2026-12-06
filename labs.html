@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise Coding IDE (93 Auto-Graded Labs + Python Notebook) — DeskSide Academy</title>
-  <meta name="description" content="Execute real unit-tested Python 3 Wasm (Pyodide), SQLite 3 (SQL.js), and Claude Certified Architect JavaScript labs directly in your browser with CodeMirror IDE, Jupyter-style multi-cell notebook, and Cloudflare D1 progress sync." />
+  <title>Coding Labs &amp; Interactive Notebook — DeskSide Academy</title>
+  <meta name="description" content="Solve 93 real Python, SQL, and JavaScript coding exercises with automated test suites and an interactive browser notebook." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-ocean.min.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -16,105 +16,85 @@
 <body>
   <div id="siteHeader"></div>
 
-  <section class="bg-grid-light" style="padding:26px 0 22px;border-bottom:1px solid var(--border);">
-    <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
-        <div>
-          <span class="code-eyebrow">// browser wasm ide · pyodide python 3 + sql.js sqlite3 + esm js harness</span>
-          <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">93 Auto-Graded Coding Labs &amp; Interactive Python Notebook</h1>
-          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Real <code>unittest</code>, <code>node:assert</code>, and SQLite3 grading suites from Matthew's Claude Architect, 100-Day Python, and Polyglot courses — synced to Cloudflare D1.</p>
+  <!-- Compact Single-Row Workspace Bar (IDE immediately visible above the fold) -->
+  <div class="ws-bar">
+    <div class="ws-bar-inner">
+      <div class="ws-title-group">
+        <h1 class="ws-title">Coding Workspace</h1>
+        <div class="seg-toggle">
+          <button type="button" id="modeLabsBtn" class="active">Graded Exercises (93)</button>
+          <button type="button" id="modeNbBtn">Python Notebook</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <div class="view-toggle">
-            <button type="button" id="modeLabsBtn" class="active">🧪 93 Graded Labs</button>
-            <button type="button" id="modeNbBtn">📓 Interactive Notebook</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnClaimLabCert">🏅 Claim Lab Cert</button>
-        </div>
+        <span class="badge" id="labMasteryLabel">0 / 93 Completed</span>
       </div>
-
-      <!-- Live Progress Strip -->
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;">
-        <div style="flex:1;min-width:220px;">
-          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;font-weight:700;margin-bottom:4px;">
-            <span id="labMasteryLabel">0 / 93 Exercises Passed</span>
-            <span id="runtimeStatus" style="color:var(--brand-600);">Wasm Engines: Lazy-loaded on Run</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="labMasteryBar" style="width:0%;"></div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="trackFilterPills">
+          <button type="button" class="pill-btn active" data-track="all">All</button>
+          <button type="button" class="pill-btn" data-track="claude-architect">Claude JS (12)</button>
+          <button type="button" class="pill-btn" data-track="python-bootcamp">Python (51)</button>
+          <button type="button" class="pill-btn" data-track="polyglot-bootcamp">Polyglot &amp; SQL (30)</button>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="trackFilterPills">
-          <button type="button" class="choice-pill active" data-track="all">All (93)</button>
-          <button type="button" class="choice-pill" data-track="claude-architect">Claude Architect JS (12)</button>
-          <button type="button" class="choice-pill" data-track="python-bootcamp">Python 100-Day (51)</button>
-          <button type="button" class="choice-pill" data-track="polyglot-bootcamp">Polyglot PY/JS/SQL (30)</button>
-        </div>
+        <button type="button" class="btn btn-dark btn-xs" id="btnClaimLabCert">Claim Certificate</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- MODE 1: 93 AUTO-GRADED EXERCISES IDE -->
-  <section id="labsModeSection" style="padding:24px 0 56px;background:var(--bg-canvas);">
-    <div class="container">
-      <div class="workbench-grid" style="grid-template-columns:320px minmax(0,1fr);">
-        <!-- Left Sidebar: Searchable Exercise Catalog -->
-        <aside class="card" style="padding:14px;max-height:calc(100vh - 110px);position:sticky;top:86px;overflow:hidden;display:flex;flex-direction:column;">
+  <!-- MODE 1: 93 AUTO-GRADED EXERCISES -->
+  <section id="labsModeSection" style="padding:18px 0 48px;background:var(--bg-subtle);">
+    <div class="container-wide">
+      <div class="workbench-grid">
+        <aside class="card" style="padding:12px;max-height:calc(100vh - 140px);position:sticky;top:82px;overflow:hidden;display:flex;flex-direction:column;">
           <div style="display:flex;gap:6px;margin-bottom:10px;">
-            <input type="search" id="labSearch" class="input" placeholder="Search 93 labs (e.g. MCP, SQL, FTS5)..." style="flex:1;padding:7px 10px;font-size:13px;" />
+            <input type="search" id="labSearch" class="input" placeholder="Search exercises..." style="flex:1;padding:7px 10px;font-size:13px;" />
             <select id="langFilter" style="padding:7px 8px;font-size:12.5px;">
               <option value="all">All</option>
-              <option value="python">PY</option>
+              <option value="python">Python</option>
               <option value="javascript">JS</option>
               <option value="sql">SQL</option>
             </select>
           </div>
-          <div id="labsListHost" style="overflow-y:auto;display:grid;gap:7px;padding-right:4px;flex:1;"></div>
+          <div id="labsListHost" style="overflow-y:auto;display:grid;gap:6px;padding-right:2px;flex:1;"></div>
         </aside>
 
-        <!-- Right Main: Multi-Tab CodeMirror IDE + Automated Grader Output -->
         <main style="min-width:0;display:grid;gap:14px;">
-          <!-- Exercise Header Card -->
-          <div class="card" style="padding:20px;">
+          <div class="card" style="padding:18px 20px;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
               <div>
-                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px;" id="labBadges"></div>
-                <h2 id="labTitle" style="font-size:clamp(21px,2.4vw,27px);margin:0;">Select a coding lab to begin</h2>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;" id="labBadges"></div>
+                <h2 id="labTitle" style="font-size:24px;">Loading exercise...</h2>
               </div>
-              <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-xs" id="btnPrevLab">← Prev</button>
-                <button type="button" class="btn btn-outline btn-xs" id="btnNextLab">Next →</button>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-outline btn-xs" id="btnPrevLab">Previous</button>
+                <button type="button" class="btn btn-outline btn-xs" id="btnNextLab">Next</button>
               </div>
             </div>
-
-            <!-- Sub-Tabs: Brief | Tests/Schema | Official Solution -->
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;border-bottom:1px solid var(--border);padding-bottom:10px;" id="docTabs">
-              <button type="button" class="choice-pill active" data-doctab="brief">📄 Instructions &amp; Hints</button>
-              <button type="button" class="choice-pill" data-doctab="tests">🧪 Automated Test Suite / Schema</button>
-              <button type="button" class="choice-pill" data-doctab="solution">🔑 Reference Solution</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;border-bottom:1px solid var(--border);padding-bottom:10px;" id="docTabs">
+              <button type="button" class="pill-btn active" data-doctab="brief">Instructions</button>
+              <button type="button" class="pill-btn" data-doctab="tests">Test Suite &amp; Schema</button>
+              <button type="button" class="pill-btn" data-doctab="solution">Reference Solution</button>
             </div>
-            <div id="docTabContent" style="margin-top:14px;font-size:14px;line-height:1.65;color:var(--ink-700);max-height:270px;overflow-y:auto;"></div>
+            <div id="docTabContent" style="margin-top:12px;font-size:14px;line-height:1.65;color:var(--ink-700);max-height:240px;overflow-y:auto;"></div>
           </div>
 
-          <!-- Dark Enterprise CodeMirror IDE -->
           <div class="ide-shell">
             <div class="ide-bar">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="ide-dots"><i style="background:#EF4444;"></i><i style="background:#F59E0B;"></i><i style="background:#10B981;"></i></span>
                 <strong id="ideFileName" style="color:#F8FAFC;">exercise.py</strong>
-                <span id="ideRuntimeTag" style="color:#60A5FA;">Pyodide Python 3</span>
+                <span id="runtimeStatus" style="color:#94A3B8;font-size:11.5px;">Ready</span>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnResetCode">↺ Reset Starter</button>
-                <button type="button" class="btn btn-dark-ghost btn-xs" style="color:#FDE68A;border-color:#B45309;" id="btnLoadSol">Load Solution</button>
-                <button type="button" class="btn btn-emerald btn-xs" id="btnRunTests">▶ Run &amp; Auto-Grade (Ctrl+Enter)</button>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost-dark btn-xs" id="btnResetCode">Reset</button>
+                <button type="button" class="btn btn-ghost-dark btn-xs" id="btnLoadSol">Load Solution</button>
+                <button type="button" class="btn btn-emerald btn-xs" id="btnRunTests">Run Tests (Ctrl+Enter)</button>
               </div>
             </div>
             <div class="cm-host" id="cmHost"></div>
-            <div class="ide-output" id="ideOutput">Ready. Press "Run &amp; Auto-Grade" (or Ctrl+Enter) to execute the real automated test suite in WebAssembly.</div>
+            <div class="ide-output" id="ideOutput">Ready. Click "Run Tests" or press Ctrl+Enter to evaluate your code against the automated test suite.</div>
           </div>
 
-          <!-- SQL Table Output Preview (shown on SQL labs) -->
-          <div id="sqlTableCard" class="card hidden" style="padding:18px;">
-            <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--brand-600);margin-bottom:8px;">// LIVE SQLITE3 QUERY RESULT SET</div>
+          <div id="sqlTableCard" class="card hidden" style="padding:16px;">
+            <span class="eyebrow" style="margin-bottom:8px;">Query Result</span>
             <div class="table-wrap" id="sqlTableHost"></div>
           </div>
         </main>
@@ -122,22 +102,19 @@
     </div>
   </section>
 
-  <!-- MODE 2: MULTI-CELL JUPYTER-STYLE INTERACTIVE PYTHON NOTEBOOK -->
-  <section id="notebookModeSection" class="hidden" style="padding:26px 0 56px;background:var(--bg-canvas);">
+  <!-- MODE 2: MULTI-CELL INTERACTIVE PYTHON NOTEBOOK -->
+  <section id="notebookModeSection" class="hidden" style="padding:20px 0 48px;background:var(--bg-subtle);">
     <div class="container">
-      <div class="card" style="padding:20px;margin-bottom:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-          <div>
-            <span class="code-eyebrow">// stateful pyodide kernel · jupyter-style cells + live echarts visualization</span>
-            <h2 style="font-size:24px;margin:4px 0 2px;">Interactive Quantitative &amp; AI Engineering Notebook</h2>
-            <p style="margin:0;font-size:13.5px;color:var(--ink-500);">Variables persist across cells in your local WebAssembly Python 3 runtime. Call <code>render_chart(option_dict)</code> to plot live Apache ECharts graphs.</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-xs" id="btnAddCodeCell">+ Python Cell</button>
-            <button type="button" class="btn btn-outline btn-xs" id="btnAddMdCell">+ Markdown Cell</button>
-            <button type="button" class="btn btn-emerald btn-xs" id="btnRunAllCells">▶ Run All Cells</button>
-            <button type="button" class="btn btn-outline btn-xs" id="btnResetNb">↺ Reset Template</button>
-          </div>
+      <div class="card" style="padding:18px 20px;margin-bottom:14px;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:21px;margin-bottom:2px;">Interactive Python Notebook</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-500);">Stateful browser Python environment with built-in charting via <code>render_chart(option_dict)</code>.</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs" id="btnAddCodeCell">+ Code Cell</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btnAddMdCell">+ Note Cell</button>
+          <button type="button" class="btn btn-emerald btn-xs" id="btnRunAllCells">Run All Cells</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btnResetNb">Reset</button>
         </div>
       </div>
       <div id="notebookCellsHost"></div>
@@ -152,7 +129,6 @@
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
@@ -169,14 +145,14 @@
       let passedIds = new Set();
       let savedCodeMap = {};
       let cmEditor = null;
-
-      // Lazy Wasm engines
       let pyodidePromise = null;
       let sqlJsPromise = null;
 
+      function cleanTitle(s) { return String(s || "").replace(/`/g, ""); }
+
       function getPyodide() {
         if (!pyodidePromise) {
-          document.getElementById("runtimeStatus").textContent = "Loading Pyodide Python 3 Wasm (~6MB, cached)...";
+          document.getElementById("runtimeStatus").textContent = "Initializing Python runtime...";
           pyodidePromise = new Promise((resolve, reject) => {
             const s = document.createElement("script");
             s.src = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js";
@@ -184,11 +160,11 @@
               try {
                 const py = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/" });
                 await py.loadPackage("sqlite3");
-                document.getElementById("runtimeStatus").textContent = "✓ Pyodide Python 3 + SQLite3 Ready";
+                document.getElementById("runtimeStatus").textContent = "Python 3 Ready";
                 resolve(py);
               } catch (e) { reject(e); }
             };
-            s.onerror = () => reject(new Error("Failed to load Pyodide CDN"));
+            s.onerror = () => reject(new Error("Could not initialize Python runtime"));
             document.head.appendChild(s);
           });
         }
@@ -197,20 +173,18 @@
 
       function getSqlJs() {
         if (!sqlJsPromise) {
-          document.getElementById("runtimeStatus").textContent = "Loading SQL.js SQLite3 Wasm...";
+          document.getElementById("runtimeStatus").textContent = "Initializing SQL engine...";
           sqlJsPromise = new Promise((resolve, reject) => {
             const s = document.createElement("script");
             s.src = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js";
             s.onload = async () => {
               try {
-                const SQL = await window.initSqlJs({
-                  locateFile: (file) => "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" + file,
-                });
-                document.getElementById("runtimeStatus").textContent = "✓ SQL.js SQLite3 Ready";
+                const SQL = await window.initSqlJs({ locateFile: (f) => "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" + f });
+                document.getElementById("runtimeStatus").textContent = "SQLite 3 Ready";
                 resolve(SQL);
               } catch (e) { reject(e); }
             };
-            s.onerror = () => reject(new Error("Failed to load SQL.js CDN"));
+            s.onerror = () => reject(new Error("Could not initialize SQL engine"));
             document.head.appendChild(s);
           });
         }
@@ -219,7 +193,7 @@
 
       function initCodeMirror() {
         cmEditor = window.CodeMirror(document.getElementById("cmHost"), {
-          value: "# Select a lab to start coding",
+          value: "# Loading starter code...",
           mode: "python",
           theme: "material-ocean",
           lineNumbers: true,
@@ -235,15 +209,14 @@
       }
 
       function renderMarkdownLite(md) {
-        if (!md) return "<p>No additional documentation.</p>";
+        if (!md) return "<p>No additional instructions.</p>";
         let h = esc(md);
-        // Code blocks
-        h = h.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, '<pre style="background:#0B1020;color:#E2E8F0;padding:12px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;">$1</pre>');
-        h = h.replace(/^### (.+)$/gm, '<h4 style="margin:12px 0 4px;font-size:14.5px;color:var(--ink-950);">$1</h4>');
-        h = h.replace(/^## (.+)$/gm, '<h3 style="margin:14px 0 6px;font-size:16px;color:var(--ink-950);">$1</h3>');
-        h = h.replace(/^# (.+)$/gm, '<h3 style="margin:0 0 8px;font-size:17px;color:var(--ink-950);">$1</h3>');
+        h = h.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, '<pre style="background:#0C0C12;color:#E2E8F0;padding:12px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;">$1</pre>');
+        h = h.replace(/^### (.+)$/gm, '<h4 style="margin:10px 0 4px;font-size:14px;">$1</h4>');
+        h = h.replace(/^## (.+)$/gm, '<h4 style="margin:12px 0 5px;font-size:15px;">$1</h4>');
+        h = h.replace(/^# (.+)$/gm, '<h4 style="margin:0 0 8px;font-size:15.5px;">$1</h4>');
         h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-        h = h.replace(/`([^`]+)`/g, '<code style="background:var(--bg-subtle);padding:1px 5px;border-radius:4px;font-family:var(--font-mono);font-size:12.5px;">$1</code>');
+        h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
         h = h.replace(/^- (.+)$/gm, '<div style="padding-left:14px;">• $1</div>');
         h = h.replace(/\n\n/g, "<br /><br />");
         return h;
@@ -252,16 +225,11 @@
       async function loadLabsIndex() {
         const res = await fetch("content/labs/index.json");
         labsIndex = await res.json();
-
         const qs = new URLSearchParams(location.search);
-        const initTrack = qs.get("track");
-        const initLab = qs.get("lab");
+        const initTrack = qs.get("track"), initLab = qs.get("lab");
         if (initTrack) {
-          document.querySelectorAll("#trackFilterPills button").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-track") === initTrack);
-          });
+          document.querySelectorAll("#trackFilterPills button").forEach((b) => b.classList.toggle("active", b.getAttribute("data-track") === initTrack));
         }
-        // Render all 93 labs and open first lab immediately, sync D1 progress in parallel
         applyLabFilters();
         syncCloudLabProgress();
         if (initLab) {
@@ -272,11 +240,7 @@
       }
 
       async function syncCloudLabProgress() {
-        // Local fallback merged with D1 cloud progress
-        try {
-          const local = JSON.parse(localStorage.getItem("dsa_labs_passed") || "[]");
-          local.forEach((id) => passedIds.add(id));
-        } catch (_) {}
+        try { JSON.parse(localStorage.getItem("dsa_labs_passed") || "[]").forEach((id) => passedIds.add(id)); } catch (_) {}
         try {
           const cloud = await API.apiFetch("/api/labs/progress");
           if (cloud.authenticated) {
@@ -290,21 +254,19 @@
 
       function updateMasteryBar() {
         const total = labsIndex ? labsIndex.total : 93;
-        const solved = passedIds.size;
-        document.getElementById("labMasteryLabel").textContent = solved + " / " + total + " Exercises Passed (" + Math.round((solved / total) * 100) + "%)";
-        document.getElementById("labMasteryBar").style.width = Math.min(100, Math.round((solved / total) * 100)) + "%";
+        document.getElementById("labMasteryLabel").textContent = passedIds.size + " / " + total + " Completed";
       }
 
       function applyLabFilters() {
         if (!labsIndex) return;
-        const activeTrackBtn = document.querySelector("#trackFilterPills button.active");
-        const track = activeTrackBtn ? activeTrackBtn.getAttribute("data-track") : "all";
+        const activeBtn = document.querySelector("#trackFilterPills button.active");
+        const track = activeBtn ? activeBtn.getAttribute("data-track") : "all";
         const lang = document.getElementById("langFilter").value;
         const q = document.getElementById("labSearch").value.trim().toLowerCase();
         filteredLabs = labsIndex.labs.filter((l) => {
           if (track !== "all" && l.track_slug !== track) return false;
           if (lang !== "all" && l.language !== lang) return false;
-          if (q && !(l.title.toLowerCase().includes(q) || l.id.toLowerCase().includes(q) || (l.concepts || []).join(" ").toLowerCase().includes(q))) return false;
+          if (q && !(l.title.toLowerCase().includes(q) || l.id.toLowerCase().includes(q))) return false;
           return true;
         });
         renderLabsList();
@@ -312,26 +274,21 @@
 
       function renderLabsList() {
         const host = document.getElementById("labsListHost");
-        if (!host) return;
-        const langTag = { python: "PY", javascript: "JS", sql: "SQL" };
+        const langTag = { python: "Python", javascript: "JavaScript", sql: "SQL" };
         host.innerHTML = filteredLabs.map((l) => {
           const isAct = activeLab && activeLab.id === l.id;
           const isDone = passedIds.has(l.id);
           return (
             '<button type="button" class="lab-list-item' + (isAct ? " active" : "") + '" data-labid="' + esc(l.id) + '">' +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '    <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;color:' + (l.language === "sql" ? "#047857" : l.language === "javascript" ? "#B45309" : "#2563EB") + ';">' +
-            langTag[l.language] + " · " + esc(l.difficulty) + '</span>' +
-            (isDone ? '<span class="test-badge-pass" style="font-size:10px;padding:1px 6px;">PASS ✓</span>' : '<span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);">' + l.minutes + 'm</span>') +
+            '  <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);">' +
+            '    <span>' + langTag[l.language] + ' · ' + esc(l.difficulty) + '</span>' +
+            (isDone ? '<span style="color:var(--emerald);font-weight:700;">Passed</span>' : '<span>' + l.minutes + 'm</span>') +
             '  </div>' +
-            '  <div style="font-size:13px;font-weight:700;color:var(--ink-950);line-height:1.3;">' + esc(l.title) + '</div>' +
+            '  <div style="font-size:13px;font-weight:600;color:var(--ink-950);line-height:1.3;">' + esc(cleanTitle(l.title)) + '</div>' +
             '</button>'
           );
-        }).join("") || '<div style="padding:14px;font-size:13px;color:var(--ink-500);">No matching coding labs.</div>';
-
-        host.querySelectorAll("[data-labid]").forEach((btn) => {
-          btn.addEventListener("click", () => selectLab(btn.getAttribute("data-labid")));
-        });
+        }).join("") || '<div style="padding:12px;font-size:13px;color:var(--ink-500);">No matching exercises.</div>';
+        host.querySelectorAll("[data-labid]").forEach((btn) => btn.addEventListener("click", () => selectLab(btn.getAttribute("data-labid"))));
       }
 
       async function getTrackLabs(trackSlug) {
@@ -347,28 +304,22 @@
         if (!meta) return;
         const fullList = await getTrackLabs(meta.track_slug);
         activeLab = fullList.find((l) => l.id === labId) || meta;
-
-        const u = new URL(location.href);
-        u.searchParams.set("lab", labId);
-        history.replaceState(null, "", u.toString());
-
+        const u = new URL(location.href); u.searchParams.set("lab", labId); history.replaceState(null, "", u.toString());
         renderLabsList();
-        document.getElementById("labTitle").textContent = activeLab.title;
+
+        document.getElementById("labTitle").textContent = cleanTitle(activeLab.title);
         document.getElementById("labBadges").innerHTML =
-          '<span class="tag tag-accent">' + esc(activeLab.language.toUpperCase()) + '</span>' +
-          '<span class="tag">' + esc(activeLab.track_name) + '</span>' +
-          '<span class="tag">' + esc(activeLab.difficulty) + ' · ' + activeLab.minutes + ' min</span>' +
-          (passedIds.has(activeLab.id) ? '<span class="tag tag-live">✓ Passed (+40 XP)</span>' : "");
+          '<span class="badge badge-blue">' + esc(activeLab.language.toUpperCase()) + '</span>' +
+          '<span class="badge">' + esc(activeLab.difficulty) + ' · ' + activeLab.minutes + ' min</span>' +
+          (passedIds.has(activeLab.id) ? '<span class="badge badge-green">Passed</span>' : "");
 
         const fileMap = { python: "exercise.py", javascript: "exercise.mjs", sql: "exercise.sql" };
         const modeMap = { python: "python", javascript: "javascript", sql: "text/x-sql" };
         document.getElementById("ideFileName").textContent = fileMap[activeLab.language] || "exercise.txt";
-        document.getElementById("ideRuntimeTag").textContent = activeLab.runtime || activeLab.language;
         cmEditor.setOption("mode", modeMap[activeLab.language] || "python");
         cmEditor.setValue(savedCodeMap[activeLab.id] || activeLab.starter || "");
-        document.getElementById("ideOutput").textContent = "Ready. Press ▶ Run & Auto-Grade (Ctrl+Enter) to run the real automated test suite.";
+        document.getElementById("ideOutput").textContent = 'Ready. Click "Run Tests" (Ctrl+Enter) to grade your solution.';
         document.getElementById("sqlTableCard").classList.add("hidden");
-
         renderDocTab();
       }
 
@@ -378,21 +329,17 @@
         if (activeDocTab === "brief") {
           let html = renderMarkdownLite(activeLab.instructions_md);
           if (activeLab.hints && activeLab.hints.length) {
-            html += '<details style="margin-top:12px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg-canvas);"><summary style="font-weight:700;cursor:pointer;">💡 Show Progressive Hints (' + activeLab.hints.length + ')</summary><ul style="margin:8px 0 0;padding-left:18px;">' +
-              activeLab.hints.map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul></details>";
+            html += '<details style="margin-top:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg-subtle);"><summary style="font-weight:600;cursor:pointer;">Show Hints (' + activeLab.hints.length + ')</summary><ul style="margin:8px 0 0;padding-left:18px;">' + activeLab.hints.map((h) => "<li>" + esc(h) + "</li>").join("") + "</ul></details>";
           }
           host.innerHTML = html;
         } else if (activeDocTab === "tests") {
-          const code = activeLab.language === "sql"
-            ? "-- SCHEMA.SQL\n" + (activeLab.schema_sql || "") + "\n\n-- EXPECTED JSON OUTPUT\n" + JSON.stringify(activeLab.expected_json, null, 2)
-            : (activeLab.tests || "");
-          host.innerHTML = '<pre style="background:#0B1020;color:#E2E8F0;padding:14px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;margin:0;">' + esc(code) + '</pre>';
+          const code = activeLab.language === "sql" ? "-- SCHEMA\n" + (activeLab.schema_sql || "") + "\n\n-- EXPECTED OUTPUT\n" + JSON.stringify(activeLab.expected_json, null, 2) : (activeLab.tests || "");
+          host.innerHTML = '<pre style="background:#0C0C12;color:#E2E8F0;padding:14px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;margin:0;">' + esc(code) + '</pre>';
         } else {
-          host.innerHTML = '<pre style="background:#0B1020;color:#86EFAC;padding:14px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;margin:0;">' + esc(activeLab.solution || "") + '</pre>';
+          host.innerHTML = '<pre style="background:#0C0C12;color:#86EFAC;padding:14px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;margin:0;">' + esc(activeLab.solution || "") + '</pre>';
         }
       }
 
-      /* ---------- REAL AUTOMATED TEST RUNNERS ---------- */
       async function runActiveLab() {
         if (!activeLab) return;
         const code = cmEditor.getValue();
@@ -400,27 +347,21 @@
         const outEl = document.getElementById("ideOutput");
         const runBtn = document.getElementById("btnRunTests");
         runBtn.disabled = true;
-        outEl.innerHTML = '<span style="color:#60A5FA;">Running real automated grader in WebAssembly...</span>';
+        outEl.innerHTML = '<span style="color:#93C5FD;">Running automated test suite...</span>';
         const t0 = performance.now();
-
         let result = { passed: false, testsPassed: 0, testsTotal: 1, log: "" };
         try {
-          if (activeLab.language === "python") {
-            result = await gradePythonLab(code, activeLab.tests);
-          } else if (activeLab.language === "sql") {
-            result = await gradeSqlLab(code, activeLab.schema_sql, activeLab.expected_json);
-          } else {
-            result = await gradeJsLab(code, activeLab.tests);
-          }
+          if (activeLab.language === "python") result = await gradePythonLab(code, activeLab.tests);
+          else if (activeLab.language === "sql") result = await gradeSqlLab(code, activeLab.schema_sql, activeLab.expected_json);
+          else result = await gradeJsLab(code, activeLab.tests);
         } catch (ex) {
-          result = { passed: false, testsPassed: 0, testsTotal: 1, log: "RUNTIME ERROR:\n" + (ex.stack || ex.message || String(ex)) };
+          result = { passed: false, testsPassed: 0, testsTotal: 1, log: "ERROR:\n" + (ex.stack || ex.message || String(ex)) };
         }
         const ms = Math.round(performance.now() - t0);
         runBtn.disabled = false;
-
         const badge = result.passed
-          ? '<span class="test-badge-pass">ALL TESTS PASSED (' + result.testsPassed + "/" + result.testsTotal + ") · " + ms + "ms</span>"
-          : '<span class="test-badge-fail">TESTS FAILED (' + result.testsPassed + "/" + result.testsTotal + ") · " + ms + "ms</span>";
+          ? '<span class="test-badge-pass">PASSED (' + result.testsPassed + "/" + result.testsTotal + ") · " + ms + "ms</span>"
+          : '<span class="test-badge-fail">FAILED (' + result.testsPassed + "/" + result.testsTotal + ") · " + ms + "ms</span>";
         outEl.innerHTML = badge + "\n\n" + esc(result.log);
 
         if (result.passed) {
@@ -429,29 +370,10 @@
           updateMasteryBar();
           renderLabsList();
         }
-
-        // Sync submission to Cloudflare D1
-        try {
-          const resp = await API.apiFetch("/api/labs/submit", {
-            method: "POST",
-            body: {
-              labId: activeLab.id,
-              trackSlug: activeLab.track_slug,
-              language: activeLab.language,
-              code,
-              passed: result.passed,
-              testsPassed: result.testsPassed,
-              testsTotal: result.testsTotal,
-              runtimeMs: ms,
-            },
-          });
-          if (resp.xpAwarded) {
-            UI.showToast("Lab Passed! +" + resp.xpAwarded + " XP synced to Cloudflare D1!");
-            API.refreshUser();
-          } else if (result.passed && resp.savedToCloud) {
-            UI.showToast("Lab Passed & saved to Cloudflare D1!");
-          }
-        } catch (_) {}
+        API.apiFetch("/api/labs/submit", {
+          method: "POST",
+          body: { labId: activeLab.id, trackSlug: activeLab.track_slug, language: activeLab.language, code, passed: result.passed, testsPassed: result.testsPassed, testsTotal: result.testsTotal, runtimeMs: ms },
+        }).then((r) => { if (r.xpAwarded) { UI.showToast("Exercise passed! Progress saved."); API.refreshUser(); } }).catch(() => {});
       }
 
       async function gradePythonLab(userCode, evaluateCode) {
@@ -461,27 +383,19 @@
         const raw = await py.runPythonAsync(`
 import sys, os, io, json, unittest, importlib, traceback
 os.makedirs("/tmp/ds_lab", exist_ok=True)
-with open("/tmp/ds_lab/exercise.py", "w", encoding="utf-8") as f:
-    f.write(__USER_CODE__)
-with open("/tmp/ds_lab/evaluate.py", "w", encoding="utf-8") as f:
-    f.write(__EVAL_CODE__)
-if "/tmp/ds_lab" not in sys.path:
-    sys.path.insert(0, "/tmp/ds_lab")
+with open("/tmp/ds_lab/exercise.py", "w", encoding="utf-8") as f: f.write(__USER_CODE__)
+with open("/tmp/ds_lab/evaluate.py", "w", encoding="utf-8") as f: f.write(__EVAL_CODE__)
+if "/tmp/ds_lab" not in sys.path: sys.path.insert(0, "/tmp/ds_lab")
 for m in ("exercise", "evaluate"):
-    if m in sys.modules:
-        del sys.modules[m]
+    if m in sys.modules: del sys.modules[m]
 buf = io.StringIO()
-passed_flag = False
-tests_run = 0
-tests_ok = 0
+passed_flag, tests_run, tests_ok = False, 0, 0
 try:
     ev = importlib.import_module("evaluate")
     suite = unittest.defaultTestLoader.loadTestsFromModule(ev)
-    runner = unittest.TextTestRunner(stream=buf, verbosity=2)
-    res = runner.run(suite)
+    res = unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
     tests_run = max(1, res.testsRun)
-    bad = len(res.failures) + len(res.errors)
-    tests_ok = max(0, tests_run - bad)
+    tests_ok = max(0, tests_run - len(res.failures) - len(res.errors))
     passed_flag = res.wasSuccessful() and res.testsRun > 0
 except Exception:
     traceback.print_exc(file=buf)
@@ -498,255 +412,128 @@ json.dumps({"passed": passed_flag, "testsPassed": tests_ok, "testsTotal": tests_
           const res = db.exec(userSql);
           const tableCard = document.getElementById("sqlTableCard");
           const tableHost = document.getElementById("sqlTableHost");
-          if (!res.length) {
-            tableCard.classList.add("hidden");
-            return { passed: false, testsPassed: 0, testsTotal: 1, log: "Query returned 0 result sets. Expected:\n" + JSON.stringify(expectedJson, null, 2) };
-          }
+          if (!res.length) { tableCard.classList.add("hidden"); return { passed: false, testsPassed: 0, testsTotal: 1, log: "Query returned 0 rows." }; }
           const { columns, values } = res[0];
           tableCard.classList.remove("hidden");
-          tableHost.innerHTML =
-            "<table><thead><tr>" + columns.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
-            values.slice(0, 50).map((row) => "<tr>" + row.map((v) => "<td>" + esc(v === null ? "NULL" : v) + "</td>").join("") + "</tr>").join("") +
-            "</tbody></table>";
-
+          tableHost.innerHTML = "<table><thead><tr>" + columns.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" + values.slice(0, 50).map((row) => "<tr>" + row.map((v) => "<td>" + esc(v === null ? "NULL" : v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
           const norm = (rows) => JSON.stringify((rows || []).map((r) => r.map((v) => (typeof v === "number" ? Math.round(v * 10000) / 10000 : v))));
           const match = norm(values) === norm(expectedJson);
-          const log = match
-            ? "✓ Exact row-by-row SQL match (" + values.length + " rows returned)."
-            : "✗ Result mismatch.\n\nReturned (" + values.length + " rows):\n" + JSON.stringify(values, null, 2) + "\n\nExpected (" + expectedJson.length + " rows):\n" + JSON.stringify(expectedJson, null, 2);
-          return { passed: match, testsPassed: match ? 1 : 0, testsTotal: 1, log };
-        } finally {
-          db.close();
-        }
+          return { passed: match, testsPassed: match ? 1 : 0, testsTotal: 1, log: match ? "Exact row-by-row match (" + values.length + " rows)." : "Returned:\n" + JSON.stringify(values, null, 2) + "\n\nExpected:\n" + JSON.stringify(expectedJson, null, 2) };
+        } finally { db.close(); }
       }
 
       async function gradeJsLab(userCode, testCode) {
-        // Compile user ES module natively via Blob URL
         const blobUrl = URL.createObjectURL(new Blob([userCode], { type: "text/javascript" }));
         let userMod;
-        try {
-          userMod = await import(blobUrl);
-        } finally {
-          URL.revokeObjectURL(blobUrl);
-        }
-
-        // Complete browser-compatible node:assert/strict shim
+        try { userMod = await import(blobUrl); } finally { URL.revokeObjectURL(blobUrl); }
         const deepEq = (a, b) => {
           if (Object.is(a, b)) return true;
           if (typeof a !== typeof b || a == null || b == null) return false;
           if (Array.isArray(a) !== Array.isArray(b)) return false;
           if (Array.isArray(a)) return a.length === b.length && a.every((v, i) => deepEq(v, b[i]));
-          if (typeof a === "object") {
-            const ka = Object.keys(a), kb = Object.keys(b);
-            return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEq(a[k], b[k]));
-          }
+          if (typeof a === "object") { const ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEq(a[k], b[k])); }
           return false;
         };
         const assert = {
-          ok(v, m) { if (!v) throw new Error(m || ("Expected truthy, got " + JSON.stringify(v))); },
-          equal(a, b, m) { if (a !== b) throw new Error(m || ("Expected " + JSON.stringify(b) + " but got " + JSON.stringify(a))); },
-          strictEqual(a, b, m) { if (!Object.is(a, b)) throw new Error(m || ("Expected " + JSON.stringify(b) + " but got " + JSON.stringify(a))); },
-          notEqual(a, b, m) { if (a === b) throw new Error(m || ("Did not expect " + JSON.stringify(b))); },
-          deepEqual(a, b, m) { if (!deepEq(a, b)) throw new Error(m || ("Expected deepEqual " + JSON.stringify(b) + " but got " + JSON.stringify(a))); },
-          deepStrictEqual(a, b, m) { if (!deepEq(a, b)) throw new Error(m || ("Expected deepStrictEqual " + JSON.stringify(b) + " but got " + JSON.stringify(a))); },
-          match(s, rx, m) { if (!rx.test(String(s))) throw new Error(m || ("Expected " + JSON.stringify(s) + " to match " + rx)); },
-          throws(fn, errSpec) {
-            let threw = false;
-            try { fn(); } catch (e) { threw = true; if (errSpec instanceof RegExp && !errSpec.test(e.message)) throw new Error("Error mismatch: " + e.message); }
-            if (!threw) throw new Error("Expected function to throw");
-          },
-          async rejects(pOrFn, errSpec) {
-            let threw = false;
-            try { await (typeof pOrFn === "function" ? pOrFn() : pOrFn); }
-            catch (e) { threw = true; if (errSpec instanceof RegExp && !errSpec.test(e.message)) throw new Error("Rejection mismatch: " + e.message); }
-            if (!threw) throw new Error("Expected promise to reject");
-          },
+          ok(v, m) { if (!v) throw new Error(m || "Expected truthy"); },
+          equal(a, b, m) { if (a !== b) throw new Error(m || ("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a))); },
+          strictEqual(a, b, m) { if (!Object.is(a, b)) throw new Error(m || ("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a))); },
+          notEqual(a, b, m) { if (a === b) throw new Error(m || "Unexpected equal"); },
+          deepEqual(a, b, m) { if (!deepEq(a, b)) throw new Error(m || ("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a))); },
+          deepStrictEqual(a, b, m) { if (!deepEq(a, b)) throw new Error(m || ("Expected " + JSON.stringify(b) + ", got " + JSON.stringify(a))); },
+          match(s, rx, m) { if (!rx.test(String(s))) throw new Error(m || ("Did not match " + rx)); },
+          throws(fn, errSpec) { let t = false; try { fn(); } catch (e) { t = true; if (errSpec instanceof RegExp && !errSpec.test(e.message)) throw new Error(e.message); } if (!t) throw new Error("Expected throw"); },
+          async rejects(p, errSpec) { let t = false; try { await (typeof p === "function" ? p() : p); } catch (e) { t = true; if (errSpec instanceof RegExp && !errSpec.test(e.message)) throw new Error(e.message); } if (!t) throw new Error("Expected rejection"); },
         };
-
-        const tests = [];
-        const logs = [];
+        const tests = [], logs = [];
         const fakeConsole = { log: (...a) => logs.push(a.join(" ")), error: (...a) => logs.push("ERR: " + a.join(" ")) };
-        const registerTest = (name, fn) => tests.push({ name, fn });
-
-        // Strip Node imports & swap dynamic starter/solution import to __USER_MOD__
-        let cleaned = testCode
+        const cleaned = testCode
           .replace(/^\s*import\s+.*?from\s+["']node:test["'];?\s*$/gm, "")
           .replace(/^\s*import\s+.*?from\s+["']node:assert(?:\/strict)?["'];?\s*$/gm, "")
           .replace(/const\s+target\s*=\s*process\.env\.[^;]+;/g, "")
           .replace(/const\s+mod\s*=\s*await\s+import\([\s\S]*?\);/g, "const mod = __USER_MOD__;")
           .replace(/^\s*\(async\s*\(\)\s*=>/gm, "await (async () =>");
-
         const AsyncFn = Object.getPrototypeOf(async function () {}).constructor;
-        const runner = new AsyncFn("test", "assert", "__USER_MOD__", "console", cleaned);
-        await runner(registerTest, assert, userMod, fakeConsole);
-
-        if (tests.length === 0) {
-          // Polyglot IIFE assertions passed without throwing!
-          return { passed: true, testsPassed: 1, testsTotal: 1, log: (logs.join("\n") || "✓ All assertions passed.") };
-        }
-
-        let okCnt = 0;
-        const outLines = [];
+        await (new AsyncFn("test", "assert", "__USER_MOD__", "console", cleaned))((n, fn) => tests.push({ name: n, fn }), assert, userMod, fakeConsole);
+        if (!tests.length) return { passed: true, testsPassed: 1, testsTotal: 1, log: logs.join("\n") || "All assertions passed." };
+        let okCnt = 0; const outLines = [];
         for (const t of tests) {
-          try {
-            await t.fn();
-            okCnt++;
-            outLines.push("✓ PASS: " + t.name);
-          } catch (e) {
-            outLines.push("✗ FAIL: " + t.name + "\n    -> " + (e.message || e));
-          }
+          try { await t.fn(); okCnt++; outLines.push("PASS: " + t.name); }
+          catch (e) { outLines.push("FAIL: " + t.name + "\n  -> " + (e.message || e)); }
         }
         return { passed: okCnt === tests.length, testsPassed: okCnt, testsTotal: tests.length, log: outLines.join("\n") };
       }
 
-      /* ---------- MULTI-CELL INTERACTIVE PYTHON NOTEBOOK ---------- */
-      const DEFAULT_NB_CELLS = [
-        { type: "md", text: "### Enterprise Quantitative & AI FinOps Notebook\nRun cells top-to-bottom in a persistent **Pyodide Python 3 WebAssembly** kernel. Variables carry over across cells." },
-        { type: "code", text: "# Cell 1: Institutional 5-Year DCF Valuation & Sensitivity in Pure Python\nimport math\n\nrev_0 = 250.0 # $M\ngrowth = [0.22, 0.19, 0.16, 0.13, 0.10]\nebita_margin = 0.28\ntax_rate = 0.21\nwacc = 0.095\nterm_g = 0.030\n\nfcfs = []\nrev = rev_0\nfor g in growth:\n    rev *= (1 + g)\n    nopat = rev * ebita_margin * (1 - tax_rate)\n    fcf = nopat * 0.88\n    fcfs.append(round(fcf, 2))\n\npv_fcfs = sum(f / ((1 + wacc) ** (i + 1)) for i, f in enumerate(fcfs))\ntv = fcfs[-1] * (1 + term_g) / (wacc - term_g)\npv_tv = tv / ((1 + wacc) ** len(fcfs))\nev = pv_fcfs + pv_tv\nprint(f'5-Yr FCFs ($M): {fcfs}')\nprint(f'PV of FCFs: ${pv_fcfs:,.1f}M | PV of Terminal Value: ${pv_tv:,.1f}M')\nprint(f'Implied Enterprise Value: ${ev:,.1f}M')" },
-        { type: "code", text: "# Cell 2: Plot FCF & Discounted Cash Flows with Apache ECharts!\nimport json\npvs = [round(f / ((1 + wacc) ** (i + 1)), 2) for i, f in enumerate(fcfs)]\nrender_chart({\n    'tooltip': {'trigger': 'axis'},\n    'legend': {'data': ['Unlevered FCF ($M)', 'Present Value ($M)']},\n    'xAxis': {'type': 'category', 'data': ['Yr 1', 'Yr 2', 'Yr 3', 'Yr 4', 'Yr 5']},\n    'yAxis': {'type': 'value', 'name': '$M'},\n    'series': [\n        {'name': 'Unlevered FCF ($M)', 'type': 'bar', 'data': fcfs, 'itemStyle': {'color': '#2563EB'}},\n        {'name': 'Present Value ($M)', 'type': 'line', 'smooth': True, 'data': pvs, 'itemStyle': {'color': '#10B981'}}\n    ]\n})\nprint('Chart rendered below!')" },
+      /* Interactive Notebook */
+      const DEFAULT_NB = [
+        { type: "md", text: "### Quantitative Analysis Notebook\nRun Python cells interactively. Variables persist across cells in the same session." },
+        { type: "code", text: "rev_0 = 250.0\ngrowth = [0.22, 0.19, 0.16, 0.13, 0.10]\nebita_margin, tax_rate, wacc, term_g = 0.28, 0.21, 0.095, 0.030\nfcfs, rev = [], rev_0\nfor g in growth:\n    rev *= (1 + g)\n    fcfs.append(round(rev * ebita_margin * (1 - tax_rate) * 0.88, 2))\npv_fcfs = sum(f / ((1 + wacc) ** (i + 1)) for i, f in enumerate(fcfs))\npv_tv = (fcfs[-1] * (1 + term_g) / (wacc - term_g)) / ((1 + wacc) ** len(fcfs))\nprint(f'5-Yr FCF ($M): {fcfs}')\nprint(f'Implied Enterprise Value: ${pv_fcfs + pv_tv:,.1f}M')" },
+        { type: "code", text: "pvs = [round(f / ((1 + wacc) ** (i + 1)), 2) for i, f in enumerate(fcfs)]\nrender_chart({\n    'tooltip': {'trigger': 'axis'}, 'legend': {'data': ['Unlevered FCF ($M)', 'Present Value ($M)']},\n    'xAxis': {'type': 'category', 'data': ['Yr 1', 'Yr 2', 'Yr 3', 'Yr 4', 'Yr 5']}, 'yAxis': {'type': 'value'},\n    'series': [{'name': 'Unlevered FCF ($M)', 'type': 'bar', 'data': fcfs, 'itemStyle': {'color': '#13131C'}}, {'name': 'Present Value ($M)', 'type': 'line', 'smooth': True, 'data': pvs, 'itemStyle': {'color': '#E11D48'}}]\n})\nprint('Chart updated.')" },
       ];
-      let nbCells = JSON.parse(JSON.stringify(DEFAULT_NB_CELLS));
+      let nbCells = JSON.parse(JSON.stringify(DEFAULT_NB));
 
       function renderNotebook() {
         const host = document.getElementById("notebookCellsHost");
-        host.innerHTML = nbCells.map((cell, i) => {
-          if (cell.type === "md") {
-            return (
-              '<div class="nb-cell" data-nb-idx="' + i + '">' +
-              '  <div class="nb-cell-bar"><span>Markdown [' + (i + 1) + ']</span><button type="button" class="btn btn-outline btn-xs" data-del-cell="' + i + '">Delete</button></div>' +
-              '  <div style="padding:14px;">' + renderMarkdownLite(cell.text) + '</div>' +
-              '</div>'
-            );
-          }
-          return (
-            '<div class="nb-cell" data-nb-idx="' + i + '">' +
-            '  <div class="nb-cell-bar">' +
-            '    <span>In [' + (i + 1) + '] · Python 3 Wasm</span>' +
-            '    <div style="display:flex;gap:6px;">' +
-            '      <button type="button" class="btn btn-emerald btn-xs" data-run-cell="' + i + '">▶ Run Cell</button>' +
-            '      <button type="button" class="btn btn-outline btn-xs" data-del-cell="' + i + '">Delete</button>' +
-            '    </div>' +
-            '  </div>' +
-            '  <textarea class="code-editor" style="min-height:150px;" data-nb-src="' + i + '">' + esc(cell.text) + '</textarea>' +
-            '  <div class="nb-cell-out" id="nbOut_' + i + '">' + esc(cell.out || "# Output will appear here") + '</div>' +
-            '  <div id="nbChart_' + i + '" class="hidden" style="height:290px;padding:12px;background:#fff;"></div>' +
-            '</div>'
-          );
-        }).join("");
-
-        host.querySelectorAll("[data-nb-src]").forEach((ta) => {
-          ta.addEventListener("input", () => { nbCells[Number(ta.getAttribute("data-nb-src"))].text = ta.value; });
-        });
-        host.querySelectorAll("[data-run-cell]").forEach((btn) => {
-          btn.addEventListener("click", () => runNotebookCell(Number(btn.getAttribute("data-run-cell"))));
-        });
-        host.querySelectorAll("[data-del-cell]").forEach((btn) => {
-          btn.addEventListener("click", () => { nbCells.splice(Number(btn.getAttribute("data-del-cell")), 1); renderNotebook(); });
-        });
+        host.innerHTML = nbCells.map((cell, i) => cell.type === "md"
+          ? '<div class="nb-cell"><div class="nb-cell-bar"><span>Note [' + (i + 1) + ']</span><button type="button" class="btn btn-outline btn-xs" data-del-cell="' + i + '">Remove</button></div><div style="padding:14px;">' + renderMarkdownLite(cell.text) + '</div></div>'
+          : '<div class="nb-cell"><div class="nb-cell-bar"><span>Cell [' + (i + 1) + '] · Python</span><div style="display:flex;gap:6px;"><button type="button" class="btn btn-emerald btn-xs" data-run-cell="' + i + '">Run</button><button type="button" class="btn btn-outline btn-xs" data-del-cell="' + i + '">Remove</button></div></div><textarea class="code-editor" data-nb-src="' + i + '">' + esc(cell.text) + '</textarea><div class="nb-cell-out" id="nbOut_' + i + '">' + esc(cell.out || "") + '</div><div id="nbChart_' + i + '" class="hidden" style="height:280px;padding:12px;background:#fff;"></div></div>'
+        ).join("");
+        host.querySelectorAll("[data-nb-src]").forEach((ta) => ta.addEventListener("input", () => { nbCells[Number(ta.getAttribute("data-nb-src"))].text = ta.value; }));
+        host.querySelectorAll("[data-run-cell]").forEach((b) => b.addEventListener("click", () => runNotebookCell(Number(b.getAttribute("data-run-cell")))));
+        host.querySelectorAll("[data-del-cell]").forEach((b) => b.addEventListener("click", () => { nbCells.splice(Number(b.getAttribute("data-del-cell")), 1); renderNotebook(); }));
       }
 
       async function runNotebookCell(idx) {
-        const cell = nbCells[idx];
-        if (!cell || cell.type !== "code") return;
-        const outEl = document.getElementById("nbOut_" + idx);
-        const chartEl = document.getElementById("nbChart_" + idx);
-        outEl.textContent = "Executing in Pyodide Python 3 kernel...";
+        const cell = nbCells[idx]; if (!cell || cell.type !== "code") return;
+        const outEl = document.getElementById("nbOut_" + idx), chartEl = document.getElementById("nbChart_" + idx);
+        outEl.textContent = "Running...";
         try {
           const py = await getPyodide();
           py.globals.set("__CELL_SRC__", cell.text);
-          const raw = await py.runPythonAsync(`
+          const parsed = JSON.parse(await py.runPythonAsync(`
 import io, sys, json, traceback
 __NB_CHARTS__ = []
-def render_chart(opt):
-    __NB_CHARTS__.append(opt)
+def render_chart(opt): __NB_CHARTS__.append(opt)
 _buf = io.StringIO()
-_old_out, _old_err = sys.stdout, sys.stderr
+_o, _e = sys.stdout, sys.stderr
 sys.stdout = sys.stderr = _buf
-try:
-    exec(__CELL_SRC__, globals())
-except Exception:
-    traceback.print_exc()
-finally:
-    sys.stdout, sys.stderr = _old_out, _old_err
+try: exec(__CELL_SRC__, globals())
+except Exception: traceback.print_exc()
+finally: sys.stdout, sys.stderr = _o, _e
 json.dumps({"out": _buf.getvalue(), "charts": __NB_CHARTS__})
-          `);
-          const parsed = JSON.parse(raw);
-          cell.out = parsed.out || "(Executed cleanly with no stdout)";
+          `));
+          cell.out = parsed.out || "(Completed)";
           outEl.textContent = cell.out;
-          if (parsed.charts && parsed.charts.length) {
-            chartEl.classList.remove("hidden");
-            const ch = window.echarts.init(chartEl);
-            ch.setOption(parsed.charts[0]);
-          } else {
-            chartEl.classList.add("hidden");
-          }
-        } catch (ex) {
-          outEl.textContent = "ERROR: " + ex.message;
-        }
+          if (parsed.charts && parsed.charts.length) { chartEl.classList.remove("hidden"); window.echarts.init(chartEl).setOption(parsed.charts[0]); }
+          else chartEl.classList.add("hidden");
+        } catch (ex) { outEl.textContent = "ERROR: " + ex.message; }
       }
 
-      // Wire UI Controls
       document.getElementById("labSearch").addEventListener("input", applyLabFilters);
       document.getElementById("langFilter").addEventListener("change", applyLabFilters);
-      document.querySelectorAll("#trackFilterPills button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#trackFilterPills button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          applyLabFilters();
-        });
-      });
-      document.querySelectorAll("#docTabs button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#docTabs button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeDocTab = btn.getAttribute("data-doctab");
-          renderDocTab();
-        });
-      });
-
+      document.querySelectorAll("#trackFilterPills button").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("#trackFilterPills button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active"); applyLabFilters();
+      }));
+      document.querySelectorAll("#docTabs button").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("#docTabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active"); activeDocTab = btn.getAttribute("data-doctab"); renderDocTab();
+      }));
       document.getElementById("btnRunTests").addEventListener("click", runActiveLab);
       document.getElementById("btnResetCode").addEventListener("click", () => { if (activeLab) cmEditor.setValue(activeLab.starter || ""); });
-      document.getElementById("btnLoadSol").addEventListener("click", () => { if (activeLab) { cmEditor.setValue(activeLab.solution || ""); UI.showToast("Loaded reference solution into editor."); } });
-      document.getElementById("btnPrevLab").addEventListener("click", () => {
-        const i = filteredLabs.findIndex((l) => l.id === activeLab?.id);
-        if (i > 0) selectLab(filteredLabs[i - 1].id);
-      });
-      document.getElementById("btnNextLab").addEventListener("click", () => {
-        const i = filteredLabs.findIndex((l) => l.id === activeLab?.id);
-        if (i >= 0 && i < filteredLabs.length - 1) selectLab(filteredLabs[i + 1].id);
-      });
-
-      document.getElementById("modeLabsBtn").addEventListener("click", () => {
-        document.getElementById("modeLabsBtn").classList.add("active");
-        document.getElementById("modeNbBtn").classList.remove("active");
-        document.getElementById("labsModeSection").classList.remove("hidden");
-        document.getElementById("notebookModeSection").classList.add("hidden");
-      });
-      document.getElementById("modeNbBtn").addEventListener("click", () => {
-        document.getElementById("modeNbBtn").classList.add("active");
-        document.getElementById("modeLabsBtn").classList.remove("active");
-        document.getElementById("labsModeSection").classList.add("hidden");
-        document.getElementById("notebookModeSection").classList.remove("hidden");
-        renderNotebook();
-      });
-
-      document.getElementById("btnAddCodeCell").addEventListener("click", () => { nbCells.push({ type: "code", text: "# New Python cell\nprint('Hello from DeskSide Notebook')" }); renderNotebook(); });
-      document.getElementById("btnAddMdCell").addEventListener("click", () => {
-        const txt = prompt("Enter Markdown note:", "### Analysis Note\nDocument your model assumptions here.");
-        if (txt) { nbCells.push({ type: "md", text: txt }); renderNotebook(); }
-      });
-      document.getElementById("btnRunAllCells").addEventListener("click", async () => {
-        for (let i = 0; i < nbCells.length; i++) { if (nbCells[i].type === "code") await runNotebookCell(i); }
-      });
-      document.getElementById("btnResetNb").addEventListener("click", () => { nbCells = JSON.parse(JSON.stringify(DEFAULT_NB_CELLS)); renderNotebook(); });
-
+      document.getElementById("btnLoadSol").addEventListener("click", () => { if (activeLab) cmEditor.setValue(activeLab.solution || ""); });
+      document.getElementById("btnPrevLab").addEventListener("click", () => { const i = filteredLabs.findIndex((l) => l.id === activeLab?.id); if (i > 0) selectLab(filteredLabs[i - 1].id); });
+      document.getElementById("btnNextLab").addEventListener("click", () => { const i = filteredLabs.findIndex((l) => l.id === activeLab?.id); if (i >= 0 && i < filteredLabs.length - 1) selectLab(filteredLabs[i + 1].id); });
+      document.getElementById("modeLabsBtn").addEventListener("click", () => { document.getElementById("modeLabsBtn").classList.add("active"); document.getElementById("modeNbBtn").classList.remove("active"); document.getElementById("labsModeSection").classList.remove("hidden"); document.getElementById("notebookModeSection").classList.add("hidden"); });
+      document.getElementById("modeNbBtn").addEventListener("click", () => { document.getElementById("modeNbBtn").classList.add("active"); document.getElementById("modeLabsBtn").classList.remove("active"); document.getElementById("labsModeSection").classList.add("hidden"); document.getElementById("notebookModeSection").classList.remove("hidden"); renderNotebook(); });
+      document.getElementById("btnAddCodeCell").addEventListener("click", () => { nbCells.push({ type: "code", text: "print('Ready')" }); renderNotebook(); });
+      document.getElementById("btnAddMdCell").addEventListener("click", () => { const t = prompt("Note text:", "### Notes"); if (t) { nbCells.push({ type: "md", text: t }); renderNotebook(); } });
+      document.getElementById("btnRunAllCells").addEventListener("click", async () => { for (let i = 0; i < nbCells.length; i++) if (nbCells[i].type === "code") await runNotebookCell(i); });
+      document.getElementById("btnResetNb").addEventListener("click", () => { nbCells = JSON.parse(JSON.stringify(DEFAULT_NB)); renderNotebook(); });
       document.getElementById("btnClaimLabCert").addEventListener("click", async () => {
         if (!API.getUser()) { API.openAuthModal("login"); return; }
         try {
-          const res = await API.apiFetch("/api/certificates/issue", {
-            method: "POST",
-            body: { credentialType: "lab_mastery", targetSlug: "coding-labs-93", credentialTitle: "DeskSide Enterprise Python, SQL & Claude Agentic Coding Mastery" },
-          });
+          const res = await API.apiFetch("/api/certificates/issue", { method: "POST", body: { credentialType: "lab_mastery", targetSlug: "coding-labs-93", credentialTitle: "DeskSide Applied Python, SQL & AI Engineering Proficiency" } });
           location.href = "verify.html?id=" + encodeURIComponent(res.certificate.cert_id);
         } catch (ex) { UI.showToast(ex.message); }
       });

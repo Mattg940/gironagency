@@ -3,51 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Enterprise Course Player (8 Courses · 495 Real Lessons) — DeskSide Academy</title>
-  <meta name="description" content="Study 8 complete enterprise AI, Coding Agent, and MBA Wall Street Financial Modeling courses with 495 interactive slide lessons, audio narration, in-lesson exams, D1 notes, and linked Excel &amp; Coding labs." />
+  <title>Courses — DeskSide Academy</title>
+  <meta name="description" content="Interactive courses in agentic AI engineering, cloud architecture, and institutional financial modeling with guided slides, audio narration, and synced notes." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="siteHeader"></div>
 
-  <!-- Compact Enterprise Course Switcher Header -->
-  <section class="bg-grid-light" style="padding:26px 0 22px;border-bottom:1px solid var(--border);">
-    <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
-        <div>
-          <span class="code-eyebrow">// interactive course player · 8 flagship programs · 495 authored lessons</span>
-          <h1 style="font-size:clamp(26px,3vw,36px);margin:4px 0 4px;">DeskSide Enterprise Learning Studio</h1>
-          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Full multi-scene slide lessons, guided Wall Street Excel steps, synchronized audio narration, in-lesson exam checks, and Cloudflare D1 progress &amp; notes.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="courseTopActions">
-          <button type="button" class="btn btn-outline btn-sm" id="btnToggleNotes">📝 Toggle Notes</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnClaimCourseCert">🏅 Claim Certificate</button>
-        </div>
+  <!-- Compact Single-Row Workspace Toolbar -->
+  <div class="ws-bar">
+    <div class="ws-bar-inner">
+      <div class="ws-title-group">
+        <span class="eyebrow">Courses</span>
+        <select id="courseSelect" style="font-weight:600;font-size:13.5px;min-width:260px;"></select>
+        <span class="badge" id="courseStatsBadge">Loading...</span>
       </div>
-
-      <!-- 8-Course Switcher Pills -->
-      <div id="courseSwitcher" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-xs" id="btnToggleNotes">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Notes
+        </button>
+        <button type="button" class="btn btn-dark btn-xs" id="btnClaimCourseCert">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Claim Certificate
+        </button>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- 3-Pane Course Player -->
-  <section style="padding:24px 0 56px;background:var(--bg-canvas);">
-    <div class="container">
+  <!-- 3-Pane Distraction-Free Course Player -->
+  <section style="padding:20px 0 48px;background:var(--bg-subtle);">
+    <div class="container-wide">
       <div class="lms-layout" id="lmsLayout">
-        <!-- LEFT: Collapsible Course Syllabus -->
+        <!-- LEFT: Course Syllabus -->
         <aside class="lms-sidebar">
           <div class="lms-sidebar-head">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-              <span class="tag tag-accent" id="sbCategory">Loading...</span>
-              <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--ink-700);" id="sbPctLabel">0%</span>
+              <span class="badge" id="sbCategory">Program</span>
+              <span style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink-500);" id="sbPctLabel">0%</span>
             </div>
-            <div style="font-weight:800;font-size:15px;color:var(--ink-950);margin-bottom:8px;" id="sbCourseTitle">Loading curriculum...</div>
+            <div style="font-weight:700;font-size:14.5px;color:var(--ink-950);margin-bottom:8px;line-height:1.3;" id="sbCourseTitle">Loading curriculum...</div>
             <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" id="sbProgBar" style="width:0%;"></div></div>
-            <input type="search" id="sbSearch" class="input" placeholder="Filter lessons..." style="width:100%;padding:7px 10px;font-size:13px;" />
+            <input type="search" id="sbSearch" class="input" placeholder="Search lessons..." style="width:100%;padding:7px 10px;font-size:13px;" />
           </div>
           <div id="sbLessonsList"></div>
         </aside>
@@ -55,66 +56,63 @@
         <!-- CENTER: Interactive Lesson Stage -->
         <main style="min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-            <div>
-              <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--brand-600);font-weight:700;" id="lessonMetaEyebrow">LOADING LESSON...</div>
-              <h2 style="font-size:clamp(21px,2.4vw,28px);margin:2px 0 0;" id="lessonTitle">Select a lesson to begin</h2>
+            <div style="min-width:0;">
+              <div class="eyebrow" id="lessonMetaEyebrow">Lesson</div>
+              <h1 style="font-size:clamp(22px,2.3vw,28px);margin-top:3px;" id="lessonTitle">Loading lesson...</h1>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" id="btnPrevLesson">← Prev Lesson</button>
-              <button type="button" class="btn btn-emerald btn-sm" id="btnMarkComplete">✓ Mark Complete (+25 XP)</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnNextLesson">Next Lesson →</button>
+              <button type="button" class="btn btn-outline btn-xs" id="btnPrevLesson">Previous</button>
+              <button type="button" class="btn btn-emerald btn-xs" id="btnMarkComplete">Mark Complete</button>
+              <button type="button" class="btn btn-outline btn-xs" id="btnNextLesson">Next</button>
             </div>
           </div>
 
-          <!-- Linked Lab / Live Excel Workbook Action Ribbon -->
-          <div id="linkedToolBanner" class="hidden" style="margin-bottom:14px;padding:13px 16px;border-radius:10px;background:#EFF6FF;border:1.5px solid #93C5FD;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"></div>
+          <div id="linkedToolBanner" class="hidden" style="margin-bottom:12px;padding:12px 16px;border-radius:9px;background:var(--bg-page);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"></div>
 
-          <!-- Interactive Slide / Guided Spreadsheet Stage -->
           <div class="slide-canvas" id="slideCanvas">
-            <div style="text-align:center;padding:80px 20px;color:#94A3B8;">Loading interactive lesson engine...</div>
+            <div style="text-align:center;padding:80px 20px;color:#94A3B8;">Loading lesson content...</div>
           </div>
 
-          <!-- Audio Narrator & Scene Controls -->
           <div class="audio-bar">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-navy btn-xs" id="btnPrevScene">← Prev Scene</button>
-              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--ink-700);" id="sceneCounter">Scene 1 / 1</span>
-              <button type="button" class="btn btn-primary btn-xs" id="btnNextScene">Next Scene →</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn btn-outline btn-xs" id="btnPrevScene">Prev Slide</button>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ink-700);" id="sceneCounter">1 / 1</span>
+              <button type="button" class="btn btn-dark btn-xs" id="btnNextScene">Next Slide</button>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-xs" id="btnSpeakToggle">🔊 Read Narration</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn btn-outline btn-xs" id="btnSpeakToggle">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                Listen
+              </button>
               <select id="speakRate" style="padding:5px 8px;font-size:12px;">
                 <option value="1">1.0x</option>
                 <option value="1.2">1.2x</option>
                 <option value="1.4">1.4x</option>
               </select>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-500);">Keys: ← / →</span>
             </div>
           </div>
 
-          <!-- Synchronized Narration Transcript Card -->
-          <div class="card" style="margin-top:14px;padding:20px;">
+          <div class="card" style="margin-top:12px;padding:18px 20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="code-eyebrow">// instructor narration transcript · Matthew D. Giron, MBA</span>
+              <span class="eyebrow">Instructor Transcript</span>
               <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-500);" id="estReadTime"></span>
             </div>
-            <p id="sceneTranscript" style="margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-700);"></p>
+            <p id="sceneTranscript" style="margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-700);"></p>
           </div>
 
-          <!-- Contextual Udemy Full-Video & Proctored Exam Bridge -->
-          <div id="courseGrowthBridge" class="card" style="margin-top:14px;padding:18px 20px;background:#090E1A;color:#F8FAFC;border-color:#1E293B;"></div>
+          <div id="courseGrowthBridge" class="card" style="margin-top:12px;padding:18px 20px;background:var(--bg-dark);color:#F8FAFC;border-color:#262637;"></div>
         </main>
 
-        <!-- RIGHT: Persistent D1 Learner Notes & Bookmarks -->
+        <!-- RIGHT: Personal Notes -->
         <aside class="lms-notes-pane" id="lmsNotesPane">
           <div class="lms-sidebar-head">
-            <div style="font-weight:800;font-size:14.5px;color:var(--ink-950);">📝 Lesson Notes (Cloudflare D1)</div>
-            <div style="font-size:12px;color:var(--ink-500);margin-top:2px;">Saved per lesson &amp; scene to your account.</div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink-950);">Personal Notes</div>
+            <div style="font-size:12px;color:var(--ink-500);margin-top:2px;">Saved automatically to your account.</div>
           </div>
           <div style="padding:14px;">
             <form id="noteForm" style="display:grid;gap:8px;margin-bottom:14px;">
-              <textarea id="noteInput" rows="3" placeholder="Jot a takeaway, formula, or exam trap for this scene..." style="width:100%;font-size:13px;"></textarea>
-              <button type="submit" class="btn btn-primary btn-xs" style="width:100%;">Save Note to D1 →</button>
+              <textarea id="noteInput" rows="3" placeholder="Write a note for this slide..." style="width:100%;font-size:13px;"></textarea>
+              <button type="submit" class="btn btn-dark btn-xs" style="width:100%;">Save Note</button>
             </form>
             <div id="notesAuthHint" style="font-size:12px;color:var(--ink-500);margin-bottom:12px;"></div>
             <div id="notesList" style="display:grid;gap:8px;"></div>
@@ -127,7 +125,6 @@
   <div id="siteFooter"></div>
 
   <script src="config.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {
@@ -152,30 +149,20 @@
         speaking = false;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         const b = document.getElementById("btnSpeakToggle");
-        if (b) b.textContent = "🔊 Read Narration";
+        if (b) b.innerHTML = UI.ICONS.volume + " Listen";
       }
 
       async function loadCourseIndex() {
         const res = await fetch("content/courses/index.json");
         coursesIndex = await res.json();
-        renderCourseSwitcher();
+        const sel = document.getElementById("courseSelect");
+        sel.innerHTML = coursesIndex.map((c) => '<option value="' + esc(c.slug) + '">' + esc(c.short_title + " (" + c.lesson_count + " lessons)") + "</option>").join("");
+        sel.addEventListener("change", () => selectCourse(sel.value));
         const target = coursesIndex.find((c) => c.slug === initialCourseSlug) || coursesIndex[0];
-        if (target) await selectCourse(target.slug, initialLessonId);
-      }
-
-      function renderCourseSwitcher() {
-        const host = document.getElementById("courseSwitcher");
-        host.innerHTML = coursesIndex.map((c) => {
-          const isAct = activeCourse && activeCourse.slug === c.slug;
-          return (
-            '<button type="button" class="choice-pill' + (isAct ? " active" : "") + '" data-course="' + esc(c.slug) + '">' +
-            esc(c.short_title) + ' <span style="opacity:0.72;font-family:var(--font-mono);font-size:11px;">(' + c.lesson_count + ')</span>' +
-            '</button>'
-          );
-        }).join("");
-        host.querySelectorAll("[data-course]").forEach((btn) => {
-          btn.addEventListener("click", () => selectCourse(btn.getAttribute("data-course")));
-        });
+        if (target) {
+          sel.value = target.slug;
+          await selectCourse(target.slug, initialLessonId);
+        }
       }
 
       async function selectCourse(slug, jumpLessonId) {
@@ -185,14 +172,14 @@
         completedLessonIds = new Set();
         courseNotes = [];
 
-        // Sync URL cleanly
+        const sel = document.getElementById("courseSelect");
+        if (sel) sel.value = slug;
+        document.getElementById("courseStatsBadge").textContent = activeCourse.lesson_count + " lessons · " + Math.round((activeCourse.total_minutes || 60) / 60) + " hrs";
+
         const u = new URL(location.href);
         u.searchParams.set("course", slug);
         history.replaceState(null, "", u.toString());
 
-        renderCourseSwitcher();
-
-        // Pick target lesson and render IMMEDIATELY without blocking on cloud sync
         let idx = 0;
         if (jumpLessonId) {
           const found = activeCourse.lessons.findIndex((l) => l.id === jumpLessonId);
@@ -205,7 +192,6 @@
         renderGrowthBridge();
         syncCourseProgressFromCloud();
 
-        // Auto-enroll if signed in
         if (API.getUser()) {
           API.apiFetch("/api/enrollments", {
             method: "POST",
@@ -222,6 +208,7 @@
           courseNotes = prog.notes || [];
         } catch (_) {}
         updateProgressUI();
+        renderSidebar();
         renderNotes();
       }
 
@@ -243,11 +230,7 @@
         const map = new Map();
         activeCourse.lessons.forEach((l, i) => {
           if (q && !(l.title.toLowerCase().includes(q) || l.section.toLowerCase().includes(q))) return;
-          if (!map.has(l.section)) {
-            const g = { section: l.section, items: [] };
-            map.set(l.section, g);
-            grouped.push(g);
-          }
+          if (!map.has(l.section)) { const g = { section: l.section, items: [] }; map.set(l.section, g); grouped.push(g); }
           map.get(l.section).items.push({ lesson: l, index: i });
         });
 
@@ -262,16 +245,15 @@
               '  <span style="min-width:0;flex:1;">' +
               '    <span style="display:block;line-height:1.35;">' + esc(lesson.number + ". " + lesson.title) + '</span>' +
               '    <span style="display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);margin-top:2px;">' +
-              lesson.scene_count + (lesson.format === "spreadsheet_guided" ? " Excel steps" : " scenes") + " · " + lesson.minutes + " min" +
-              (lesson.linked_workbook_id ? " · 📊 Live Workbook" : "") +
-              (lesson.linked_lab_id ? " · 💻 Lab" : "") +
+              lesson.scene_count + (lesson.format === "spreadsheet_guided" ? " steps" : " slides") + " · " + lesson.minutes + " min" +
+              (lesson.linked_workbook_id ? " · Workbook" : "") + (lesson.linked_lab_id ? " · Lab" : "") +
               '    </span>' +
               '  </span>' +
               '</button>'
             );
           }).join("");
           return '<div class="lms-sec-hdr"><span>' + esc(g.section) + '</span><span>' + g.items.length + '</span></div>' + rows;
-        }).join("") || '<div style="padding:18px;font-size:13px;color:var(--ink-500);">No matching lessons.</div>';
+        }).join("") || '<div style="padding:16px;font-size:13px;color:var(--ink-500);">No matching lessons.</div>';
 
         host.querySelectorAll("[data-lidx]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -295,52 +277,37 @@
         const items = getCurrentItems(lesson);
         activeSceneIdx = Math.max(0, Math.min(items.length - 1, activeSceneIdx));
 
-        document.getElementById("lessonMetaEyebrow").textContent =
-          "// " + activeCourse.short_title + " · " + lesson.section + " · Lesson " + lesson.number;
+        document.getElementById("lessonMetaEyebrow").textContent = lesson.section + " · Lesson " + lesson.number;
         document.getElementById("lessonTitle").textContent = lesson.title;
-        document.getElementById("estReadTime").textContent = lesson.minutes + " min · " + items.length + (lesson.format === "spreadsheet_guided" ? " guided steps" : " scenes");
+        document.getElementById("estReadTime").textContent = lesson.minutes + " min · " + items.length + (lesson.format === "spreadsheet_guided" ? " guided steps" : " slides");
 
         const isDone = completedLessonIds.has(lesson.id);
         const markBtn = document.getElementById("btnMarkComplete");
-        markBtn.textContent = isDone ? "✓ Completed (Synced)" : "✓ Mark Complete (+25 XP)";
-        markBtn.className = isDone ? "btn btn-outline btn-sm" : "btn btn-emerald btn-sm";
+        markBtn.textContent = isDone ? "Completed" : "Mark Complete";
+        markBtn.className = isDone ? "btn btn-outline btn-xs" : "btn btn-emerald btn-xs";
 
-        // Linked Workbook / Coding Lab Action Ribbon
         const banner = document.getElementById("linkedToolBanner");
         if (lesson.linked_workbook_id) {
           banner.classList.remove("hidden");
           banner.innerHTML =
-            '<div><strong style="color:var(--ink-950);">📊 Real Multi-Sheet Excel Workbook Linked:</strong> <span style="font-size:13.5px;color:var(--ink-700);">' + esc(lesson.workbook_file) + '</span></div>' +
-            '<a class="btn btn-primary btn-xs" href="models.html?wb=' + encodeURIComponent(lesson.linked_workbook_id) + '">Open Live Excel Formula Workbench →</a>';
+            '<div style="font-size:13.5px;"><strong>Companion Spreadsheet:</strong> <span style="color:var(--ink-500);">' + esc(lesson.workbook_file) + '</span></div>' +
+            '<a class="btn btn-dark btn-xs" href="models.html?wb=' + encodeURIComponent(lesson.linked_workbook_id) + '">Open Interactive Workbook</a>';
         } else if (lesson.linked_lab_id) {
           banner.classList.remove("hidden");
           banner.innerHTML =
-            '<div><strong style="color:var(--ink-950);">💻 Hands-On Auto-Graded Lab Linked:</strong> <span style="font-size:13.5px;color:var(--ink-700);">Practice this architecture in our live browser IDE with unit tests.</span></div>' +
-            '<a class="btn btn-primary btn-xs" href="labs.html?lab=' + encodeURIComponent(lesson.linked_lab_id) + '">Launch Coding Lab →</a>';
-        } else if (activeCourse.lab_track) {
-          banner.classList.remove("hidden");
-          banner.innerHTML =
-            '<div><strong style="color:var(--ink-950);">⚡ Reinforce With Live Practice:</strong> <span style="font-size:13.5px;color:var(--ink-700);">Jump into matching coding exercises or the 4,680-question D1 certification exam simulator.</span></div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '  <a class="btn btn-outline btn-xs" href="labs.html?track=' + encodeURIComponent(activeCourse.lab_track) + '">Open Coding Labs</a>' +
-            '  <a class="btn btn-primary btn-xs" href="diagnostic.html?track=' + encodeURIComponent(activeCourse.exam_track || "claude-ccar-f") + '">Take D1 Mock Exam →</a>' +
-            '</div>';
+            '<div style="font-size:13.5px;"><strong>Companion Coding Exercise:</strong> <span style="color:var(--ink-500);">Apply this architecture in our browser coding environment.</span></div>' +
+            '<a class="btn btn-dark btn-xs" href="labs.html?lab=' + encodeURIComponent(lesson.linked_lab_id) + '">Launch Coding Lab</a>';
         } else {
           banner.classList.add("hidden");
         }
 
         const item = items[activeSceneIdx];
         const canvas = document.getElementById("slideCanvas");
-        if (lesson.format === "spreadsheet_guided") {
-          renderSpreadsheetStepSlide(canvas, lesson, item, items.length);
-        } else {
-          renderSceneSlide(canvas, lesson, item, items.length);
-        }
+        if (lesson.format === "spreadsheet_guided") renderSpreadsheetStepSlide(canvas, lesson, item, items.length);
+        else renderSceneSlide(canvas, lesson, item, items.length);
 
-        document.getElementById("sceneCounter").textContent =
-          (lesson.format === "spreadsheet_guided" ? "Step " : "Scene ") + (activeSceneIdx + 1) + " / " + items.length;
-        document.getElementById("sceneTranscript").textContent =
-          (item && item.narration) || "Review the visual architecture slide above and click Next Scene to continue.";
+        document.getElementById("sceneCounter").textContent = (activeSceneIdx + 1) + " / " + items.length;
+        document.getElementById("sceneTranscript").textContent = (item && item.narration) || "Review the visual slide above and advance to continue.";
         document.getElementById("btnPrevScene").disabled = activeSceneIdx === 0;
         document.getElementById("btnNextScene").disabled = activeSceneIdx >= items.length - 1;
         document.getElementById("btnPrevLesson").disabled = activeLessonIdx === 0;
@@ -349,45 +316,33 @@
       }
 
       function renderSpreadsheetStepSlide(canvas, lesson, step, totalSteps) {
-        const actionLabels = {
-          type_formula: "TYPE LIVE EXCEL FORMULA",
-          enter_formula: "ENTER EXCEL FORMULA",
-          type_and_fill: "TYPE & FILL FORMULA DOWN",
-          open_sheet: "OPEN WORKSHEET TAB",
-          select_range: "AUDIT CELL RANGE",
-          highlight_range: "INSPECT KEY DRIVERS",
-          copilot_prompt: "MICROSOFT COPILOT PROMPT",
-          toggle_formulas: "FORMULA AUDIT MODE (CTRL+~)",
-        };
-        const badge = actionLabels[step.action] || String(step.action || "STEP").toUpperCase();
         const isFormula = step.formula_or_prompt && step.formula_or_prompt.startsWith("=");
-        const hovers = (step.hover_cells || []).map((c) => '<span class="tag tag-dark" style="font-family:var(--font-mono);">' + esc(c) + '</span>').join(" ");
-
+        const hovers = (step.hover_cells || []).map((c) => '<span class="badge badge-dark" style="font-family:var(--font-mono);">' + esc(c) + '</span>').join(" ");
         canvas.innerHTML =
           '<div>' +
           '  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-          '    <span class="slide-eyebrow">// step ' + step.step_id + ' of ' + totalSteps + ' · ' + esc(badge) + '</span>' +
-          '    <span class="tag tag-dark" style="font-family:var(--font-mono);">Sheet: ' + esc(step.sheet || "Model") + (step.cell ? " · Cell " + esc(step.cell) : "") + '</span>' +
+          '    <span class="slide-eyebrow">Step ' + step.step_id + ' of ' + totalSteps + '</span>' +
+          '    <span class="badge badge-dark">' + esc(step.sheet || "Worksheet") + (step.cell ? " · " + esc(step.cell) : "") + '</span>' +
           '  </div>' +
           '  <h2>' + esc(step.phase) + '</h2>' +
           (step.formula_or_prompt
             ? '<div class="slide-terminal">' +
-              '  <div class="slide-terminal-hdr"><span>' + (isFormula ? "Excel Formula Bar (fx) · Target Cell " + esc(step.cell) : "Copilot / AI Agent Prompt") + '</span>' +
-              '  <button type="button" class="btn btn-dark-ghost btn-xs" style="padding:3px 9px;" data-copy="' + esc(step.formula_or_prompt) + '" data-copy-label="Formula Copied">Copy</button></div>' +
-              '  <pre style="color:' + (isFormula ? "#34D399" : "#93C5FD") + ';font-size:15px;font-weight:700;">' + esc(step.formula_or_prompt) + '</pre>' +
+              '  <div class="slide-terminal-hdr"><span>' + (isFormula ? "Formula · Cell " + esc(step.cell) : "Prompt") + '</span>' +
+              '  <button type="button" class="btn btn-ghost-dark btn-xs" style="padding:3px 9px;" data-copy="' + esc(step.formula_or_prompt) + '" data-copy-label="Formula Copied">Copy</button></div>' +
+              '  <pre style="color:' + (isFormula ? "#34D399" : "#93C5FD") + ';font-size:15px;font-weight:600;">' + esc(step.formula_or_prompt) + '</pre>' +
               '</div>'
             : "") +
           (isFormula
-            ? '<div style="margin-top:14px;padding:14px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);">' +
-              '  <div style="font-size:12px;font-family:var(--font-mono);color:#34D399;font-weight:700;margin-bottom:6px;">HANDS-ON FORMULA CHECK — TYPE IT YOURSELF:</div>' +
+            ? '<div style="margin-top:14px;padding:14px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);">' +
+              '  <div style="font-size:11.5px;font-family:var(--font-mono);color:#94A3B8;margin-bottom:6px;">PRACTICE FORMULA ENTRY</div>' +
               '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-              '    <input id="inlineFormulaTry" class="input" style="flex:1;min-width:220px;background:#020617;color:#F8FAFC;border-color:#334155;font-family:var(--font-mono);" placeholder="Type formula starting with = ..." />' +
-              '    <button type="button" id="btnVerifyInlineFormula" class="btn btn-emerald btn-xs">Verify Formula ✓</button>' +
+              '    <input id="inlineFormulaTry" class="input" style="flex:1;min-width:220px;background:#0C0C12;color:#F8FAFC;border-color:#334155;font-family:var(--font-mono);" placeholder="Type formula starting with = ..." />' +
+              '    <button type="button" id="btnVerifyInlineFormula" class="btn btn-emerald btn-xs">Check Formula</button>' +
               '  </div>' +
               '  <div id="inlineFormulaMsg" style="font-size:12.5px;margin-top:6px;"></div>' +
               '</div>'
             : "") +
-          (hovers ? '<div style="margin-top:14px;"><span style="font-size:11.5px;font-family:var(--font-mono);color:#94A3B8;margin-right:8px;">PRECEDENT / FOCUS CELLS:</span>' + hovers + '</div>' : "") +
+          (hovers ? '<div style="margin-top:14px;"><span style="font-size:11px;font-family:var(--font-mono);color:#94A3B8;margin-right:8px;">REFERENCED CELLS:</span>' + hovers + '</div>' : "") +
           '</div>' +
           renderScrubber(totalSteps);
 
@@ -397,21 +352,15 @@
             const exp = step.formula_or_prompt.trim().replace(/\s+/g, "").toUpperCase();
             const msg = document.getElementById("inlineFormulaMsg");
             if (val === exp) {
-              msg.innerHTML = '<span style="color:#34D399;font-weight:700;">✓ Exact institutional formula match! (+35 XP synced when signed in)</span>';
+              msg.innerHTML = '<span style="color:#34D399;font-weight:600;">Correct formula match.</span>';
               if (API.getUser()) {
                 API.apiFetch("/api/workbooks/submit", {
                   method: "POST",
-                  body: {
-                    workbookId: lesson.linked_workbook_id || lesson.id,
-                    stepId: step.step_id,
-                    cellRef: step.cell || "A1",
-                    submittedFormula: val,
-                    passed: true,
-                  },
+                  body: { workbookId: lesson.linked_workbook_id || lesson.id, stepId: step.step_id, cellRef: step.cell || "A1", submittedFormula: val, passed: true },
                 }).then(() => API.refreshUser()).catch(() => {});
               }
             } else {
-              msg.innerHTML = '<span style="color:#FBBF24;">Close — check sheet quote marks, cell references, and operator precedence. Expected pattern starts with <code>' + esc(step.formula_or_prompt.slice(0, 14)) + '...</code></span>';
+              msg.innerHTML = '<span style="color:#FBBF24;">Check sheet quotes, cell references, and syntax.</span>';
             }
           });
         }
@@ -420,89 +369,69 @@
 
       function renderSceneSlide(canvas, lesson, sc, totalScenes) {
         let body = "";
-        if (sc.subheading) {
-          body += '<p style="color:#CBD5E1;font-size:15.5px;margin:0 0 12px;max-width:74ch;">' + esc(sc.subheading) + '</p>';
-        }
+        if (sc.subheading) body += '<p style="color:#CBD5E1;font-size:15.5px;margin:0 0 12px;max-width:72ch;">' + esc(sc.subheading) + '</p>';
         if (sc.learn && sc.learn.length) {
-          body += '<ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:7px;color:#E2E8F0;font-size:14.5px;">' +
-            sc.learn.map((x) => "<li>" + esc(x) + "</li>").join("") + '</ul>';
+          body += '<ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:7px;color:#E2E8F0;font-size:14.5px;">' + sc.learn.map((x) => "<li>" + esc(x) + "</li>").join("") + '</ul>';
         }
-        if (sc.command) {
-          body += '<div class="slide-terminal"><div class="slide-terminal-hdr"><span>Command</span></div><pre style="color:#34D399;">$ ' + esc(sc.command) + '</pre></div>';
-        }
+        if (sc.command) body += '<div class="slide-terminal"><div class="slide-terminal-hdr"><span>Command</span></div><pre style="color:#34D399;">$ ' + esc(sc.command) + '</pre></div>';
         if (sc.cards && sc.cards.length) {
           body += '<div class="slide-cards">' + sc.cards.map((c) =>
             '<div class="slide-card' + (c.highlight ? " hl" : "") + '">' +
-            (c.badge ? '<div style="font-family:var(--font-mono);font-size:10.5px;color:#60A5FA;font-weight:700;margin-bottom:4px;">' + esc(c.badge) + '</div>' : "") +
-            '<div style="font-weight:800;font-size:14.5px;color:#FFFFFF;margin-bottom:4px;">' + esc(c.title || c.heading || "") + '</div>' +
+            (c.badge ? '<div style="font-family:var(--font-mono);font-size:10.5px;color:#94A3B8;margin-bottom:4px;">' + esc(c.badge) + '</div>' : "") +
+            '<div style="font-weight:700;font-size:14.5px;color:#FFFFFF;margin-bottom:4px;">' + esc(c.title || c.heading || "") + '</div>' +
             '<div style="font-size:13px;color:#CBD5E1;line-height:1.5;">' + esc(c.body || c.desc || c.text || "") + '</div>' +
             '</div>'
           ).join("") + '</div>';
         }
         if (sc.calloutBody || (sc.bullets && sc.bullets.length)) {
-          body += '<div style="margin-top:12px;padding:16px 18px;border-radius:10px;background:rgba(37,99,235,0.14);border-left:4px solid #3B82F6;">' +
+          body += '<div style="margin-top:12px;padding:15px 18px;border-radius:9px;background:rgba(255,255,255,0.05);border-left:3px solid var(--primary);">' +
             (sc.calloutBody ? '<p style="margin:0 0 8px;color:#F8FAFC;font-size:15px;">' + esc(sc.calloutBody) + '</p>' : "") +
-            (sc.bullets && sc.bullets.length ? '<ul style="margin:0;padding-left:18px;display:grid;gap:6px;color:#E2E8F0;font-size:14px;">' + sc.bullets.map((b) => "<li>" + esc(typeof b === "string" ? b : (b.text || b.label || JSON.stringify(b))) + "</li>").join("") + '</ul>' : "") +
+            (sc.bullets && sc.bullets.length ? '<ul style="margin:0;padding-left:18px;display:grid;gap:6px;color:#E2E8F0;font-size:14px;">' + sc.bullets.map((b) => "<li>" + esc(typeof b === "string" ? b : (b.text || b.label || "")) + "</li>").join("") + '</ul>' : "") +
             '</div>';
         }
         if (sc.steps && sc.steps.length) {
           body += '<div class="slide-flow">' + sc.steps.map((st, idx) => {
             const lbl = typeof st === "string" ? st : (st.title || st.label || st.name || ("Step " + (idx + 1)));
             const det = typeof st === "object" ? (st.detail || st.body || st.desc || "") : "";
-            return '<div class="slide-flow-step">' +
-              '<div style="font-family:var(--font-mono);font-size:10.5px;color:#38BDF8;font-weight:700;">STEP 0' + (idx + 1) + (sc.isLoop ? " · LOOP" : "") + '</div>' +
-              '<div style="font-weight:800;color:#fff;font-size:14px;margin:4px 0;">' + esc(lbl) + '</div>' +
-              (det ? '<div style="font-size:12.5px;color:#CBD5E1;">' + esc(det) + '</div>' : "") +
-              '</div>';
+            return '<div class="slide-flow-step"><div style="font-family:var(--font-mono);font-size:10.5px;color:var(--primary);font-weight:700;">0' + (idx + 1) + '</div><div style="font-weight:700;color:#fff;font-size:14px;margin:4px 0;">' + esc(lbl) + '</div>' + (det ? '<div style="font-size:12.5px;color:#CBD5E1;">' + esc(det) + '</div>' : "") + '</div>';
           }).join("") + '</div>';
         }
         if (sc.terminalLines && sc.terminalLines.length) {
           const linesTxt = sc.terminalLines.map((ln) => typeof ln === "string" ? ln : ((ln.prefix || "") + (ln.text || ""))).join("\n");
-          body += '<div class="slide-terminal"><div class="slide-terminal-hdr"><span>' + esc(sc.terminalTitle || "Production Shell") + '</span></div><pre>' + esc(linesTxt) + '</pre></div>';
+          body += '<div class="slide-terminal"><div class="slide-terminal-hdr"><span>' + esc(sc.terminalTitle || "Terminal") + '</span></div><pre>' + esc(linesTxt) + '</pre></div>';
         }
         if (sc.columns && sc.rows) {
-          body += '<div style="overflow-x:auto;margin-top:14px;border:1px solid #334155;border-radius:10px;"><table style="width:100%;font-size:13px;">' +
-            '<thead><tr>' + sc.columns.map((c) => '<th style="background:#0F172A;color:#93C5FD;border-color:#334155;">' + esc(c) + '</th>').join("") + '</tr></thead>' +
-            '<tbody>' + sc.rows.map((r) => '<tr>' + (Array.isArray(r) ? r : Object.values(r)).map((v) => '<td style="background:#020617;color:#E2E8F0;border-color:#1E293B;">' + esc(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+          body += '<div style="overflow-x:auto;margin-top:14px;border:1px solid #2A2A3D;border-radius:9px;"><table style="width:100%;font-size:13px;">' +
+            '<thead><tr>' + sc.columns.map((c) => '<th style="background:#171722;color:#CBD5E1;border-color:#2A2A3D;">' + esc(c) + '</th>').join("") + '</tr></thead>' +
+            '<tbody>' + sc.rows.map((r) => '<tr>' + (Array.isArray(r) ? r : Object.values(r)).map((v) => '<td style="background:#0C0C12;color:#E2E8F0;border-color:#1E293B;">' + esc(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
         }
         if (sc.type === "exam" || sc.examScenario) {
-          body += '<div style="margin-top:12px;padding:16px;border-radius:10px;background:rgba(15,23,42,0.92);border:1px solid #334155;">' +
-            '<div style="font-family:var(--font-mono);font-size:11px;color:#FBBF24;font-weight:700;margin-bottom:6px;">IN-LESSON KNOWLEDGE CHECK · CLICK AN OPTION</div>' +
+          body += '<div style="margin-top:12px;padding:16px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid #2A2A3D;">' +
+            '<div style="font-family:var(--font-mono);font-size:11px;color:#FBBF24;margin-bottom:6px;">KNOWLEDGE CHECK</div>' +
             '<p style="margin:0 0 12px;color:#F8FAFC;font-size:14.5px;font-weight:600;">' + esc(sc.examScenario) + '</p>' +
             '<div id="sceneExamOpts" style="display:grid;gap:8px;">' +
             (sc.examOptions || []).map((opt, idx) => {
               const txt = typeof opt === "string" ? opt : (opt.text || opt.label || "");
               const isOk = typeof opt === "object" && (opt.correct || opt.isCorrect);
-              return '<button type="button" class="slide-card" data-opt-ok="' + (isOk ? "1" : "0") + '" style="text-align:left;cursor:pointer;color:#F8FAFC;font-size:13.5px;">' +
-                '<strong style="color:#60A5FA;margin-right:8px;">' + String.fromCharCode(65 + idx) + '.</strong>' + esc(txt) + '</button>';
+              return '<button type="button" class="slide-card" data-opt-ok="' + (isOk ? "1" : "0") + '" style="text-align:left;cursor:pointer;color:#F8FAFC;font-size:13.5px;"><strong style="color:#94A3B8;margin-right:8px;">' + String.fromCharCode(65 + idx) + '.</strong>' + esc(txt) + '</button>';
             }).join("") +
-            '</div>' +
-            '<div id="sceneExamFeedback" class="hidden" style="margin-top:12px;padding:11px 14px;border-radius:8px;font-size:13.5px;"></div>' +
-            '</div>';
+            '</div><div id="sceneExamFeedback" class="hidden" style="margin-top:12px;padding:11px 14px;border-radius:8px;font-size:13.5px;"></div></div>';
         }
 
-        canvas.innerHTML =
-          '<div>' +
-          '  <span class="slide-eyebrow">' + esc(sc.eyebrow || ("// " + sc.type)) + '</span>' +
-          '  <h2>' + esc(sc.heading || lesson.title) + '</h2>' +
-          body +
-          '</div>' +
-          renderScrubber(totalScenes);
+        canvas.innerHTML = '<div><span class="slide-eyebrow">' + esc(sc.eyebrow || sc.type) + '</span><h2>' + esc(sc.heading || lesson.title) + '</h2>' + body + '</div>' + renderScrubber(totalScenes);
 
         const optsHost = document.getElementById("sceneExamOpts");
         if (optsHost) {
           optsHost.querySelectorAll("button").forEach((btn) => {
             btn.addEventListener("click", () => {
               const ok = btn.getAttribute("data-opt-ok") === "1";
-              optsHost.querySelectorAll("button").forEach((b) => {
-                if (b.getAttribute("data-opt-ok") === "1") b.style.borderColor = "#10B981";
-              });
-              if (!ok) btn.style.borderColor = "#EF4444";
+              optsHost.querySelectorAll("button").forEach((b) => { if (b.getAttribute("data-opt-ok") === "1") b.style.borderColor = "#10B981"; });
+              if (!ok) btn.style.borderColor = "#E11D48";
               const fb = document.getElementById("sceneExamFeedback");
               fb.classList.remove("hidden");
-              fb.style.background = ok ? "rgba(16,185,129,0.18)" : "rgba(239,68,68,0.16)";
-              fb.style.color = ok ? "#A7F3D0" : "#FECACA";
-              fb.innerHTML = "<strong>" + (ok ? "✓ Correct!" : "✗ Review the architectural invariant:") + "</strong> " + esc(sc.examTakeaway || "See instructor explanation below.");
+              fb.style.background = ok ? "rgba(16,185,129,0.16)" : "rgba(225,29,72,0.16)";
+              fb.style.color = ok ? "#A7F3D0" : "#FECDD3";
+              fb.innerHTML = "<strong>" + (ok ? "Correct." : "Review:") + "</strong> " + esc(sc.examTakeaway || "");
             });
           });
         }
@@ -511,20 +440,13 @@
 
       function renderScrubber(total) {
         let html = '<div class="slide-scrubber">';
-        for (let i = 0; i < total; i++) {
-          const cls = i === activeSceneIdx ? "active" : (i < activeSceneIdx ? "seen" : "");
-          html += '<button type="button" class="slide-dot ' + cls + '" data-sidx="' + i + '" title="Jump to slide ' + (i + 1) + '"></button>';
-        }
+        for (let i = 0; i < total; i++) html += '<button type="button" class="slide-dot ' + (i === activeSceneIdx ? "active" : (i < activeSceneIdx ? "seen" : "")) + '" data-sidx="' + i + '"></button>';
         return html + '</div>';
       }
 
       function bindScrubber(canvas) {
         canvas.querySelectorAll("[data-sidx]").forEach((dot) => {
-          dot.addEventListener("click", () => {
-            stopSpeech();
-            activeSceneIdx = Number(dot.getAttribute("data-sidx"));
-            renderLesson();
-          });
+          dot.addEventListener("click", () => { stopSpeech(); activeSceneIdx = Number(dot.getAttribute("data-sidx")); renderLesson(); });
         });
       }
 
@@ -533,23 +455,19 @@
         const list = document.getElementById("notesList");
         const user = API.getUser();
         if (!user) {
-          hint.innerHTML = '<button type="button" class="btn btn-outline btn-xs" id="btnNoteSignIn" style="width:100%;">Sign In or Launch Demo to Sync Notes to D1</button>';
+          hint.innerHTML = '<button type="button" class="btn btn-outline btn-xs" id="btnNoteSignIn" style="width:100%;">Log in to save personal notes</button>';
           document.getElementById("btnNoteSignIn").addEventListener("click", () => API.openAuthModal("login"));
         } else {
-          hint.textContent = "Synced to Cloudflare D1 as " + user.full_name;
+          hint.textContent = "Synced for " + user.full_name;
         }
         if (!activeCourse) return;
         const curLesson = activeCourse.lessons[activeLessonIdx];
         const filtered = courseNotes.filter((n) => n.lesson_id === curLesson?.id);
         list.innerHTML = filtered.map((n) =>
-          '<div style="padding:10px 12px;border-radius:8px;background:var(--bg-canvas);border:1px solid var(--border);font-size:13px;">' +
-          '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);">' +
-          '    <span>Scene ' + ((n.scene_index || 0) + 1) + '</span>' +
-          '    <button type="button" data-del-note="' + esc(n.id) + '" style="border:none;background:none;color:#DC2626;cursor:pointer;font-weight:700;">Delete</button>' +
-          '  </div>' +
-          '  <div style="color:var(--ink-900);white-space:pre-wrap;">' + esc(n.note_text) + '</div>' +
-          '</div>'
-        ).join("") || '<div style="font-size:12.5px;color:var(--ink-500);">No notes saved for this lesson yet.</div>';
+          '<div style="padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);font-size:13px;">' +
+          '  <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-500);"><span>Slide ' + ((n.scene_index || 0) + 1) + '</span><button type="button" data-del-note="' + esc(n.id) + '" style="border:none;background:none;color:var(--primary);cursor:pointer;font-weight:600;">Delete</button></div>' +
+          '  <div style="color:var(--ink-900);white-space:pre-wrap;">' + esc(n.note_text) + '</div></div>'
+        ).join("") || '<div style="font-size:12.5px;color:var(--ink-500);">No notes for this lesson yet.</div>';
 
         list.querySelectorAll("[data-del-note]").forEach((btn) => {
           btn.addEventListener("click", async () => {
@@ -557,85 +475,61 @@
             await API.apiFetch("/api/notes/" + encodeURIComponent(id), { method: "DELETE" });
             courseNotes = courseNotes.filter((x) => x.id !== id);
             renderNotes();
-            UI.showToast("Note deleted.");
           });
         });
       }
 
       function renderGrowthBridge() {
         if (!activeCourse) return;
-        const host = document.getElementById("courseGrowthBridge");
-        host.innerHTML =
+        document.getElementById("courseGrowthBridge").innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">' +
           '  <div>' +
-          '    <span class="tag tag-dark">UDEMY 97%-DIRECT COMPANION · FULL HD VIDEO + LIFETIME UPDATES</span>' +
-          '    <div style="font-size:17px;font-weight:800;color:#fff;margin-top:6px;">Want the full narrated HD video lectures, downloadable slides &amp; Udemy completion certificate?</div>' +
-          '    <div style="font-size:13px;color:#94A3B8;margin-top:2px;">Every enrollment through DeskSide Academy unlocks lowest $9.99 launch pricing or 285-Workbook Enterprise Vault access.</div>' +
+          '    <div style="font-size:15.5px;font-weight:700;color:#FFFFFF;">Continue with full video lectures &amp; official exam prep</div>' +
+          '    <div style="font-size:13px;color:#94A3B8;margin-top:2px;">Pair these interactive lessons with the complete Udemy video course or timed practice simulator.</div>' +
           '  </div>' +
           '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '    <a class="btn btn-primary btn-sm" href="go/' + encodeURIComponent(activeCourse.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Unlock Udemy Coupon →</a>' +
-          '    <a class="btn btn-dark-ghost btn-sm" href="diagnostic.html?track=' + encodeURIComponent(activeCourse.exam_track || "claude-ccar-f") + '">Take Proctored Exam</a>' +
+          '    <a class="btn btn-primary btn-xs" href="go/' + encodeURIComponent(activeCourse.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Enroll in Full Course</a>' +
+          '    <a class="btn btn-ghost-dark btn-xs" href="diagnostic.html?track=' + encodeURIComponent(activeCourse.exam_track || "claude-ccar-f") + '">Practice Exam</a>' +
           '  </div>' +
           '</div>';
       }
 
-      // Event Bindings
       document.getElementById("sbSearch").addEventListener("input", (e) => renderSidebar(e.target.value));
       document.getElementById("btnPrevScene").addEventListener("click", () => { stopSpeech(); activeSceneIdx--; renderLesson(); });
       document.getElementById("btnNextScene").addEventListener("click", () => { stopSpeech(); activeSceneIdx++; renderLesson(); });
       document.getElementById("btnPrevLesson").addEventListener("click", () => { stopSpeech(); activeLessonIdx = Math.max(0, activeLessonIdx - 1); activeSceneIdx = 0; renderSidebar(); renderLesson(); });
       document.getElementById("btnNextLesson").addEventListener("click", () => { stopSpeech(); activeLessonIdx = Math.min(activeCourse.lessons.length - 1, activeLessonIdx + 1); activeSceneIdx = 0; renderSidebar(); renderLesson(); });
-
-      document.getElementById("btnToggleNotes").addEventListener("click", () => {
-        const p = document.getElementById("lmsNotesPane");
-        const l = document.getElementById("lmsLayout");
-        p.classList.toggle("hidden");
-        l.classList.toggle("no-right");
-      });
+      document.getElementById("btnToggleNotes").addEventListener("click", () => { document.getElementById("lmsNotesPane").classList.toggle("hidden"); document.getElementById("lmsLayout").classList.toggle("no-right"); });
 
       document.getElementById("btnSpeakToggle").addEventListener("click", () => {
-        if (!("speechSynthesis" in window)) { UI.showToast("Browser speech synthesis unavailable."); return; }
+        if (!("speechSynthesis" in window)) return;
         if (speaking) { stopSpeech(); return; }
         const text = document.getElementById("sceneTranscript").textContent;
         if (!text) return;
         const u = new SpeechSynthesisUtterance(text);
         u.rate = Number(document.getElementById("speakRate").value || 1);
-        u.onend = () => stopSpeech();
+        u.onend = stopSpeech;
         speaking = true;
-        document.getElementById("btnSpeakToggle").textContent = "⏹ Stop Audio";
+        document.getElementById("btnSpeakToggle").textContent = "Stop Audio";
         window.speechSynthesis.speak(u);
       });
 
       document.getElementById("btnMarkComplete").addEventListener("click", async () => {
         if (!activeCourse) return;
+        if (!API.getUser()) { API.openAuthModal("login"); return; }
         const lesson = activeCourse.lessons[activeLessonIdx];
-        if (!API.getUser()) {
-          UI.showToast("Sign in (or click Live Demo) to persist progress & earn +25 XP!");
-          API.openAuthModal("login");
-          return;
-        }
         const items = getCurrentItems(lesson);
         try {
-          const res = await API.apiFetch("/api/progress/lesson", {
+          await API.apiFetch("/api/progress/lesson", {
             method: "POST",
-            body: {
-              courseSlug: activeCourse.slug,
-              lessonId: lesson.id,
-              status: "completed",
-              scenesViewed: items.length,
-              totalScenes: items.length,
-              totalCourseLessons: activeCourse.lessons.length,
-              secondsSpent: lesson.minutes * 60,
-            },
+            body: { courseSlug: activeCourse.slug, lessonId: lesson.id, status: "completed", scenesViewed: items.length, totalScenes: items.length, totalCourseLessons: activeCourse.lessons.length, secondsSpent: lesson.minutes * 60 },
           });
           completedLessonIds.add(lesson.id);
           renderSidebar();
           renderLesson();
           await API.refreshUser();
-          UI.showToast("Lesson completed! " + (res.xpAwarded ? "+" + res.xpAwarded + " XP earned." : "Synced to D1."));
-        } catch (ex) {
-          UI.showToast(ex.message);
-        }
+          UI.showToast("Lesson marked complete.");
+        } catch (ex) { UI.showToast(ex.message); }
       });
 
       document.getElementById("noteForm").addEventListener("submit", async (e) => {
@@ -645,45 +539,30 @@
         if (!txt || !activeCourse) return;
         const lesson = activeCourse.lessons[activeLessonIdx];
         try {
-          const saved = await API.apiFetch("/api/notes", {
-            method: "POST",
-            body: { courseSlug: activeCourse.slug, lessonId: lesson.id, sceneIndex: activeSceneIdx, noteText: txt },
-          });
+          const saved = await API.apiFetch("/api/notes", { method: "POST", body: { courseSlug: activeCourse.slug, lessonId: lesson.id, sceneIndex: activeSceneIdx, noteText: txt } });
           courseNotes.unshift({ id: saved.id, lesson_id: lesson.id, scene_index: activeSceneIdx, note_text: txt });
           document.getElementById("noteInput").value = "";
           renderNotes();
-          UI.showToast("Note saved to Cloudflare D1!");
-        } catch (ex) {
-          UI.showToast(ex.message);
-        }
+          UI.showToast("Note saved.");
+        } catch (ex) { UI.showToast(ex.message); }
       });
 
       document.getElementById("btnClaimCourseCert").addEventListener("click", async () => {
         if (!activeCourse) return;
         if (!API.getUser()) { API.openAuthModal("login"); return; }
         try {
-          const res = await API.apiFetch("/api/certificates/issue", {
-            method: "POST",
-            body: { credentialType: "course", targetSlug: activeCourse.slug, credentialTitle: activeCourse.title },
-          });
-          UI.showToast("Cryptographic Certificate Issued: " + res.certificate.cert_id);
+          const res = await API.apiFetch("/api/certificates/issue", { method: "POST", body: { credentialType: "course", targetSlug: activeCourse.slug, credentialTitle: activeCourse.title } });
           location.href = "verify.html?id=" + encodeURIComponent(res.certificate.cert_id);
-        } catch (ex) {
-          UI.showToast(ex.message);
-        }
+        } catch (ex) { UI.showToast(ex.message); }
       });
 
       document.addEventListener("keydown", (e) => {
         if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-        if (e.key === "ArrowRight") {
-          const lesson = activeCourse?.lessons[activeLessonIdx];
-          if (lesson && activeSceneIdx < getCurrentItems(lesson).length - 1) { stopSpeech(); activeSceneIdx++; renderLesson(); }
-        } else if (e.key === "ArrowLeft" && activeSceneIdx > 0) {
-          stopSpeech(); activeSceneIdx--; renderLesson();
-        }
+        if (e.key === "ArrowRight") { const l = activeCourse?.lessons[activeLessonIdx]; if (l && activeSceneIdx < getCurrentItems(l).length - 1) { stopSpeech(); activeSceneIdx++; renderLesson(); } }
+        else if (e.key === "ArrowLeft" && activeSceneIdx > 0) { stopSpeech(); activeSceneIdx--; renderLesson(); }
       });
 
-      API.onAuthChange(() => { syncCourseProgressFromCloud(); });
+      API.onAuthChange(() => syncCourseProgressFromCloud());
       loadCourseIndex();
     })();
   </script>

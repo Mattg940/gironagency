@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /go/
-Disallow: /deliver/
 
 Sitemap: https://gironagency.com/sitemap.xml

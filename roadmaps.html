@@ -3,53 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Certification &amp; Career Roadmaps — DeskSide Academy (gironagency.com)</title>
-  <meta name="description" content="Step-by-step 2027 certification pathways for Anthropic Claude (CCAO-F, CCDV-F, CCAR-F, CCAR-P), AWS/Databricks/Snowflake/Fabric, CFO Excel + AI, AI Security, and Python 3.15 / GH-300 / MCPA." />
+  <title>Learning Paths &amp; Certification Roadmaps — DeskSide Academy</title>
+  <meta name="description" content="Structured career learning paths across Anthropic Claude AI architecture, institutional financial modeling, multi-cloud data engineering, and applied AI security." />
   <link rel="canonical" href="https://gironagency.com/roadmaps.html" />
   <link rel="icon" type="image/png" href="assets/deskside_academy_logo.png" />
-  <meta property="og:title" content="2027 Certification & Career Roadmaps — DeskSide Academy" />
-  <meta property="og:description" content="5 structured learning pathways mapping exact exam order, free diagnostics, and 97%-direct Udemy launch links." />
-  <meta property="og:image" content="https://gironagency.com/assets/deskside_academy_banner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="siteHeader"></div>
 
-  <section class="hero" style="padding:52px 0 46px;">
+  <!-- Editorial Hero -->
+  <section class="bg-grid-light" style="padding:52px 0 46px;border-bottom:1px solid var(--border);">
     <div class="container">
-      <span class="eyebrow">Guided Career Pathways · Foundations to Principal Architect</span>
-      <h1>2027 Certification &amp; Skill Progression <span class="accent-gold">Roadmaps</span>.</h1>
-      <p class="lead">
-        Stop taking random courses out of order. Follow a structured 4-stage track engineered for working architects, cloud/data engineers, software developers, and CFOs — complete with free baseline diagnostics at every milestone.
+      <span class="eyebrow">Career Learning Paths</span>
+      <h1 style="font-size:clamp(32px,3.8vw,46px);margin:10px 0 14px;max-width:20ch;">Structured Skill Progression from Foundations to Principal.</h1>
+      <p style="font-size:16px;color:var(--ink-700);max-width:58ch;margin:0 0 24px;">
+        Follow a clear 4-stage curriculum engineered for working AI architects, financial analysts, cloud engineers, and security teams — pairing interactive courses, hands-on labs, and certification practice exams.
       </p>
-      <div class="btn-row">
-        <a href="#anthropic" class="btn btn-brass btn-sm">Anthropic Claude</a>
-        <a href="#cloud-data" class="btn btn-outline-light btn-sm">Cloud &amp; Data</a>
-        <a href="#cfo-finance" class="btn btn-outline-light btn-sm">CFO Excel + AI</a>
-        <a href="#security" class="btn btn-outline-light btn-sm">AI Security</a>
-        <a href="#coding" class="btn btn-outline-light btn-sm">Coding &amp; Python 3.15</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="#anthropic" class="btn btn-primary btn-sm">Anthropic Claude</a>
+        <a href="#finance" class="btn btn-outline btn-sm">Finance &amp; Modeling</a>
+        <a href="#cloud-data" class="btn btn-outline btn-sm">Cloud &amp; Data</a>
+        <a href="#security-coding" class="btn btn-outline btn-sm">Coding &amp; Security</a>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="container" id="roadmapList"></div>
+  <!-- Structured Paths -->
+  <section class="section">
+    <div class="container" id="roadmapList" style="display:grid;gap:32px;"></div>
   </section>
 
-  <section class="section-alt">
+  <!-- Enterprise CTA -->
+  <section class="section bg-grid-dark">
     <div class="container">
-      <div class="optin-banner">
-        <div>
-          <span class="tag tag-dark">Zero Guesswork Study Sequencing</span>
-          <h2 style="color:#fff;margin:12px 0 8px;">Want a Custom Certification Roadmap for Your Engineering or Finance Team?</h2>
-          <p style="color:#CBD5E1;margin:0;font-size:15px;">We map 15-question baseline diagnostics directly to SCORM 1.2 corporate LMS tracks across English, Japanese, Spanish, and Portuguese.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;">
+        <div style="max-width:600px;">
+          <span class="eyebrow">DeskSide for Business</span>
+          <h2 style="font-size:clamp(26px,3vw,36px);margin:10px 0 10px;">Build a custom skill path for your engineering or finance team.</h2>
+          <p style="color:#CBD5E1;margin:0;font-size:15.5px;">Assign structured courses, track lab mastery and exam readiness by cohort, and export compliance audit reports from a single admin workspace.</p>
         </div>
-        <div class="btn-row" style="justify-content:flex-end;">
-          <a href="diagnostic.html" class="btn btn-brass">Take Free Baseline Diagnostic →</a>
-          <a href="enterprise.html" class="btn btn-outline-light">Enterprise Team Licensing</a>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="diagnostic.html" class="btn btn-primary">Take Baseline Exam</a>
+          <a href="enterprise.html" class="btn btn-ghost-dark">Explore Team Licensing</a>
         </div>
       </div>
     </div>
@@ -64,47 +63,37 @@
     (function () {
       const D = window.DESKSIDE_DATA;
       const UI = window.DESKSIDE_UI;
-      UI.renderShell("roadmaps");
+      UI.renderShell("learn");
 
       document.getElementById("roadmapList").innerHTML = D.roadmaps.map((rm, idx) => {
-        const stepsHtml = rm.steps.map(st => {
-          const isLive = st.status === "LIVE" || st.status === "VAULT LIVE";
-          const tagCls = st.status === "LIVE" ? "tag-live" : (st.status === "VAULT LIVE" ? "" : "tag-navy");
-          const isGo = st.url && st.url.startsWith("go/");
-          const isCatalog = st.url && st.url.includes("#full-catalog");
-          const mainCta = isLive
-            ? `<a class="btn btn-brass btn-xs" href="${st.url}"${isGo ? ' target="_blank" rel="noopener"' : ""} style="flex:1;">${st.status === "LIVE" ? "Enroll $9.99 Direct →" : "Open 285 Vault →"}</a>`
-            : (isCatalog
-              ? `<button type="button" class="btn btn-outline btn-xs" data-waitlist="${UI.esc(st.code + " — " + st.name)}" style="flex:1;">Reserve $9.99 Launch Alert</button>`
-              : `<a class="btn btn-navy btn-xs" href="${st.url}" style="flex:1;">Try Free Simulator →</a>`);
-          const subCta = st.freeUrl
-            ? `<a class="btn btn-emerald btn-xs" href="${st.freeUrl}" target="_blank" rel="noopener">Free Seat</a>`
-            : (st.diag ? `<a class="btn btn-outline btn-xs" href="diagnostic.html?track=${st.diag}">12-Q Quiz</a>` : "");
+        const stepsHtml = rm.steps.map((st) => {
+          const isExternal = st.courseUrl && st.courseUrl.startsWith("go/");
           return `
-            <div class="roadmap-step ${isLive ? "step-live" : ""}">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <span style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-500);">${UI.esc(st.level)}</span>
-                <span class="tag ${tagCls}">${UI.esc(st.status)}</span>
+            <div class="card card-hover" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-500);">${UI.esc(st.level)}</span>
+                <span class="badge badge-green">${UI.esc(st.status)}</span>
               </div>
-              <div class="mono" style="font-size:13px;font-weight:700;color:var(--brass-600);">${UI.esc(st.code)}</div>
-              <h3 style="font-size:17px;margin:0;color:var(--navy-900);">${UI.esc(st.name)}</h3>
-              <p style="font-size:13px;color:var(--ink-500);margin:0 0 8px;flex:1;">${UI.esc(st.meta)}</p>
-              <div class="btn-row">${mainCta}${subCta}</div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">${UI.esc(st.code)}</div>
+              <h3 style="font-family:var(--font-sans);font-size:15.5px;font-weight:700;margin:0 0 6px;line-height:1.35;">${UI.esc(st.name)}</h3>
+              <p style="font-size:13px;color:var(--ink-500);margin:0 0 16px;flex:1;">${UI.esc(st.meta)}</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a class="btn btn-dark btn-xs" href="${st.url}" style="flex:1;">Start Stage</a>
+                ${st.courseUrl ? `<a class="btn btn-outline btn-xs" href="${st.courseUrl}"${isExternal ? ' target="_blank" rel="noopener"' : ""}>${isExternal ? "Udemy" : "Explore"}</a>` : ""}
+              </div>
             </div>
           `;
         }).join("");
 
         return `
-          <article class="roadmap-card" id="${UI.esc(rm.id)}">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
-              <div>
-                <span class="tag ${idx === 0 ? "tag-live" : "tag-cyan"}">Track 0${idx + 1} · ${UI.esc(rm.tag)}</span>
-                <h2 style="margin:10px 0 6px;font-size:clamp(22px,2.6vw,30px);color:var(--navy-900);">${UI.esc(rm.title)}</h2>
-                <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:var(--brass-600);">Best For: ${UI.esc(rm.audience)}</p>
-                <p style="margin:0;font-size:15px;color:var(--ink-500);max-width:780px;">${UI.esc(rm.summary)}</p>
-              </div>
+          <article class="card" id="${UI.esc(rm.id)}" style="padding:28px;">
+            <div style="margin-bottom:20px;">
+              <span class="badge badge-blue">Path 0${idx + 1} · ${UI.esc(rm.tag)}</span>
+              <h2 style="font-size:clamp(22px,2.6vw,30px);margin:10px 0 6px;">${UI.esc(rm.title)}</h2>
+              <div style="font-size:13.5px;font-weight:600;color:var(--ink-900);margin-bottom:4px;">Designed for: ${UI.esc(rm.audience)}</div>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-500);max-width:68ch;">${UI.esc(rm.summary)}</p>
             </div>
-            <div class="roadmap-steps">${stepsHtml}</div>
+            <div class="grid-4">${stepsHtml}</div>
           </article>
         `;
       }).join("");

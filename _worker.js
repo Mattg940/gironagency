@@ -1,8 +1,5 @@
 /**
- * DeskSide Academy (gironagency.com) — Enterprise Full-Stack LMS Cloudflare Worker
- * Runtime: Cloudflare Pages Functions (_worker.js) + Cloudflare D1 (env.ACADEMY_DB)
- * Security: Web Crypto PBKDF2-SHA256 passwords, HttpOnly Secure session cookies,
- *           HMAC-SHA256 verifiable certificates, timingSafeEqual, strict SQL params.
+ * DeskSide Academy (gironagency.com) — Enterprise LMS API Worker
  */
 
 const SESSION_COOKIE = "dsa_session";
@@ -309,7 +306,7 @@ async function handleApi(request, env, ctx) {
   const method = request.method.toUpperCase();
 
   if (!env.ACADEMY_DB) {
-    return err("D1 database binding ACADEMY_DB is not configured on this deployment.", 500);
+    return err("Service temporarily unavailable.", 500);
   }
 
   // 1. Health & Platform Telemetry
@@ -324,8 +321,8 @@ async function handleApi(request, env, ctx) {
     ]);
     return json({
       ok: true,
-      platform: "DeskSide Academy Enterprise LMS",
-      database: "Cloudflare D1 (deskside-academy-db)",
+      platform: "DeskSide Academy",
+      status: "operational",
       latency_ms: Date.now() - t0,
       counts: {
         exam_tracks: tracks?.c || 0,
@@ -619,7 +616,7 @@ async function handleApi(request, env, ctx) {
 
   if (path === "/api/labs/submit" && method === "POST") {
     const user = await getSessionUser(request, env);
-    if (!user) return json({ ok: true, savedToCloud: false, message: "Sign in to sync lab submissions to Cloudflare D1." });
+    if (!user) return json({ ok: true, savedToCloud: false, message: "Sign in to save lab submissions to your profile." });
     const body = await readJsonBody(request);
     const labId = String(body.labId || "").slice(0, 120);
     const trackSlug = String(body.trackSlug || "general").slice(0, 80);
