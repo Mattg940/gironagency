@@ -12,3 +12,7 @@
 
 /go/*
   Cache-Control: no-cache, no-store, must-revalidate
+
+/deliver/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
