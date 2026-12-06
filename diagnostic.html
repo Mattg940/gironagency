@@ -133,13 +133,13 @@
         host.innerHTML = filtered.map((t) => {
           const scoreBadge = t.best_score != null
             ? '<span class="badge ' + (t.best_score >= t.pass_score ? "badge-green" : "badge-blue") + '">Best: ' + t.best_score + '%</span>'
-            : '<span class="badge">' + t.question_count + ' Questions</span>';
+            : '<span class="badge">' + t.question_count + ' Qs</span>';
           const dueBadge = t.due_reviews > 0 ? '<span class="badge badge-amber">' + t.due_reviews + ' Due</span>' : "";
           return (
             '<div class="card card-hover" style="padding:20px;">' +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '    <span class="eyebrow" style="color:var(--ink-700);">' + esc(t.vendor + " · " + t.exam_code) + '</span>' +
-            '    <div style="display:flex;gap:5px;">' + scoreBadge + dueBadge + '</div>' +
+            '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+            '    <span class="eyebrow" style="color:var(--ink-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(t.vendor + " · " + t.exam_code) + '</span>' +
+            '    <div style="display:flex;gap:5px;flex-shrink:0;">' + scoreBadge + dueBadge + '</div>' +
             '  </div>' +
             '  <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:700;margin:0 0 8px;line-height:1.35;">' + esc(t.title) + '</h3>' +
             '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:16px;">Passing Score: ' + t.pass_score + '% · ' + t.time_limit_min + ' min</div>' +

@@ -364,14 +364,27 @@
         const hoverSet = new Set((ch && ch.sheet === sheet.name ? ch.hover_cells : []).map((x) => x.toUpperCase()));
         const targetRef = ch && ch.sheet === sheet.name ? ch.cell.toUpperCase() : null;
 
-        let html = '<table class="xl-table"><colgroup><col style="width:38px;" />';
-        for (let c = 1; c <= sheet.cols; c++) html += '<col style="width:' + (c === 1 ? 92 : c === 2 ? 236 : 96) + 'px;" />';
+        const colW = (c) => (c === 1 ? 86 : c === 2 ? 228 : 88);
+        let totalW = 38;
+        for (let c = 1; c <= sheet.cols; c++) totalW += colW(c);
+        let html = '<table class="xl-table" style="width:' + totalW + 'px;"><colgroup><col style="width:38px;" />';
+        for (let c = 1; c <= sheet.cols; c++) html += '<col style="width:' + colW(c) + 'px;" />';
         html += '</colgroup><thead><tr><th class="xl-corner"></th>';
         for (let c = 1; c <= sheet.cols; c++) html += "<th>" + XL.indexToCol(c) + "</th>";
         html += "</tr></thead><tbody>";
 
         for (let r = 1; r <= sheet.rows; r++) {
           html += '<tr><td class="xl-row-hdr">' + r + "</td>";
+          const c1 = sheet.cells["A" + r];
+          let restEmpty = true;
+          for (let c = 2; c <= sheet.cols; c++) { if (sheet.cells[XL.indexToCol(c) + r]) { restEmpty = false; break; } }
+          if (c1 && restEmpty && String(c1.raw ?? "").length > 18 && !c1.f) {
+            const cls = [];
+            if (c1.role) cls.push("xl-r-" + c1.role);
+            if ("A" + r === selectedCell) cls.push("xl-active");
+            html += '<td colspan="' + sheet.cols + '" class="' + cls.join(" ") + '" data-ref="A' + r + '" title="' + esc(String(c1.raw)) + '">' + esc(String(c1.raw)) + "</td></tr>";
+            continue;
+          }
           for (let c = 1; c <= sheet.cols; c++) {
             const ref = XL.indexToCol(c) + r, cell = sheet.cells[ref];
             const val = cell ? engine.getComputedValue(sheet.name, ref) : "";
