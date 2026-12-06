@@ -167,7 +167,7 @@
         '    </div>' +
         '    <div class="footer-bottom">' +
         '      <span>© 2026–2027 Giron Agency / DeskSide Academy. Independent exam preparation — not affiliated with or endorsed by Anthropic, AWS, Microsoft, Databricks, Snowflake, Google, NVIDIA, Oracle, or CompTIA.</span>' +
-        '      <span>gironagency.com · Hosted on GitHub Pages</span>' +
+        '      <span>gironagency.com · Powered by Cloudflare Pages</span>' +
         '    </div>' +
         '  </div>' +
         '</footer>';

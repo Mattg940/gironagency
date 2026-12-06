@@ -4,7 +4,7 @@
 [![Udemy Instructor](https://img.shields.io/badge/Udemy-Matthew_D._Giron,_MBA-0EA5E9?style=for-the-badge&logo=udemy&logoColor=white)](https://www.udemy.com/user/matt-giron-2/)
 [![Free Simulator](https://img.shields.io/badge/12--Track_Simulator-144_Free_Qs-10B981?style=for-the-badge)](https://gironagency.com/diagnostic.html)
 
-Official static web hub for **DeskSide Academy** (*Giron Agency*), founded by **Matthew D. Giron, MBA** — built for **GitHub Pages** (`CNAME` → `gironagency.com`) and **Cloudflare Pages** (`wrangler.jsonc`) with zero server cost (`$0/mo`).
+Official static web hub for **DeskSide Academy** (*Giron Agency*), founded by **Matthew D. Giron, MBA** — deployed on **Cloudflare Pages** (`gironagency.com` / `gironagency.pages.dev`) with zero server cost (`$0/mo`).
 
 ## What's Included
 
