@@ -1,6 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gironagency",
-  "compatibility_date": "2026-12-05",
-  "pages_build_output_dir": "."
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "ACADEMY_DB",
+      "database_name": "deskside-academy-db",
+      "database_id": "cb33f69f-81b8-47e4-95b3-6cedddac80ed"
+    },
+    {
+      "binding": "DB",
+      "database_name": "gironagency-leads",
+      "database_id": "2d49a41c-5c9c-4c89-8c64-a5023d4811fb"
+    }
+  ]
 }

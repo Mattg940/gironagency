@@ -1,32 +1,33 @@
-# DeskSide Academy — `gironagency.com`
+# DeskSide Academy (`gironagency.com`) — Enterprise Full-Stack LMS
 
-[![Live Site](https://img.shields.io/badge/Live_Hub-gironagency.com-B6873A?style=for-the-badge)](https://gironagency.com/)
-[![Udemy Instructor](https://img.shields.io/badge/Udemy-Matthew_D._Giron,_MBA-0EA5E9?style=for-the-badge&logo=udemy&logoColor=white)](https://www.udemy.com/user/matt-giron-2/)
-[![Free Simulator](https://img.shields.io/badge/12--Track_Simulator-144_Free_Qs-10B981?style=for-the-badge)](https://gironagency.com/diagnostic.html)
+Full-stack interactive enterprise AI, Coding, and Wall Street Financial Modeling teaching platform deployed on **Cloudflare Pages + Cloudflare Workers (`_worker.js`) + Cloudflare D1 (`deskside-academy-db`)**.
 
-Official static web hub for **DeskSide Academy** (*Giron Agency*), founded by **Matthew D. Giron, MBA** — deployed on **Cloudflare Pages** (`gironagency.com` / `gironagency.pages.dev`) with zero server cost (`$0/mo`).
+## Live Platform Architecture
+- **Cloudflare Pages Project:** `gironagency` (`https://gironagency.com`, `https://www.gironagency.com`)
+- **Cloudflare D1 Database:** `deskside-academy-db` (`cb33f69f-81b8-47e4-95b3-6cedddac80ed`, bound as `ACADEMY_DB`)
+  - Legacy `gironagency-leads` (`2d49a41c-5c9c-4c89-8c64-a5023d4811fb`, bound as `DB`) is preserved untouched.
+- **Cloudflare Pages Worker:** `_worker.js` + `_routes.json` (`/api/*`) handling:
+  - Web Crypto `PBKDF2-SHA256` auth + `HttpOnly; Secure; SameSite=Lax` sessions (`/api/auth/*`)
+  - Cross-device course enrollments, lesson progress, XP, streaks & scene notes (`/api/enrollments`, `/api/progress/*`, `/api/notes`)
+  - Auto-graded coding lab & Excel spreadsheet formula submissions (`/api/labs/*`, `/api/workbooks/*`)
+  - Server-side graded Certification Exam Engine + SM-2 Spaced Repetition across 26 tracks / 4,680 D1 questions (`/api/exams/*`)
+  - Cryptographically signed HMAC-SHA256 verifiable certificates (`/api/certificates/*`)
+  - Enterprise B2B Team & Cohort Admin + Compliance Audit CSV export (`/api/org/*`)
 
-## What's Included
+## Interactive Workbenches
+- `/learn.html` — 8 Flagship Interactive Courses (`495` real authored multi-scene lessons & guided Excel coaching)
+- `/labs.html` — `93` Auto-Graded Coding Labs (`Pyodide` Python 3 Wasm, `SQL.js` SQLite3, Claude Architect JS) + Jupyter-Style Multi-Cell Python Notebook
+- `/models.html` — Live Excel Formula DAG Engine (`24` real `.xlsx` workbooks / `5,411` live formulas) + 5 Apache ECharts Quant/FinOps Simulators + 5 Mermaid.js Blueprints
+- `/diagnostic.html` — 26-Track Proctored Certification Exam Center (`4,680` verified questions in D1)
+- `/dashboard.html` — Authenticated Learner Command Dashboard & ECharts Skill Radar
+- `/verify.html` — Public HMAC-SHA256 Cryptographic Certificate Verification & Printable Diploma
+- `/admin.html` — Enterprise B2B Team & Cohort Admin Console + Compliance Audit CSV Export
+- `/opensource.html` — 48 Verified Open-Source GitHub Repositories (`3.02M+` stars)
 
-- **97%-Direct Udemy Coupon Command Center (`index.html` + `/go/<slug>/`)** — Auto-expiring smart short links (`gironagency.com/go/ccar-f/`, `/go/ccao-f/`, `/go/ccdv-f/`, `/go/ccar-p/`) that route to the active `$9.99` or capped `100`-seat free coupon and automatically fall back to evergreen direct referral links after expiration.
-- **Interactive 12-Track Exam Simulator (`diagnostic.html`)** — 144 original scenario questions sampled from audited Udemy CSVs with Timed Exam Mode, Instant Review Mode, flag-for-review pills, domain mastery bar charts, and shareable score cards.
-- **2027 Certification & Career Roadmaps (`roadmaps.html`)** — 5 structured tracks (Anthropic Claude, Multi-Cloud & Data Engineering, CFO Excel + AI, AI Security & Governance, Modern Coding & Python 3.15).
-- **Free SEO Study Guides & 10 Printable 2-Page PDF Cram Sheets (`guides.html` + `downloads/`)** — Real Letter-size PDF reference guides, on-page Anthropic domain blueprint tables, 2026–2027 replaced exam-code radar, and published *DeskSide Guides* books.
-- **285-Workbook Commercial CFO & AI Vault (`vault.html`)** — Searchable explorer across all 285 Microsoft Excel COM-audited `.xlsx` workbooks (`112,507` formulas, `0` errors).
-- **Enterprise B2B & SCORM 1.2 LMS Portal (`enterprise.html`)** — Live team ROI calculator vs. CFI & Maven Teams, zero-CDN SCORM 1.2 specs, and print-to-PDF procurement one-pager.
-- **Global 4-Language Directory (`EN · 日本語 · Español · Português`)** — 130 unified courses with visual cover grid & compact table toggle.
-
-## Updating Monthly Coupons or New Launch Waves (1 Command)
-
-1. Update `research/LIVE_COUPONS_LEDGER.json` (or `research/UDEMY_LAUNCH_QUEUE.json`) in the main Udemy workspace.
-2. Regenerate `data.js`, `/go/` redirects, `sitemap.xml`, covers, and PDFs:
-   ```powershell
-   py pipeline/enterprise_revenue/build_deskside_site.py
-   ```
-3. Commit and push `site/` to your GitHub Pages repository.
-
-## Connecting Email Waitlists & Gumroad/Stripe Checkout
-
-Edit `config.js` (no HTML edits needed):
-- Set `waitlistEndpoint` to your Formspree, Kit (ConvertKit), Beehiiv, or Cloudflare Worker URL.
-- Set `checkoutUrls.singleVault`, `masterVault`, and `teamVault` to your live Stripe or Gumroad checkout links.
+## Rebuild & Sync Commands
+```powershell
+py pipeline/enterprise_revenue/build_deskside_site.py
+py pipeline/enterprise_revenue/build_platform_content.py
+node pipeline/enterprise_revenue/seed_d1_exams.mjs cb33f69f-81b8-47e4-95b3-6cedddac80ed
+node pipeline/enterprise_revenue/deploy_cloudflare_pages.mjs --project gironagency --upload-only
+```
