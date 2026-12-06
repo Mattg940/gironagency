@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Wall Street Financial Models, Graphs &amp; Architecture Workbench — DeskSide Academy</title>
+  <meta name="description" content="Free live in-browser Wall Street DCF valuation & sensitivity heatmap, LBO returns model, Black-Scholes options & Greeks, 1,000-trial Monte Carlo simulator, LLM FinOps prompt caching cost curves, and Mermaid.js enterprise architecture diagrams — powered by Apache ECharts & Mermaid." />
+  <link rel="canonical" href="https://gironagency.com/models.html" />
+  <link rel="icon" type="image/png" href="assets/deskside_academy_logo.png" />
+  <meta property="og:title" content="Interactive Wall Street Financial Models & AI Architecture Graphs — DeskSide Academy" />
+  <meta property="og:description" content="Run live DCF, LBO, Black-Scholes, 1,000-trial Monte Carlo & LLM FinOps models right in your browser with Apache ECharts + export to Excel CSV." />
+  <meta property="og:image" content="https://gironagency.com/assets/covers/EXCEL_AI_SKU1_flagship_cover_udemy_750x422.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    .slider-row { margin-bottom: 14px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink-700); margin-bottom: 4px; }
+    .slider-label strong { font-family: var(--font-mono); color: var(--brand-600); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .mermaid-stage { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; overflow-x: auto; text-align: center; min-height: 280px; }
+  </style>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="hero" style="padding:44px 0 38px;">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow-code">Open-Source Quantitative Engine · Apache ECharts · Mermaid.js · FAST Modeling</span>
+          <h1 style="font-size:clamp(30px,3.8vw,46px);margin-bottom:12px;">Interactive <span class="accent-brand">Financial Models</span> &amp; Architecture Graphs.</h1>
+          <p class="lead" style="margin-bottom:0;max-width:740px;">
+            Adjust assumptions in real time, run 1,000-trial Monte Carlo simulations, calculate Black-Scholes Greeks, optimize Claude LLM FinOps caching, export DCF schedules to Excel CSV, and explore live system blueprints.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="vault.html" class="btn btn-primary btn-sm">Download All 285 .xlsx Models ($297) →</a>
+          <a href="labs.html#py-quant-1" class="btn btn-outline btn-sm">Code These in Python →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:36px 0 68px;">
+    <div class="container">
+      <div class="pill-group" id="modelTabs" style="margin-bottom:24px;">
+        <button class="choice-pill active" data-tab="dcf" type="button">01 · DCF Valuation &amp; Heatmap</button>
+        <button class="choice-pill" data-tab="lbo" type="button">02 · LBO Returns &amp; Debt Paydown</button>
+        <button class="choice-pill" data-tab="bs" type="button">03 · Black-Scholes &amp; Greeks</button>
+        <button class="choice-pill" data-tab="mc" type="button">04 · 1,000-Trial Monte Carlo</button>
+        <button class="choice-pill" data-tab="finops" type="button">05 · LLM FinOps &amp; Caching</button>
+        <button class="choice-pill" data-tab="diagrams" type="button">06 · Architecture Diagrams (Mermaid)</button>
+      </div>
+
+      <!-- ===== TAB 1: DCF VALUATION & SENSITIVITY HEATMAP ===== -->
+      <div id="tab-dcf" class="tab-panel active">
+        <div class="metric-strip-4">
+          <div class="metric-tile"><div class="m-lbl">Enterprise Value</div><div class="m-val" id="dcfEv">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">Implied Equity Value</div><div class="m-val" id="dcfEq">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">Implied Share Price</div><div class="m-val" id="dcfPrice" style="color:var(--brand-600);">$0.00</div></div>
+          <div class="metric-tile"><div class="m-lbl">Terminal Value % of EV</div><div class="m-val" id="dcfTvPct">0%</div></div>
+        </div>
+        <div class="workbench-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">DCF Operating Assumptions</h3>
+            <div class="slider-row"><div class="slider-label"><span>Base Revenue ($M)</span><strong id="vDcfRev">$250M</strong></div><input id="dcfRev" type="range" min="20" max="2000" step="10" value="250" /></div>
+            <div class="slider-row"><div class="slider-label"><span>5-Yr Revenue CAGR</span><strong id="vDcfCagr">16%</strong></div><input id="dcfCagr" type="range" min="2" max="45" step="1" value="16" /></div>
+            <div class="slider-row"><div class="slider-label"><span>EBITDA Margin</span><strong id="vDcfEbitda">28%</strong></div><input id="dcfEbitda" type="range" min="8" max="60" step="1" value="28" /></div>
+            <div class="slider-row"><div class="slider-label"><span>CapEx + NWC (% of Rev)</span><strong id="vDcfCapex">6%</strong></div><input id="dcfCapex" type="range" min="1" max="20" step="0.5" value="6" /></div>
+            <div class="slider-row"><div class="slider-label"><span>WACC (Discount Rate)</span><strong id="vDcfWacc">9.5%</strong></div><input id="dcfWacc" type="range" min="6" max="16" step="0.5" value="9.5" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Terminal Growth (g)</span><strong id="vDcfG">3.0%</strong></div><input id="dcfG" type="range" min="1" max="5" step="0.25" value="3.0" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Net Debt ($M)</span><strong id="vDcfDebt">$80M</strong></div><input id="dcfDebt" type="range" min="-200" max="800" step="10" value="80" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Diluted Shares (M)</span><strong id="vDcfShares">50M</strong></div><input id="dcfShares" type="range" min="10" max="250" step="5" value="50" /></div>
+            <button id="exportDcfBtn" class="btn btn-navy btn-sm" type="button" style="width:100%;margin-top:6px;">Export 5-Yr Schedule to Excel (.csv) ↓</button>
+          </div>
+          <div style="display:grid;gap:18px;">
+            <div id="dcfChart" class="chart-box"></div>
+            <div class="card" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <h3 style="margin:0;font-size:18px;">Implied Share Price Sensitivity Matrix (WACC × Terminal Growth)</h3>
+                <span class="tag tag-brand">25 Live Valuation Cells</span>
+              </div>
+              <div class="table-wrap" style="box-shadow:none;"><table id="dcfMatrix"></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 2: LBO RETURNS & DEBT PAYDOWN ===== -->
+      <div id="tab-lbo" class="tab-panel">
+        <div class="metric-strip-4">
+          <div class="metric-tile"><div class="m-lbl">Sponsor IRR</div><div class="m-val" id="lboIrr" style="color:var(--emerald-600);">0%</div></div>
+          <div class="metric-tile"><div class="m-lbl">Equity MOIC</div><div class="m-val" id="lboMoic" style="color:var(--brand-600);">0.0x</div></div>
+          <div class="metric-tile"><div class="m-lbl">Sponsor Check (Yr 0)</div><div class="m-val" id="lboEqIn">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">Exit Equity Proceeds</div><div class="m-val" id="lboEqOut">$0M</div></div>
+        </div>
+        <div class="workbench-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">LBO Transaction Structure</h3>
+            <div class="slider-row"><div class="slider-label"><span>Entry LTM EBITDA ($M)</span><strong id="vLboEbitda">$100M</strong></div><input id="lboEbitda" type="range" min="20" max="500" step="10" value="100" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Entry EV / EBITDA</span><strong id="vLboEntry">10.0x</strong></div><input id="lboEntry" type="range" min="6" max="16" step="0.5" value="10" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Exit EV / EBITDA</span><strong id="vLboExit">11.0x</strong></div><input id="lboExit" type="range" min="6" max="18" step="0.5" value="11" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Initial Debt / EBITDA</span><strong id="vLboLev">5.5x</strong></div><input id="lboLev" type="range" min="2" max="7.5" step="0.5" value="5.5" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Annual EBITDA Growth</span><strong id="vLboGrow">10%</strong></div><input id="lboGrow" type="range" min="0" max="25" step="1" value="10" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Debt Interest Rate</span><strong id="vLboRate">7.5%</strong></div><input id="lboRate" type="range" min="4" max="13" step="0.5" value="7.5" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Hold Period (Years)</span><strong id="vLboYrs">5 yrs</strong></div><input id="lboYrs" type="range" min="3" max="7" step="1" value="5" /></div>
+          </div>
+          <div style="display:grid;gap:18px;">
+            <div id="lboChart" class="chart-box" style="height:400px;"></div>
+            <div class="card" style="padding:18px 20px;">
+              <p id="lboSummary" style="margin:0;font-size:14px;color:var(--ink-700);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 3: BLACK-SCHOLES OPTION PRICING & GREEKS ===== -->
+      <div id="tab-bs" class="tab-panel">
+        <div class="metric-strip-4">
+          <div class="metric-tile"><div class="m-lbl">Call Price</div><div class="m-val" id="bsCall" style="color:var(--emerald-600);">$0.00</div></div>
+          <div class="metric-tile"><div class="m-lbl">Put Price</div><div class="m-val" id="bsPut" style="color:var(--crimson-500);">$0.00</div></div>
+          <div class="metric-tile"><div class="m-lbl">Call Delta (Δ)</div><div class="m-val" id="bsDelta">0.000</div></div>
+          <div class="metric-tile"><div class="m-lbl">Vega (ν) / 1% Vol</div><div class="m-val" id="bsVega">$0.00</div></div>
+        </div>
+        <div class="workbench-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">Black-Scholes-Merton Inputs</h3>
+            <div class="slider-row"><div class="slider-label"><span>Spot Price (S)</span><strong id="vBsS">$100</strong></div><input id="bsS" type="range" min="40" max="200" step="1" value="100" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Strike Price (K)</span><strong id="vBsK">$100</strong></div><input id="bsK" type="range" min="40" max="200" step="1" value="100" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Time to Expiry (T)</span><strong id="vBsT">1.00 yr</strong></div><input id="bsT" type="range" min="0.08" max="3" step="0.04" value="1.00" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Volatility (σ)</span><strong id="vBsVol">28%</strong></div><input id="bsVol" type="range" min="8" max="90" step="1" value="28" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Risk-Free Rate (r)</span><strong id="vBsR">4.5%</strong></div><input id="bsR" type="range" min="0" max="10" step="0.25" value="4.5" /></div>
+            <div class="table-wrap" style="margin-top:14px;box-shadow:none;">
+              <table>
+                <thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead>
+                <tbody id="bsGreeksBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="bsChart" class="chart-box" style="height:440px;"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 4: 1,000-TRIAL MONTE CARLO SIMULATOR ===== -->
+      <div id="tab-mc" class="tab-panel">
+        <div class="metric-strip-4">
+          <div class="metric-tile"><div class="m-lbl">P10 Bear Case EV</div><div class="m-val" id="mcP10" style="color:var(--crimson-500);">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">P50 Median EV</div><div class="m-val" id="mcP50" style="color:var(--brand-600);">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">P90 Bull Case EV</div><div class="m-val" id="mcP90" style="color:var(--emerald-600);">$0M</div></div>
+          <div class="metric-tile"><div class="m-lbl">Simulated Std Dev</div><div class="m-val" id="mcStd">$0M</div></div>
+        </div>
+        <div class="workbench-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">Stochastic Parameters (1,000 Trials)</h3>
+            <div class="slider-row"><div class="slider-label"><span>Base Revenue ($M)</span><strong id="vMcRev">$200M</strong></div><input id="mcRev" type="range" min="50" max="1000" step="25" value="200" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Mean Annual Growth</span><strong id="vMcMean">15%</strong></div><input id="mcMean" type="range" min="2" max="35" step="1" value="15" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Growth Volatility (σ)</span><strong id="vMcVol">8%</strong></div><input id="mcVol" type="range" min="1" max="20" step="1" value="8" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Exit EV / Revenue Multiple</span><strong id="vMcMult">4.5x</strong></div><input id="mcMult" type="range" min="1.5" max="12" step="0.5" value="4.5" /></div>
+            <button id="rerunMcBtn" class="btn btn-primary btn-sm" type="button" style="width:100%;margin-top:8px;">🎲 Re-Run 1,000 Stochastic Trials</button>
+            <p style="font-size:12.5px;color:var(--ink-500);margin:12px 0 0;">Uses Box-Muller Gaussian sampling across 5-year compounding paths in real time — mirrors Course 48's Python in Excel <code>=PY()</code> Monte Carlo lab.</p>
+          </div>
+          <div id="mcChart" class="chart-box" style="height:410px;"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 5: LLM FINOPS & PROMPT CACHING ECONOMICS ===== -->
+      <div id="tab-finops" class="tab-panel">
+        <div class="metric-strip-4">
+          <div class="metric-tile"><div class="m-lbl">Unoptimized Monthly</div><div class="m-val" id="finRaw" style="color:var(--crimson-500);">$0</div></div>
+          <div class="metric-tile"><div class="m-lbl">With Prompt Caching</div><div class="m-val" id="finCache" style="color:var(--brand-600);">$0</div></div>
+          <div class="metric-tile"><div class="m-lbl">Caching + Batches (-50%)</div><div class="m-val" id="finBatch" style="color:var(--emerald-600);">$0</div></div>
+          <div class="metric-tile"><div class="m-lbl">Annual Savings Potential</div><div class="m-val" id="finSave">$0/yr</div></div>
+        </div>
+        <div class="workbench-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:20px;">Production LLM Workload Profile</h3>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Claude Model Pricing Tier</label>
+            <select id="finModel" style="width:100%;margin-bottom:14px;">
+              <option value="haiku">Claude Haiku ($0.80 in / $4.00 out per 1M)</option>
+              <option value="sonnet" selected>Claude Sonnet ($3.00 in / $15.00 out per 1M)</option>
+              <option value="opus">Claude Opus ($15.00 in / $75.00 out per 1M)</option>
+            </select>
+            <div class="slider-row"><div class="slider-label"><span>Daily Requests</span><strong id="vFinReq">25,000/day</strong></div><input id="finReq" type="range" min="1000" max="200000" step="1000" value="25000" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Static Prefix (System + Tools + Docs)</span><strong id="vFinStat">12,000 tok</strong></div><input id="finStat" type="range" min="1000" max="60000" step="1000" value="12000" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Dynamic Turn Input</span><strong id="vFinDyn">800 tok</strong></div><input id="finDyn" type="range" min="100" max="8000" step="100" value="800" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Output Tokens / Req</span><strong id="vFinOut">600 tok</strong></div><input id="finOut" type="range" min="100" max="4000" step="100" value="600" /></div>
+            <div class="slider-row"><div class="slider-label"><span>Cache Read Hit Rate</span><strong id="vFinHit">88%</strong></div><input id="finHit" type="range" min="20" max="98" step="2" value="88" /></div>
+            <a href="go/ccar-f/" target="_blank" rel="noopener" class="btn btn-brand btn-sm" style="width:100%;margin-top:6px;">Master CCAR-F FinOps Domain ($9.99) →</a>
+          </div>
+          <div id="finChart" class="chart-box" style="height:430px;"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 6: INTERACTIVE ARCHITECTURE DIAGRAMS (MERMAID.JS) ===== -->
+      <div id="tab-diagrams" class="tab-panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div class="pill-group" id="diagPills" style="margin-bottom:0;">
+              <button class="choice-pill active" data-d="agent" type="button">Claude Bounded Agent Loop</button>
+              <button class="choice-pill" data-d="mcp" type="button">Enterprise Streamable HTTP MCP</button>
+              <button class="choice-pill" data-d="bedrock" type="button">AWS Bedrock RAG + Guardrails</button>
+              <button class="choice-pill" data-d="lakehouse" type="button">Databricks / Fabric Medallion</button>
+              <button class="choice-pill" data-d="excel" type="button">CFO Excel + Copilot + =PY()</button>
+            </div>
+            <button id="copyMermaidBtn" class="btn btn-outline btn-xs" type="button">📋 Copy Mermaid Code</button>
+          </div>
+          <div id="mermaidStage" class="mermaid-stage"></div>
+          <p id="diagNote" style="margin:14px 0 0;font-size:13.5px;color:var(--ink-500);"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const UI = window.DESKSIDE_UI;
+      UI.renderShell("models");
+
+      const charts = {};
+      function getChart(id) {
+        if (!charts[id]) charts[id] = echarts.init(document.getElementById(id));
+        return charts[id];
+      }
+
+      /* ---------- Tab Switching ---------- */
+      let activeTab = "dcf";
+      function switchTab(t) {
+        activeTab = t;
+        document.querySelectorAll("#modelTabs .choice-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === t));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + t));
+        setTimeout(() => {
+          if (t === "dcf") calcDcf();
+          if (t === "lbo") calcLbo();
+          if (t === "bs") calcBs();
+          if (t === "mc") calcMc();
+          if (t === "finops") calcFinOps();
+          if (t === "diagrams") renderDiagram(curDiagram);
+          Object.values(charts).forEach(c => c && c.resize());
+        }, 30);
+      }
+      document.getElementById("modelTabs").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-tab]");
+        if (b) switchTab(b.getAttribute("data-tab"));
+      });
+      window.addEventListener("resize", () => Object.values(charts).forEach(c => c && c.resize()));
+
+      /* ---------- 1. DCF Valuation + Sensitivity Matrix + CSV Export ---------- */
+      let lastDcfRows = [];
+      function runDcfCore(rev0, cagr, ebitdaM, capexP, wacc, g, debt, shares) {
+        const tax = 0.25, daP = 0.04;
+        const rows = [];
+        let pvSum = 0;
+        let rev = rev0;
+        for (let y = 1; y <= 5; y++) {
+          rev = rev * (1 + cagr);
+          const ebitda = rev * ebitdaM;
+          const ebit = ebitda - rev * daP;
+          const nopat = ebit * (1 - tax);
+          const fcf = nopat + rev * daP - rev * capexP;
+          const pv = fcf / Math.pow(1 + wacc, y);
+          pvSum += pv;
+          rows.push({ y, rev, ebitda, fcf, pv });
+        }
+        const tv = rows[4].fcf * (1 + g) / Math.max(0.005, wacc - g);
+        const pvTv = tv / Math.pow(1 + wacc, 5);
+        const ev = pvSum + pvTv;
+        const eq = ev - debt;
+        const price = eq / shares;
+        return { rows, ev, eq, price, pvTv, tvPct: (pvTv / ev) * 100 };
+      }
+
+      function calcDcf() {
+        const rev0 = +document.getElementById("dcfRev").value;
+        const cagr = +document.getElementById("dcfCagr").value / 100;
+        const ebitdaM = +document.getElementById("dcfEbitda").value / 100;
+        const capexP = +document.getElementById("dcfCapex").value / 100;
+        const wacc = +document.getElementById("dcfWacc").value / 100;
+        const g = Math.min(wacc - 0.01, +document.getElementById("dcfG").value / 100);
+        const debt = +document.getElementById("dcfDebt").value;
+        const shares = +document.getElementById("dcfShares").value;
+
+        document.getElementById("vDcfRev").textContent = "$" + rev0 + "M";
+        document.getElementById("vDcfCagr").textContent = Math.round(cagr * 100) + "%";
+        document.getElementById("vDcfEbitda").textContent = Math.round(ebitdaM * 100) + "%";
+        document.getElementById("vDcfCapex").textContent = (capexP * 100).toFixed(1) + "%";
+        document.getElementById("vDcfWacc").textContent = (wacc * 100).toFixed(1) + "%";
+        document.getElementById("vDcfG").textContent = (g * 100).toFixed(2) + "%";
+        document.getElementById("vDcfDebt").textContent = "$" + debt + "M";
+        document.getElementById("vDcfShares").textContent = shares + "M";
+
+        const r = runDcfCore(rev0, cagr, ebitdaM, capexP, wacc, g, debt, shares);
+        lastDcfRows = r.rows;
+        document.getElementById("dcfEv").textContent = "$" + Math.round(r.ev).toLocaleString() + "M";
+        document.getElementById("dcfEq").textContent = "$" + Math.round(r.eq).toLocaleString() + "M";
+        document.getElementById("dcfPrice").textContent = "$" + r.price.toFixed(2);
+        document.getElementById("dcfTvPct").textContent = r.tvPct.toFixed(1) + "%";
+
+        getChart("dcfChart").setOption({
+          title: { text: "5-Year Operating & Unlevered FCF Trajectory ($M)", left: 8, textStyle: { fontSize: 15, fontWeight: 700, color: "#0F172A" } },
+          tooltip: { trigger: "axis" },
+          legend: { bottom: 0 },
+          grid: { left: 55, right: 20, top: 48, bottom: 42 },
+          xAxis: { type: "category", data: r.rows.map(x => "Year " + x.y) },
+          yAxis: { type: "value", name: "$M" },
+          series: [
+            { name: "Revenue", type: "bar", data: r.rows.map(x => +x.rev.toFixed(1)), itemStyle: { color: "#CBD5E1", borderRadius: [4,4,0,0] } },
+            { name: "EBITDA", type: "bar", data: r.rows.map(x => +x.ebitda.toFixed(1)), itemStyle: { color: "#2563EB", borderRadius: [4,4,0,0] } },
+            { name: "Unlevered FCF", type: "line", smooth: true, symbolSize: 8, data: r.rows.map(x => +x.fcf.toFixed(1)), itemStyle: { color: "#E11D48" }, lineStyle: { width: 3 } },
+            { name: "PV of FCF", type: "line", smooth: true, symbolSize: 7, data: r.rows.map(x => +x.pv.toFixed(1)), itemStyle: { color: "#059669" }, lineStyle: { width: 2.5, type: "dashed" } },
+          ],
+        });
+
+        // 5x5 Sensitivity Matrix
+        const wSteps = [-0.01, -0.005, 0, 0.005, 0.01].map(d => Math.max(0.05, wacc + d));
+        const gSteps = [-0.01, -0.005, 0, 0.005, 0.01].map(d => Math.max(0.005, g + d));
+        let html = "<thead><tr><th>WACC \\ g</th>" + gSteps.map(gv => `<th>${(gv*100).toFixed(2)}%</th>`).join("") + "</tr></thead><tbody>";
+        wSteps.forEach((wv, wi) => {
+          html += `<tr><td><strong>${(wv*100).toFixed(1)}%</strong></td>`;
+          gSteps.forEach((gv, gi) => {
+            const p = runDcfCore(rev0, cagr, ebitdaM, capexP, wv, Math.min(wv - 0.005, gv), debt, shares).price;
+            const diff = (p - r.price) / Math.max(1, Math.abs(r.price));
+            const bg = wi === 2 && gi === 2 ? "#0F172A" : (diff > 0.08 ? "#DCFCE7" : (diff > 0 ? "#ECFDF5" : (diff < -0.08 ? "#FFE4E6" : "#FFF1F2")));
+            const fg = wi === 2 && gi === 2 ? "#FFFFFF" : "#0F172A";
+            html += `<td class="heatmap-cell" style="background:${bg};color:${fg};">$${p.toFixed(2)}</td>`;
+          });
+          html += "</tr>";
+        });
+        document.getElementById("dcfMatrix").innerHTML = html + "</tbody>";
+      }
+      ["dcfRev","dcfCagr","dcfEbitda","dcfCapex","dcfWacc","dcfG","dcfDebt","dcfShares"].forEach(id => {
+        document.getElementById(id).addEventListener("input", calcDcf);
+      });
+      document.getElementById("exportDcfBtn").addEventListener("click", () => {
+        const lines = ["Year,Revenue_M,EBITDA_M,Unlevered_FCF_M,PV_FCF_M"].concat(
+          lastDcfRows.map(x => `${x.y},${x.rev.toFixed(2)},${x.ebitda.toFixed(2)},${x.fcf.toFixed(2)},${x.pv.toFixed(2)}`)
+        );
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "DeskSide_DCF_Valuation_Model.csv";
+        a.click();
+        UI.showToast("Exported DCF schedule to Excel CSV!");
+      });
+
+      /* ---------- 2. LBO Returns & Debt Paydown ---------- */
+      function calcLbo() {
+        const ebitda0 = +document.getElementById("lboEbitda").value;
+        const entryM = +document.getElementById("lboEntry").value;
+        const exitM = +document.getElementById("lboExit").value;
+        const lev = +document.getElementById("lboLev").value;
+        const grow = +document.getElementById("lboGrow").value / 100;
+        const rate = +document.getElementById("lboRate").value / 100;
+        const yrs = +document.getElementById("lboYrs").value;
+
+        document.getElementById("vLboEbitda").textContent = "$" + ebitda0 + "M";
+        document.getElementById("vLboEntry").textContent = entryM.toFixed(1) + "x";
+        document.getElementById("vLboExit").textContent = exitM.toFixed(1) + "x";
+        document.getElementById("vLboLev").textContent = lev.toFixed(1) + "x";
+        document.getElementById("vLboGrow").textContent = Math.round(grow * 100) + "%";
+        document.getElementById("vLboRate").textContent = (rate * 100).toFixed(1) + "%";
+        document.getElementById("vLboYrs").textContent = yrs + " yrs";
+
+        const ev0 = ebitda0 * entryM;
+        let debt = ebitda0 * lev;
+        const eqIn = Math.max(10, ev0 - debt);
+        const labels = ["Yr 0"], debtArr = [Math.round(debt)], eqArr = [Math.round(eqIn)];
+        let eb = ebitda0;
+        for (let y = 1; y <= yrs; y++) {
+          eb = eb * (1 + grow);
+          const interest = debt * rate;
+          const tax = Math.max(0, (eb * 0.85 - interest) * 0.25);
+          const fcfForDebt = Math.max(0, eb - interest - tax - eb * 0.12);
+          debt = Math.max(0, debt - fcfForDebt);
+          const impliedEv = eb * (entryM + ((exitM - entryM) * y / yrs));
+          labels.push("Yr " + y);
+          debtArr.push(Math.round(debt));
+          eqArr.push(Math.round(Math.max(0, impliedEv - debt)));
+        }
+        const eqOut = eqArr[eqArr.length - 1];
+        const moic = eqOut / eqIn;
+        const irr = (Math.pow(Math.max(0.01, moic), 1 / yrs) - 1) * 100;
+
+        document.getElementById("lboIrr").textContent = irr.toFixed(1) + "%";
+        document.getElementById("lboMoic").textContent = moic.toFixed(2) + "x";
+        document.getElementById("lboEqIn").textContent = "$" + Math.round(eqIn).toLocaleString() + "M";
+        document.getElementById("lboEqOut").textContent = "$" + Math.round(eqOut).toLocaleString() + "M";
+        document.getElementById("lboSummary").innerHTML =
+          `<strong>Sponsor Value Bridge:</strong> Purchase EV <strong>$${ev0.toLocaleString()}M</strong> funded with <strong>$${Math.round(ebitda0*lev).toLocaleString()}M</strong> debt (${((lev/entryM)*100).toFixed(0)}%) and <strong>$${Math.round(eqIn).toLocaleString()}M</strong> equity. By Year ${yrs}, EBITDA expands to <strong>$${eb.toFixed(0)}M</strong>, remaining debt drops to <strong>$${Math.round(debt).toLocaleString()}M</strong>, delivering <strong>${moic.toFixed(2)}x MOIC (${irr.toFixed(1)}% IRR)</strong>.`;
+
+        getChart("lboChart").setOption({
+          title: { text: "Capital Structure De-Leveraging & Sponsor Equity Creation ($M)", left: 8, textStyle: { fontSize: 15, fontWeight: 700, color: "#0F172A" } },
+          tooltip: { trigger: "axis" },
+          legend: { bottom: 0 },
+          grid: { left: 55, right: 20, top: 48, bottom: 42 },
+          xAxis: { type: "category", data: labels },
+          yAxis: { type: "value", name: "$M" },
+          series: [
+            { name: "Sponsor Equity Value", type: "bar", stack: "cap", data: eqArr, itemStyle: { color: "#059669" } },
+            { name: "Net Debt Balance", type: "bar", stack: "cap", data: debtArr, itemStyle: { color: "#0F172A", borderRadius: [4,4,0,0] } },
+          ],
+        });
+      }
+      ["lboEbitda","lboEntry","lboExit","lboLev","lboGrow","lboRate","lboYrs"].forEach(id => {
+        document.getElementById(id).addEventListener("input", calcLbo);
+      });
+
+      /* ---------- 3. Black-Scholes & Greeks ---------- */
+      function erf(x) {
+        const s = x >= 0 ? 1 : -1;
+        x = Math.abs(x);
+        const t = 1 / (1 + 0.3275911 * x);
+        const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+        return s * y;
+      }
+      function cnd(x) { return 0.5 * (1 + erf(x / Math.SQRT2)); }
+      function ndf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+
+      function bsCore(S, K, T, v, r) {
+        const sqT = Math.sqrt(T);
+        const d1 = (Math.log(S / K) + (r + 0.5 * v * v) * T) / (v * sqT);
+        const d2 = d1 - v * sqT;
+        const call = S * cnd(d1) - K * Math.exp(-r * T) * cnd(d2);
+        const put = K * Math.exp(-r * T) * cnd(-d2) - S * cnd(-d1);
+        const deltaC = cnd(d1), deltaP = deltaC - 1;
+        const gamma = ndf(d1) / (S * v * sqT);
+        const vega = (S * ndf(d1) * sqT) / 100;
+        const thetaC = (-(S * ndf(d1) * v) / (2 * sqT) - r * K * Math.exp(-r * T) * cnd(d2)) / 365;
+        const thetaP = (-(S * ndf(d1) * v) / (2 * sqT) + r * K * Math.exp(-r * T) * cnd(-d2)) / 365;
+        const rhoC = (K * T * Math.exp(-r * T) * cnd(d2)) / 100;
+        const rhoP = (-K * T * Math.exp(-r * T) * cnd(-d2)) / 100;
+        return { call, put, deltaC, deltaP, gamma, vega, thetaC, thetaP, rhoC, rhoP };
+      }
+
+      function calcBs() {
+        const S = +document.getElementById("bsS").value;
+        const K = +document.getElementById("bsK").value;
+        const T = +document.getElementById("bsT").value;
+        const v = +document.getElementById("bsVol").value / 100;
+        const r = +document.getElementById("bsR").value / 100;
+
+        document.getElementById("vBsS").textContent = "$" + S;
+        document.getElementById("vBsK").textContent = "$" + K;
+        document.getElementById("vBsT").textContent = T.toFixed(2) + " yr";
+        document.getElementById("vBsVol").textContent = Math.round(v * 100) + "%";
+        document.getElementById("vBsR").textContent = (r * 100).toFixed(2) + "%";
+
+        const g = bsCore(S, K, T, v, r);
+        document.getElementById("bsCall").textContent = "$" + g.call.toFixed(2);
+        document.getElementById("bsPut").textContent = "$" + g.put.toFixed(2);
+        document.getElementById("bsDelta").textContent = g.deltaC.toFixed(3);
+        document.getElementById("bsVega").textContent = "$" + g.vega.toFixed(2);
+
+        document.getElementById("bsGreeksBody").innerHTML = `
+          <tr><td><strong>Delta (Δ)</strong></td><td>${g.deltaC.toFixed(4)}</td><td>${g.deltaP.toFixed(4)}</td></tr>
+          <tr><td><strong>Gamma (Γ)</strong></td><td>${g.gamma.toFixed(4)}</td><td>${g.gamma.toFixed(4)}</td></tr>
+          <tr><td><strong>Vega (ν / 1%)</strong></td><td>$${g.vega.toFixed(3)}</td><td>$${g.vega.toFixed(3)}</td></tr>
+          <tr><td><strong>Theta (Θ / day)</strong></td><td>$${g.thetaC.toFixed(3)}</td><td>$${g.thetaP.toFixed(3)}</td></tr>
+          <tr><td><strong>Rho (ρ / 1%)</strong></td><td>$${g.rhoC.toFixed(3)}</td><td>$${g.rhoP.toFixed(3)}</td></tr>
+        `;
+
+        const spots = [], calls = [], puts = [], intrC = [];
+        for (let x = Math.round(K * 0.6); x <= Math.round(K * 1.4); x += Math.max(2, Math.round(K * 0.04))) {
+          const pt = bsCore(x, K, T, v, r);
+          spots.push("$" + x);
+          calls.push(+pt.call.toFixed(2));
+          puts.push(+pt.put.toFixed(2));
+          intrC.push(Math.max(0, x - K));
+        }
+        getChart("bsChart").setOption({
+          title: { text: "Option Value vs. Intrinsic Payoff Across Spot Prices", left: 8, textStyle: { fontSize: 15, fontWeight: 700, color: "#0F172A" } },
+          tooltip: { trigger: "axis" },
+          legend: { bottom: 0 },
+          grid: { left: 52, right: 20, top: 48, bottom: 42 },
+          xAxis: { type: "category", data: spots },
+          yAxis: { type: "value", name: "Option ($)" },
+          series: [
+            { name: "Call Fair Value", type: "line", smooth: true, data: calls, itemStyle: { color: "#059669" }, lineStyle: { width: 3 } },
+            { name: "Put Fair Value", type: "line", smooth: true, data: puts, itemStyle: { color: "#E11D48" }, lineStyle: { width: 3 } },
+            { name: "Call Intrinsic (Expiry)", type: "line", data: intrC, itemStyle: { color: "#64748B" }, lineStyle: { type: "dashed", width: 2 } },
+          ],
+        });
+      }
+      ["bsS","bsK","bsT","bsVol","bsR"].forEach(id => document.getElementById(id).addEventListener("input", calcBs));
+
+      /* ---------- 4. 1,000-Trial Monte Carlo Simulator ---------- */
+      function randNormal() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+      function calcMc() {
+        const rev0 = +document.getElementById("mcRev").value;
+        const mean = +document.getElementById("mcMean").value / 100;
+        const vol = +document.getElementById("mcVol").value / 100;
+        const mult = +document.getElementById("mcMult").value;
+
+        document.getElementById("vMcRev").textContent = "$" + rev0 + "M";
+        document.getElementById("vMcMean").textContent = Math.round(mean * 100) + "%";
+        document.getElementById("vMcVol").textContent = Math.round(vol * 100) + "%";
+        document.getElementById("vMcMult").textContent = mult.toFixed(1) + "x";
+
+        const N = 1000, trials = [];
+        for (let i = 0; i < N; i++) {
+          let r = rev0;
+          for (let y = 0; y < 5; y++) {
+            const g = mean + vol * randNormal();
+            r = Math.max(10, r * (1 + g));
+          }
+          trials.push(r * mult);
+        }
+        trials.sort((a, b) => a - b);
+        const p10 = trials[Math.floor(N * 0.1)];
+        const p50 = trials[Math.floor(N * 0.5)];
+        const p90 = trials[Math.floor(N * 0.9)];
+        const avg = trials.reduce((s, x) => s + x, 0) / N;
+        const std = Math.sqrt(trials.reduce((s, x) => s + Math.pow(x - avg, 2), 0) / N);
+
+        document.getElementById("mcP10").textContent = "$" + Math.round(p10).toLocaleString() + "M";
+        document.getElementById("mcP50").textContent = "$" + Math.round(p50).toLocaleString() + "M";
+        document.getElementById("mcP90").textContent = "$" + Math.round(p90).toLocaleString() + "M";
+        document.getElementById("mcStd").textContent = "±$" + Math.round(std).toLocaleString() + "M";
+
+        const bins = 22, minV = trials[0], maxV = trials[N - 1], step = (maxV - minV) / bins || 1;
+        const counts = new Array(bins).fill(0), labels = [];
+        for (let b = 0; b < bins; b++) labels.push("$" + Math.round(minV + b * step));
+        trials.forEach(v => { const idx = Math.min(bins - 1, Math.floor((v - minV) / step)); counts[idx]++; });
+
+        getChart("mcChart").setOption({
+          title: { text: "Year-5 Exit Enterprise Value Distribution (1,000 Live Trials)", left: 8, textStyle: { fontSize: 15, fontWeight: 700, color: "#0F172A" } },
+          tooltip: { trigger: "axis" },
+          grid: { left: 52, right: 20, top: 48, bottom: 48 },
+          xAxis: { type: "category", data: labels, axisLabel: { rotate: 35, fontSize: 11 } },
+          yAxis: { type: "value", name: "Trials" },
+          series: [{
+            name: "Simulated Outcomes",
+            type: "bar",
+            data: counts.map((c, bi) => {
+              const mid = minV + (bi + 0.5) * step;
+              const col = mid < p10 ? "#E11D48" : (mid > p90 ? "#059669" : "#2563EB");
+              return { value: c, itemStyle: { color: col, borderRadius: [3,3,0,0] } };
+            }),
+          }],
+        });
+      }
+      ["mcRev","mcMean","mcVol","mcMult"].forEach(id => document.getElementById(id).addEventListener("input", calcMc));
+      document.getElementById("rerunMcBtn").addEventListener("click", calcMc);
+
+      /* ---------- 5. Enterprise LLM FinOps & Prompt Caching ---------- */
+      const modelPrices = { haiku: [0.8, 4.0], sonnet: [3.0, 15.0], opus: [15.0, 75.0] };
+      function calcFinOps() {
+        const mKey = document.getElementById("finModel").value;
+        const [inP, outP] = modelPrices[mKey];
+        const reqDay = +document.getElementById("finReq").value;
+        const statTok = +document.getElementById("finStat").value;
+        const dynTok = +document.getElementById("finDyn").value;
+        const outTok = +document.getElementById("finOut").value;
+        const hit = +document.getElementById("finHit").value / 100;
+
+        document.getElementById("vFinReq").textContent = reqDay.toLocaleString() + "/day";
+        document.getElementById("vFinStat").textContent = statTok.toLocaleString() + " tok";
+        document.getElementById("vFinDyn").textContent = dynTok.toLocaleString() + " tok";
+        document.getElementById("vFinOut").textContent = outTok.toLocaleString() + " tok";
+        document.getElementById("vFinHit").textContent = Math.round(hit * 100) + "%";
+
+        const reqMo = reqDay * 30;
+        const raw = reqMo * (((statTok + dynTok) / 1e6) * inP + (outTok / 1e6) * outP);
+        // Cache read = 0.10x, cache write (1-hit) = 1.25x
+        const effStatIn = statTok * (hit * 0.10 + (1 - hit) * 1.25);
+        const cached = reqMo * (((effStatIn + dynTok) / 1e6) * inP + (outTok / 1e6) * outP);
+        const batched = cached * 0.5;
+        const annSave = (raw - batched) * 12;
+
+        document.getElementById("finRaw").textContent = "$" + Math.round(raw).toLocaleString();
+        document.getElementById("finCache").textContent = "$" + Math.round(cached).toLocaleString();
+        document.getElementById("finBatch").textContent = "$" + Math.round(batched).toLocaleString();
+        document.getElementById("finSave").textContent = "$" + Math.round(annSave).toLocaleString() + "/yr";
+
+        getChart("finChart").setOption({
+          title: { text: "Monthly LLM API Spend Comparison ($ USD / Month)", left: 8, textStyle: { fontSize: 15, fontWeight: 700, color: "#0F172A" } },
+          tooltip: { trigger: "axis" },
+          grid: { left: 72, right: 24, top: 52, bottom: 42 },
+          xAxis: { type: "category", data: ["Unoptimized Raw API", "With Prompt Caching", "Caching + Message Batches (-50%)"] },
+          yAxis: { type: "value", name: "USD / mo" },
+          series: [{
+            type: "bar", barWidth: 64,
+            data: [
+              { value: Math.round(raw), itemStyle: { color: "#E11D48", borderRadius: [6,6,0,0] } },
+              { value: Math.round(cached), itemStyle: { color: "#2563EB", borderRadius: [6,6,0,0] } },
+              { value: Math.round(batched), itemStyle: { color: "#059669", borderRadius: [6,6,0,0] } },
+            ],
+            label: { show: true, position: "top", formatter: "${c}", fontWeight: 700 },
+          }],
+        });
+      }
+      ["finModel","finReq","finStat","finDyn","finOut","finHit"].forEach(id => {
+        document.getElementById(id).addEventListener("input", calcFinOps);
+        document.getElementById(id).addEventListener("change", calcFinOps);
+      });
+
+      /* ---------- 6. Live Mermaid.js Enterprise Architecture Diagrams ---------- */
+      mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+      const DIAGRAMS = {
+        agent: {
+          note: "CCAR-F Domain 1 Core Blueprint: Always branch explicitly on stop_reason — never parse truncated JSON on max_tokens, and enforce deterministic PreToolUse hooks before executing tools.",
+          code: `flowchart LR
+  U["User Request + Static Cached Prefix"] --> API["Claude Messages API"]
+  API --> SR{"stop_reason?"}
+  SR -->|"end_turn"| OUT["Validated Final Response"]
+  SR -->|"max_tokens"| REC["Discard Partial Tool Block & Retry Higher Budget"]
+  REC --> API
+  SR -->|"tool_use"| HOOK{"PreToolUse Security Hook"}
+  HOOK -->|"Denied"| ERR["Return is_error: true"]
+  HOOK -->|"Allowed"| EXEC["Execute Atomic Idempotent Tool"]
+  EXEC --> RES["Append tool_result Block"]
+  ERR --> API
+  RES --> API`,
+        },
+        mcp: {
+          note: "CCAR-P / MCPA Production Pattern: Remote multi-tenant MCP servers use Streamable HTTP behind an L7 load balancer with strict Origin checks, Mcp-Session-Id correlation, and OAuth 2.1 tenant isolation.",
+          code: `flowchart TB
+  H["Enterprise AI Host"] --> C1["MCP Client 1 (1:1)"]
+  H --> C2["MCP Client 2 (1:1)"]
+  C1 -->|"Local STDIO"| L["Local Git / IDE Server"]
+  C2 -->|"Streamable HTTP + OAuth 2.1"| LB["L7 Load Balancer (Origin & Session Check)"]
+  LB --> K1["MCP Server Pod A (Tenant-Isolated)"]
+  LB --> K2["MCP Server Pod B (Tenant-Isolated)"]
+  K1 --> DB[("Postgres / SnowFlake / APIs")]
+  K2 --> DB`,
+        },
+        bedrock: {
+          note: "AWS AIP-C01 / AIF-C01 Enterprise Pattern: Guardrails evaluate inputs and outputs deterministically while Knowledge Bases ground responses via hybrid dense + BM25 retrieval.",
+          code: `flowchart LR
+  Q["Enterprise Query"] --> G1["Bedrock Guardrails (PII / Prompt Attack)"]
+  G1 --> KB["Bedrock Knowledge Base (Hybrid Search)"]
+  KB --> V[("OpenSearch Serverless Vector DB")]
+  KB --> FM["Foundation Model (Claude / Nova)"]
+  FM --> G2["Output Grounding & Hallucination Check"]
+  G2 --> APP["Response + Citations + CloudWatch FinOps"]`,
+        },
+        lakehouse: {
+          note: "Databricks DEA & Microsoft Fabric DP-700 Standard: Medallion Delta / OneLake architecture enforces schema quality contracts between Bronze raw ingestion, Silver conformed tables, and Gold executive KPIs.",
+          code: `flowchart LR
+  SRC["ERP / SaaS / Kafka Streams"] --> B["Bronze Layer (Raw Append-Only Delta)"]
+  B -->|"Auto Loader / DLT Expectations"| S["Silver Layer (Deduplicated & Governed)"]
+  S -->|"Unity Catalog / Purview RBAC"| G["Gold Layer (Star Schema & Feature Store)"]
+  G --> BI["Executive Power BI / Financial Models"]
+  G --> ML["ML / GenAI RAG & Serving Endpoints"]`,
+        },
+        excel: {
+          note: "Course 45–48 Zero-to-CFO Dual-Layer Standard: Keep raw ERP data read-only, transform via Power Query, model with FAST dynamic arrays + Python =PY(), and govern Copilot Agents via Microsoft Purview DLP.",
+          code: `flowchart LR
+  ERP["GL / CRM / Damodaran Data"] --> PQ["Power Query ETL (Query Folding)"]
+  PQ --> RAW["Read-Only Raw Sheet"]
+  RAW --> FAST["FAST Dynamic Formulas (XLOOKUP / GROUPBY)"]
+  RAW --> PY["Python in Excel =PY() (Pandas / Monte Carlo)"]
+  FAST --> AUD{"Zero-Error Audit Checks"}
+  PY --> AUD
+  AUD --> COP["Copilot Agent Mode + Purview DLP"]
+  COP --> CFO["Board Pack & DCF / LBO Output"]`,
+        },
+      };
+      let curDiagram = "agent";
+      async function renderDiagram(key) {
+        curDiagram = key;
+        const d = DIAGRAMS[key];
+        document.getElementById("diagNote").textContent = d.note;
+        const stage = document.getElementById("mermaidStage");
+        try {
+          const { svg } = await mermaid.render("mmd_" + key + "_" + Date.now(), d.code);
+          stage.innerHTML = svg;
+        } catch (err) {
+          stage.innerHTML = `<pre style="text-align:left;font-size:12px;">${UI.esc(d.code)}</pre>`;
+        }
+      }
+      document.getElementById("diagPills").addEventListener("click", function (e) {
+        const b = e.target.closest("[data-d]");
+        if (!b) return;
+        this.querySelectorAll(".choice-pill").forEach(x => x.classList.toggle("active", x === b));
+        renderDiagram(b.getAttribute("data-d"));
+      });
+      document.getElementById("copyMermaidBtn").addEventListener("click", () => {
+        UI.copyText(DIAGRAMS[curDiagram].code, "Mermaid diagram source copied");
+      });
+
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      const validTabs = ["dcf","lbo","bs","mc","finops","diagrams"];
+      switchTab(validTabs.includes(hash) ? hash : "dcf");
+    })();
+  </script>
+</body>
+</html>
