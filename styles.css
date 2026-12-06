@@ -560,6 +560,16 @@ code {
   flex-direction: column;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
+.card.bg-grid-dark {
+  background-color: var(--bg-dark);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-color: #262637;
+  color: #F8FAFC;
+}
+.card.bg-grid-dark .input::placeholder { color: #94A3B8; }
 .card-hover:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
