@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 12-Track Interactive Certification Exam Simulator — DeskSide Academy</title>
+  <meta name="description" content="Free 12-track scenario-based practice exam simulator (144 original questions) covering Anthropic Claude (CCAR-F, CCAO-F, CCDV-F, CCAR-P), AWS AIF-C01 & AIB-C01, Databricks DEA, Microsoft DP-700, Excel + AI, Python PCEP-30-03, GitHub Copilot GH-300 & Linux Foundation MCPA." />
+  <link rel="canonical" href="https://gironagency.com/diagnostic.html" />
+  <link rel="icon" type="image/png" href="assets/deskside_academy_logo.png" />
+  <meta property="og:title" content="Free 12-Track Interactive Certification Exam Simulator — DeskSide Academy" />
+  <meta property="og:description" content="Timed Mode or Instant Review Mode with per-option architectural rationales and domain readiness bar charts — zero login required." />
+  <meta property="og:image" content="https://gironagency.com/assets/deskside_academy_banner.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="hero" style="padding:48px 0 42px;">
+    <div class="container">
+      <span class="eyebrow">12 Verified Tracks · 144 Real Production Scenarios · Zero Login Required</span>
+      <h1>Test Your <span class="accent-gold">Exam-Day Readiness</span> Before Spending a Dollar.</h1>
+      <p class="lead" style="margin-bottom:0;">
+        Every question is sampled directly from DeskSide Academy's verified 360-question Udemy exam banks — complete with Timed Exam Mode, Instant Review Mode, flag-for-review navigation, and per-option architectural rationales.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <!-- Track Picker View -->
+      <div id="pickerView">
+        <div class="section-head-split" style="margin-bottom:20px;">
+          <div>
+            <span class="tag tag-cyan">Choose Your Mode &amp; Certification Track</span>
+            <h2 style="margin:8px 0 4px;">Select Any of 12 Live Diagnostic Simulators</h2>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Simulator Mode">
+            <button id="modeReviewBtn" class="active" type="button">Instant Review Mode</button>
+            <button id="modeTimedBtn" type="button">Timed Exam Mode (15 min)</button>
+          </div>
+        </div>
+        <div class="grid-3" id="trackGrid"></div>
+      </div>
+
+      <!-- Active Exam Simulator View -->
+      <div id="quizView" class="container-narrow hidden" style="padding:0;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div>
+              <span class="tag tag-navy" id="qTrackBadge">Track</span>
+              <strong id="qNum" style="margin-left:8px;font-size:15px;">Question 1 / 12</strong>
+              <span class="tag" id="qDom" style="margin-left:6px;">Domain</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span id="timerBadge" class="countdown-pill hidden" style="color:var(--navy-900);background:var(--amber-100);border-color:var(--amber-600);">15:00</span>
+              <button class="btn btn-outline btn-xs" id="flagBtn" type="button" onclick="toggleFlag()">⚑ Flag</button>
+              <button class="btn btn-outline btn-xs" type="button" onclick="resetDiag()">All 12 Tracks</button>
+            </div>
+          </div>
+
+          <div class="q-nav-grid" id="qNavGrid"></div>
+
+          <h3 id="qStem" style="font-family:var(--font-sans);font-size:17px;font-weight:700;line-height:1.55;margin:6px 0 18px;color:var(--navy-900);white-space:pre-line;"></h3>
+          <div id="qOpts"></div>
+
+          <div id="qOverall" style="background:var(--paper-100);border-left:4px solid var(--brass-500);padding:14px 16px;border-radius:8px;font-size:14px;margin-top:14px;" class="hidden"></div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:22px;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-outline btn-sm" id="prevBtn" type="button" onclick="step(-1)">← Previous</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-brass btn-sm" id="checkBtn" type="button" onclick="reveal()">Check Rationale</button>
+              <button class="btn btn-navy btn-sm" id="nextBtn" type="button" onclick="step(1)">Next Question →</button>
+              <button class="btn btn-emerald btn-sm" id="doneBtn" type="button" onclick="finish()">Finish &amp; Score Exam →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results + Domain Bar Chart + Shareable Score Card + 97% Direct CTA -->
+      <div id="resView" class="container-narrow hidden" style="padding:0;">
+        <div class="card card-featured">
+          <div style="text-align:center;padding:12px 0 22px;border-bottom:1px solid var(--border);margin-bottom:22px;">
+            <span class="tag tag-live" id="resTrackLabel">Diagnostic Complete</span>
+            <div id="resScore" style="font-family:var(--font-serif);font-size:62px;font-weight:700;color:var(--navy-900);line-height:1.05;margin:12px 0 6px;">0%</div>
+            <div id="resMsg" style="font-size:16px;font-weight:700;color:var(--ink-700);max-width:600px;margin:0 auto 14px;"></div>
+            <div class="btn-row" style="justify-content:center;">
+              <button class="btn btn-outline btn-xs" id="shareScoreBtn" type="button">📋 Copy Score for LinkedIn / X</button>
+              <button class="btn btn-outline btn-xs" type="button" onclick="reviewAnswers()">Review All Answers</button>
+            </div>
+          </div>
+
+          <h3 style="margin:0 0 14px;font-size:21px;">Domain Mastery Breakdown</h3>
+          <div id="resDomains" style="display:grid;gap:12px;margin-bottom:26px;"></div>
+
+          <div style="background:linear-gradient(135deg,var(--navy-950),var(--navy-800));color:#fff;padding:26px;border-radius:14px;border:1px solid rgba(216,173,92,0.45);">
+            <span class="tag tag-dark">Recommended Next Step · 97% Direct Access</span>
+            <h3 id="ctaHead" style="margin:10px 0 6px;color:#fff;font-size:23px;">Ready to lock in 90%+ exam stamina across all 360 scenarios?</h3>
+            <p style="color:#CBD5E1;font-size:14.5px;margin:0 0 18px;">Upgrade directly with DeskSide Academy's verified coupon link — or deploy the zero-CDN SCORM 1.2 package for your whole engineering or finance team.</p>
+            <div class="btn-row">
+              <a id="ctaPrimary" class="btn btn-brass" href="#">Unlock Full Suite →</a>
+              <a id="ctaSecondary" class="btn btn-outline-light" href="guides.html">Download Free Cram Sheets</a>
+              <button class="btn btn-outline-light" type="button" onclick="resetDiag()">Try Another Track</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const D = window.DESKSIDE_DATA;
+      const UI = window.DESKSIDE_UI;
+      UI.renderShell("diagnostic");
+
+      let simMode = "review"; // "review" | "timed"
+      let activeKey = null, track = null, idx = 0, answers = {}, revealed = {}, flagged = {};
+      let timerId = null, secondsLeft = 900;
+
+      document.getElementById("modeReviewBtn").addEventListener("click", function () {
+        simMode = "review";
+        this.classList.add("active");
+        document.getElementById("modeTimedBtn").classList.remove("active");
+      });
+      document.getElementById("modeTimedBtn").addEventListener("click", function () {
+        simMode = "timed";
+        this.classList.add("active");
+        document.getElementById("modeReviewBtn").classList.remove("active");
+      });
+
+      // Render all 12 diagnostic track cards
+      const entries = Object.values(D.diagnostics);
+      document.getElementById("trackGrid").innerHTML = entries.map(t => {
+        const isLive = t.status === "LIVE";
+        const tagCls = isLive ? "tag-live" : (t.status === "VAULT READY" ? "" : "tag-navy");
+        return `
+          <article class="course-card ${isLive ? "live-highlight" : ""}">
+            <div class="course-thumb-wrap">
+              ${t.cover ? `<img class="course-thumb" src="${t.cover}" alt="${UI.esc(t.title)}" loading="lazy" />` : ""}
+              <span class="tag ${tagCls} course-thumb-badge">${UI.esc(t.status)}</span>
+              <span class="course-locale-badge">${t.questions.length} Qs Free</span>
+            </div>
+            <div class="course-body">
+              <div class="course-meta-top">
+                <span>${UI.esc(t.vendor)}</span>
+                <span>Scenario-Based · Per-Option Rationales</span>
+              </div>
+              <h3 class="course-title" style="font-size:17.5px;">${UI.esc(t.title)}</h3>
+              <p class="course-desc">${UI.esc(t.subtitle)}</p>
+              <button class="btn ${isLive ? "btn-brass" : "btn-navy"} btn-sm" type="button" onclick="startDiag('${t.key}')" style="width:100%;">Launch ${t.questions.length}-Q Simulator →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      window.startDiag = function (key) {
+        if (!D.diagnostics[key]) return;
+        activeKey = key;
+        track = D.diagnostics[key];
+        idx = 0; answers = {}; revealed = {}; flagged = {};
+        stopTimer();
+        document.getElementById("pickerView").classList.add("hidden");
+        document.getElementById("resView").classList.add("hidden");
+        document.getElementById("quizView").classList.remove("hidden");
+        document.getElementById("qTrackBadge").textContent = track.vendor;
+
+        const tb = document.getElementById("timerBadge");
+        if (simMode === "timed") {
+          secondsLeft = track.questions.length * 75;
+          tb.classList.remove("hidden");
+          updateTimerDisplay();
+          timerId = setInterval(function () {
+            secondsLeft--;
+            updateTimerDisplay();
+            if (secondsLeft <= 0) {
+              stopTimer();
+              UI.showToast("Time expired — scoring your exam now!");
+              window.finish();
+            }
+          }, 1000);
+        } else {
+          tb.classList.add("hidden");
+        }
+        renderQ();
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      };
+
+      function updateTimerDisplay() {
+        const m = Math.floor(Math.max(0, secondsLeft) / 60);
+        const s = Math.max(0, secondsLeft) % 60;
+        document.getElementById("timerBadge").textContent = "⏱ " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      window.resetDiag = function () {
+        stopTimer();
+        document.getElementById("quizView").classList.add("hidden");
+        document.getElementById("resView").classList.add("hidden");
+        document.getElementById("pickerView").classList.remove("hidden");
+      };
+
+      window.jumpQ = function (n) { idx = n; renderQ(); };
+      window.toggleFlag = function () { flagged[idx] = !flagged[idx]; renderQ(); };
+
+      function renderQ() {
+        const qs = track.questions, q = qs[idx];
+        document.getElementById("qNum").textContent = `Question ${idx + 1} / ${qs.length}`;
+        document.getElementById("qDom").textContent = q.domain;
+        document.getElementById("qStem").textContent = q.stem;
+        document.getElementById("flagBtn").textContent = flagged[idx] ? "⚑ Flagged" : "⚑ Flag";
+
+        document.getElementById("qNavGrid").innerHTML = qs.map((_, i) => {
+          let cls = "q-pill";
+          if (i === idx) cls += " cur";
+          else if (answers[i]) cls += " ans";
+          if (flagged[i]) cls += " flg";
+          return `<button type="button" class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+        }).join("");
+
+        const picked = answers[idx];
+        const rev = !!revealed[idx];
+        document.getElementById("qOpts").innerHTML = q.options.map((o, oi) => {
+          const n = oi + 1;
+          let cls = "diag-opt";
+          if (picked === n) cls += " picked";
+          if (rev) {
+            if (n === q.correct) cls += " ok";
+            else if (picked === n) cls += " bad";
+          }
+          return `<div class="${cls}" onclick="pick(${n})">
+            <div class="opt-letter">${String.fromCharCode(65 + oi)}</div>
+            <div style="flex:1;">
+              <div>${UI.esc(o.text)}</div>
+              ${rev && o.exp ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.14);font-size:13px;color:#334155;">${n === q.correct ? "<strong style='color:var(--emerald-600);'>✓ Correct:</strong> " : "<strong style='color:var(--red-600);'>✗ Distractor:</strong> "}${UI.esc(o.exp)}</div>` : ""}
+            </div>
+          </div>`;
+        }).join("");
+
+        const ov = document.getElementById("qOverall");
+        if (rev && q.overall) {
+          ov.innerHTML = `<strong>Architectural Takeaway:</strong> ${UI.esc(q.overall)}`;
+          ov.classList.remove("hidden");
+        } else {
+          ov.classList.add("hidden");
+        }
+
+        document.getElementById("prevBtn").disabled = idx === 0;
+        const canCheck = simMode === "review" && !rev;
+        document.getElementById("checkBtn").classList.toggle("hidden", !canCheck);
+        document.getElementById("nextBtn").classList.toggle("hidden", idx === qs.length - 1);
+      }
+
+      window.pick = function (n) {
+        if (revealed[idx] && simMode === "review") return;
+        answers[idx] = n;
+        renderQ();
+      };
+      window.reveal = function () {
+        if (!answers[idx]) { UI.showToast("Select an answer option first."); return; }
+        revealed[idx] = true;
+        renderQ();
+      };
+      window.step = function (d) {
+        idx = Math.max(0, Math.min(track.questions.length - 1, idx + d));
+        renderQ();
+      };
+      window.reviewAnswers = function () {
+        track.questions.forEach((_, i) => { revealed[i] = true; });
+        idx = 0;
+        document.getElementById("resView").classList.add("hidden");
+        document.getElementById("quizView").classList.remove("hidden");
+        renderQ();
+      };
+
+      window.finish = function () {
+        stopTimer();
+        const qs = track.questions;
+        let right = 0;
+        const dom = {};
+        qs.forEach((q, i) => {
+          if (!dom[q.domain]) dom[q.domain] = { r: 0, t: 0 };
+          dom[q.domain].t++;
+          if (answers[i] === q.correct) { right++; dom[q.domain].r++; }
+        });
+        const pct = Math.round((right / qs.length) * 100);
+        document.getElementById("quizView").classList.add("hidden");
+        document.getElementById("resView").classList.remove("hidden");
+        document.getElementById("resTrackLabel").textContent = track.title + " · Diagnostic Complete";
+        document.getElementById("resScore").textContent = pct + "%";
+        document.getElementById("resScore").style.color = pct >= 75 ? "var(--emerald-600)" : (pct >= 55 ? "var(--amber-600)" : "var(--red-600)");
+        document.getElementById("resMsg").textContent = pct >= 75
+          ? `Strong Pass Signal (${right}/${qs.length}) — Lock in full 60-question timed exam stamina across all 6 full mocks.`
+          : `Gap Domains Identified (${right}/${qs.length}) — Review every distractor rationale and drill weak domains before exam day.`;
+
+        document.getElementById("resDomains").innerHTML = Object.entries(dom).map(([k, v]) => {
+          const dp = Math.round((v.r / v.t) * 100);
+          const color = dp >= 75 ? "var(--emerald-500)" : (dp >= 50 ? "var(--amber-600)" : "var(--red-600)");
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;">
+                <span style="font-weight:700;color:var(--navy-900);">${UI.esc(k)}</span>
+                <strong style="color:${color};">${v.r}/${v.t} (${dp}%)</strong>
+              </div>
+              <div class="domain-bar-track"><div class="domain-bar-fill" style="width:${dp}%;background:${color};"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        const btn = document.getElementById("ctaPrimary");
+        btn.textContent = track.ctaLabel + " →";
+        btn.href = track.ctaUrl;
+        if (track.ctaUrl.startsWith("go/")) {
+          btn.target = "_blank";
+          btn.rel = "noopener";
+          btn.removeAttribute("data-waitlist");
+        } else if (track.ctaUrl.includes("#full-catalog")) {
+          btn.removeAttribute("target");
+          btn.setAttribute("data-waitlist", track.title);
+        } else {
+          btn.removeAttribute("target");
+          btn.removeAttribute("data-waitlist");
+        }
+
+        const shareText = `I just scored ${pct}% (${right}/${qs.length}) on the free ${track.title} scenario diagnostic by DeskSide Academy! Test your readiness here: https://gironagency.com/diagnostic.html?track=${track.key}`;
+        document.getElementById("shareScoreBtn").onclick = function () {
+          UI.copyText(shareText, "Shareable score copied");
+        };
+      };
+
+      // Deep-link support (?track=ccar-f etc.)
+      const params = new URLSearchParams(window.location.search);
+      const qTrack = params.get("track");
+      if (qTrack && D.diagnostics[qTrack]) {
+        window.startDiag(qTrack);
+      }
+    })();
+  </script>
+</body>
+</html>

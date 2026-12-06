@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise B2B Licensing &amp; SCORM 1.2 LMS — DeskSide Academy</title>
+  <meta name="description" content="Deploy zero-CDN, air-gap-safe SCORM 1.2 AI, Cloud & Finance training packages directly into Workday, Cornerstone, SAP SuccessFactors, or Docebo across EN, JA, ES & PT at 50%+ below legacy subscriptions." />
+  <link rel="canonical" href="https://gironagency.com/enterprise.html" />
+  <link rel="icon" type="image/png" href="assets/deskside_academy_logo.png" />
+  <meta property="og:title" content="Enterprise B2B Licensing & SCORM 1.2 Corporate LMS — DeskSide Academy" />
+  <meta property="og:description" content="Calculate team ROI vs CFI ($497/seat) and Maven ($468/seat) and request a free zero-CDN SCORM 1.2 sandbox package." />
+  <meta property="og:image" content="https://gironagency.com/assets/deskside_academy_banner.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="hero" style="padding:52px 0 46px;">
+    <div class="container">
+      <span class="eyebrow">Workday · Cornerstone · SAP SuccessFactors · Docebo · Viva Learning</span>
+      <h1>Deploy Enterprise AI, Cloud &amp; Finance Training Inside Your <span class="accent-gold">Own LMS</span> at Half the Legacy Cost.</h1>
+      <p class="lead">
+        Drop our zero-CDN, air-gap-safe <strong>SCORM 1.2 packages</strong> and <strong>285 live-audited Excel + AI workbooks</strong> directly into your corporate LMS across English, Japanese, Spanish, and Portuguese — with automatic score/completion reporting and 50%+ savings vs. legacy seat subscriptions.
+      </p>
+      <div class="btn-row">
+        <a href="#quote" class="btn btn-brass">Calculate Custom Team Quote</a>
+        <a href="#scorm-packs" class="btn btn-outline-light">Inspect Ready SCORM 1.2 ZIPs</a>
+        <button class="btn btn-outline-light no-print" type="button" onclick="window.print()">Print Procurement One-Pager (PDF)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive B2B ROI & Pricing Calculator -->
+  <section id="quote">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Live Enterprise Procurement Calculator</span>
+        <h2>Transparent B2B Seat &amp; SCORM 1.2 Licensing</h2>
+        <p>Benchmark DeskSide Academy directly against Corporate Finance Institute ($497/seat/yr) and Maven Analytics Teams ($468/seat/yr).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 18px;font-size:21px;">Configure Your Organization</h3>
+          <label style="display:block;font-weight:700;margin-bottom:6px;">
+            Team Size: <span id="seatLabel" style="color:var(--brass-600);font-size:20px;">25 seats</span>
+          </label>
+          <input id="seatSlider" type="range" min="5" max="250" step="5" value="25" />
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-500);margin-bottom:20px;">
+            <span>5 seats</span><span>50 seats</span><span>125 seats</span><span>250 seats</span>
+          </div>
+
+          <label style="display:block;font-weight:700;margin-bottom:6px;">Deployment Track</label>
+          <select id="trackSelect" style="width:100%;margin-bottom:18px;">
+            <option value="finance">Finance &amp; FP&amp;A Pack (285 Workbooks + Excel/Copilot/MBA/Python SCORM — $199/seat/yr)</option>
+            <option value="engineering">AI &amp; Cloud Engineering Certs (Anthropic/AWS/Databricks/Snowflake/Azure SCORM — $219/seat/yr)</option>
+            <option value="allaccess" selected>Full All-Access Enterprise Suite (ALL Courses + 285 Workbooks + EN/JA/ES/PT SCORM — $249/seat/yr)</option>
+          </select>
+
+          <label style="display:block;font-weight:700;margin-bottom:6px;">Average Analyst / Engineer Loaded Hourly Cost ($/hr)</label>
+          <input id="rateInput" class="input" type="number" value="85" min="35" max="250" style="width:100%;margin-bottom:16px;" />
+
+          <p style="font-size:13px;color:var(--ink-500);margin:0;">
+            Automatic volume tiers: <strong>25+ seats (10% off)</strong>, <strong>50+ seats (18% off)</strong>, and <strong>100+ seats (25% off)</strong>. Formal US W-9, corporate PO invoicing, and free SCORM 1.2 evaluation ZIP included.
+          </p>
+        </div>
+
+        <div class="card card-featured">
+          <span class="tag tag-live">Instant Enterprise Quote</span>
+          <div class="price-big" id="totalQuote">$5,600</div>
+          <div class="price-sub" id="perSeatLine">$224 / seat / year · 25 seats (10% volume tier)</div>
+
+          <div style="background:var(--paper-100);border:1px solid var(--border);border-radius:10px;padding:15px 17px;margin-bottom:18px;font-size:14px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:7px;">
+              <span>Savings vs. CFI Team Premium ($497/seat):</span>
+              <strong id="saveCfi" style="color:var(--emerald-600);">+$6,825 / yr</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:7px;">
+              <span>Savings vs. Maven Teams ($468/seat):</span>
+              <strong id="saveMaven" style="color:var(--emerald-600);">+$6,100 / yr</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span>Est. Productivity ROI (2 hrs/wk saved/seat):</span>
+              <strong id="prodRoi" style="color:var(--navy-900);">$212,500 / yr</strong>
+            </div>
+          </div>
+
+          <ul class="check-list">
+            <li>Upload-ready SCORM 1.2 ZIPs (zero external CDNs, firewall safe)</li>
+            <li>Automatic <code>cmi.core.score.raw</code> &amp; <code>lesson_status</code> LMS tracking</li>
+            <li>Commercial internal license for all 285 zero-error <code>.xlsx</code> workbooks</li>
+            <li>Multi-language EN / JA / ES / PT packages for global subsidiaries</li>
+          </ul>
+
+          <a id="quoteMailBtn" class="btn btn-brass" href="#">Request Formal Quote &amp; Free SCORM Sandbox ZIP →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ready-to-Deploy SCORM 1.2 Packages -->
+  <section class="section-alt" id="scorm-packs">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag tag-cyan">Pre-Packaged &amp; Verified Today</span>
+        <h2>Zero-CDN SCORM 1.2 Corporate Assessment Packages</h2>
+        <p>Every package passes clean <code>imsmanifest.xml</code> schema verification and runs completely offline inside restricted corporate networks.</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:26px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Language</th>
+              <th>Scope</th>
+              <th>LMS Telemetry</th>
+              <th>Evaluation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anthropic Claude Architect (CCAR-F)</strong></td>
+              <td><code>en_US</code></td>
+              <td>360 Scenario Qs + 15-Q Baseline Diagnostic</td>
+              <td><code>cmi.core.score.raw</code> + pass/fail</td>
+              <td><a class="btn btn-outline btn-xs" href="mailto:matt@gironagency.com?subject=SCORM%20Sandbox%20Request%20—%20Claude%20CCAR-F">Request Sandbox ZIP</a></td>
+            </tr>
+            <tr>
+              <td><strong>AWS Certified AI Practitioner (AIF-C01)</strong></td>
+              <td><code>en_US</code></td>
+              <td>360 Scenario Qs + Domain Readiness Report</td>
+              <td><code>cmi.core.score.raw</code> + pass/fail</td>
+              <td><a class="btn btn-outline btn-xs" href="mailto:matt@gironagency.com?subject=SCORM%20Sandbox%20Request%20—%20AWS%20AIF-C01">Request Sandbox ZIP</a></td>
+            </tr>
+            <tr>
+              <td><strong>Databricks Data Engineer Associate (DEA)</strong></td>
+              <td><code>en_US</code></td>
+              <td>360 Lakehouse &amp; Unity Catalog Scenarios</td>
+              <td><code>cmi.core.score.raw</code> + pass/fail</td>
+              <td><a class="btn btn-outline btn-xs" href="mailto:matt@gironagency.com?subject=SCORM%20Sandbox%20Request%20—%20Databricks%20DEA">Request Sandbox ZIP</a></td>
+            </tr>
+            <tr>
+              <td><strong>Zero-to-CFO Excel + AI (Copilot &amp; =PY())</strong></td>
+              <td><code>en_US</code></td>
+              <td>360 Finance &amp; AI Governance Scenarios + 285 Vault</td>
+              <td><code>cmi.core.score.raw</code> + pass/fail</td>
+              <td><a class="btn btn-outline btn-xs" href="mailto:matt@gironagency.com?subject=SCORM%20Sandbox%20Request%20—%20Excel%20AI%20EN">Request Sandbox ZIP</a></td>
+            </tr>
+            <tr>
+              <td><strong>Excel + AI 認定評価パック (日本語版)</strong></td>
+              <td><code>ja_JP</code></td>
+              <td>全360問 日本語シナリオ試験 + 部門別スコア</td>
+              <td><code>cmi.core.score.raw</code> + pass/fail</td>
+              <td><a class="btn btn-outline btn-xs" href="mailto:matt@gironagency.com?subject=SCORM%20Sandbox%20Request%20—%20Excel%20AI%20JA">Request Sandbox ZIP</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Zero-CDN Air-Gap Architecture</h3>
+          <p style="font-size:14px;color:var(--ink-500);margin:0;">100% self-contained (<code>imsmanifest.xml</code>, <code>index.html</code>, <code>scorm_api.js</code>, <code>exam_data.js</code>). Zero outbound tracking pixels, zero external fonts/scripts, zero employee PII leaving your LMS.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Psychometric Rigor</h3>
+          <p style="font-size:14px;color:var(--ink-500);margin:0;">Every bank includes 360 scenario-based questions across 6 timed mocks plus an Executive 15-Q Baseline Diagnostic — length-balanced with full per-option production rationales.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Global Subsidiary Parity</h3>
+          <p style="font-size:14px;color:var(--ink-500);margin:0;">Deploy identical AI &amp; finance readiness benchmarks simultaneously across US/UK (<code>en</code>), Japan (<code>ja</code>), LATAM/Spain (<code>es</code>), and Brazil (<code>pt</code>) under one contract.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      window.DESKSIDE_UI.renderShell("enterprise");
+
+      const baseRates = { finance: 199, engineering: 219, allaccess: 249 };
+      const trackNames = {
+        finance: "Finance & FP&A Pack (285 Workbooks + Excel/AI/MBA SCORM)",
+        engineering: "AI & Cloud Engineering Certs SCORM Suite",
+        allaccess: "Full All-Access Enterprise Suite (EN/JA/ES/PT SCORM + 285 Workbooks)",
+      };
+
+      function recalc() {
+        const seats = Number(document.getElementById("seatSlider").value);
+        const track = document.getElementById("trackSelect").value;
+        const hourly = Math.max(25, Number(document.getElementById("rateInput").value) || 85);
+        let disc = 0;
+        if (seats >= 100) disc = 0.25;
+        else if (seats >= 50) disc = 0.18;
+        else if (seats >= 25) disc = 0.10;
+
+        const unit = Math.round(baseRates[track] * (1 - disc));
+        const total = unit * seats;
+        const saveCfi = (497 * seats) - total;
+        const saveMaven = (468 * seats) - total;
+        const prodRoi = Math.round(seats * 2 * 50 * hourly);
+
+        document.getElementById("seatLabel").textContent = `${seats} seats`;
+        document.getElementById("totalQuote").textContent = "$" + total.toLocaleString();
+        document.getElementById("perSeatLine").textContent = `$${unit} / seat / year · ${seats} seats${disc ? ` (${Math.round(disc * 100)}% volume discount applied)` : ""}`;
+        document.getElementById("saveCfi").textContent = "+$" + saveCfi.toLocaleString() + " / yr";
+        document.getElementById("saveMaven").textContent = "+$" + saveMaven.toLocaleString() + " / yr";
+        document.getElementById("prodRoi").textContent = "$" + prodRoi.toLocaleString() + " / yr";
+
+        const subj = encodeURIComponent(`Enterprise SCORM & Seat Quote Request — ${seats} Seats (${trackNames[track]})`);
+        const body = encodeURIComponent(
+          `Hi Matthew,\n\nWe'd like a formal enterprise quote and free SCORM 1.2 sandbox package:\n` +
+          `- Organization / Company: \n` +
+          `- Team Size: ${seats} seats\n` +
+          `- Track: ${trackNames[track]}\n` +
+          `- Estimated Annual License: $${total.toLocaleString()} ($${unit}/seat/yr)\n` +
+          `- LMS Platform (Workday / Cornerstone / SAP / Docebo / Other): \n` +
+          `- Target Languages (EN / JA / ES / PT): \n`
+        );
+        document.getElementById("quoteMailBtn").href = `mailto:matt@gironagency.com?subject=${subj}&body=${body}`;
+      }
+
+      document.getElementById("seatSlider").addEventListener("input", recalc);
+      document.getElementById("trackSelect").addEventListener("change", recalc);
+      document.getElementById("rateInput").addEventListener("input", recalc);
+      recalc();
+    })();
+  </script>
+</body>
+</html>
