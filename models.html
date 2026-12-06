@@ -21,7 +21,7 @@
         <div>
           <span class="code-eyebrow">// live institutional spreadsheet engine · 24 real .xlsx models · 5,411 formulas + echarts + mermaid</span>
           <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">Wall Street Live Excel Workbench &amp; Quantitative Modeling Lab</h1>
-          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Click any cell to edit live formulas (`=D6*(1+'01_Assumptions'!E8)`, `=SUM()`, `=NPV()`, `=IRR()`), watch cross-sheet models recalculate in real time, and pass auto-graded MBA modeling checkpoints.</p>
+          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Click any cell to edit live formulas (<code>=D6*(1+'01_Assumptions'!E8)</code>, <code>=SUM()</code>, <code>=NPV()</code>, <code>=IRR()</code>), watch cross-sheet models recalculate in real time, and pass auto-graded MBA modeling checkpoints.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <div class="view-toggle">
@@ -79,8 +79,8 @@
                 <span style="font-family:var(--font-mono);font-size:11px;color:#93C5FD;">Blue = Hardcoded Input · Black = Formula · Green = Cross-Sheet Link</span>
               </div>
               <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-xs" style="color:#fff;border-color:#475569;" id="btnToggleShowFormulas">fx Show Formulas</button>
-                <button type="button" class="btn btn-outline btn-xs" style="color:#fff;border-color:#475569;" id="btnResetWorkbook">↺ Reset Model</button>
+                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnToggleShowFormulas">fx Show Formulas</button>
+                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnResetWorkbook">↺ Reset Model</button>
               </div>
             </div>
             <div class="xl-formula-bar">
@@ -321,7 +321,10 @@
         const wbData = await res.json();
         engine = new XL.WorkbookEngine(wbData);
         activeSheetIdx = 0;
-        selectedCell = "A1";
+        // Auto-select first live formula cell on tab 1 so the Formula Bar showcases a real formula immediately!
+        const firstSheet = wbData.sheets[0];
+        const firstFxRef = firstSheet && Object.keys(firstSheet.cells).find((r) => firstSheet.cells[r].f);
+        selectedCell = firstFxRef || "C6";
         activeChallengeIdx = -1;
 
         const u = new URL(location.href);
@@ -446,10 +449,15 @@
         const hoverSet = new Set((ch && ch.sheet === sheet.name ? ch.hover_cells : []).map((x) => x.toUpperCase()));
         const targetRef = ch && ch.sheet === sheet.name ? ch.cell.toUpperCase() : null;
 
-        let html = '<table class="xl-table"><thead><tr><th class="xl-corner"></th>';
+        let html = '<table class="xl-table"><colgroup><col style="width:38px;" />';
+        for (let c = 1; c <= sheet.cols; c++) {
+          const w = c === 1 ? 92 : c === 2 ? 236 : 96;
+          html += '<col style="width:' + w + 'px;" />';
+        }
+        html += '</colgroup><thead><tr><th class="xl-corner"></th>';
         for (let c = 1; c <= sheet.cols; c++) {
           const letter = XL.indexToCol(c);
-          html += '<th class="' + (c <= 2 ? "xl-col-wide" : "") + '">' + letter + "</th>";
+          html += "<th>" + letter + "</th>";
         }
         html += "</tr></thead><tbody>";
 

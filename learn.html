@@ -191,9 +191,8 @@
         history.replaceState(null, "", u.toString());
 
         renderCourseSwitcher();
-        await syncCourseProgressFromCloud();
 
-        // Pick target lesson
+        // Pick target lesson and render IMMEDIATELY without blocking on cloud sync
         let idx = 0;
         if (jumpLessonId) {
           const found = activeCourse.lessons.findIndex((l) => l.id === jumpLessonId);
@@ -204,6 +203,7 @@
         renderSidebar();
         renderLesson();
         renderGrowthBridge();
+        syncCourseProgressFromCloud();
 
         // Auto-enroll if signed in
         if (API.getUser()) {
@@ -373,7 +373,7 @@
           (step.formula_or_prompt
             ? '<div class="slide-terminal">' +
               '  <div class="slide-terminal-hdr"><span>' + (isFormula ? "Excel Formula Bar (fx) · Target Cell " + esc(step.cell) : "Copilot / AI Agent Prompt") + '</span>' +
-              '  <button type="button" class="btn btn-outline btn-xs" style="color:#fff;border-color:#475569;padding:3px 9px;" data-copy="' + esc(step.formula_or_prompt) + '" data-copy-label="Formula Copied">Copy</button></div>' +
+              '  <button type="button" class="btn btn-dark-ghost btn-xs" style="padding:3px 9px;" data-copy="' + esc(step.formula_or_prompt) + '" data-copy-label="Formula Copied">Copy</button></div>' +
               '  <pre style="color:' + (isFormula ? "#34D399" : "#93C5FD") + ';font-size:15px;font-weight:700;">' + esc(step.formula_or_prompt) + '</pre>' +
               '</div>'
             : "") +
@@ -574,7 +574,7 @@
           '  </div>' +
           '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           '    <a class="btn btn-primary btn-sm" href="go/' + encodeURIComponent(activeCourse.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Unlock Udemy Coupon →</a>' +
-          '    <a class="btn btn-outline btn-sm" style="color:#fff;border-color:#475569;" href="diagnostic.html?track=' + encodeURIComponent(activeCourse.exam_track || "claude-ccar-f") + '">Take Proctored Exam</a>' +
+          '    <a class="btn btn-dark-ghost btn-sm" href="diagnostic.html?track=' + encodeURIComponent(activeCourse.exam_track || "claude-ccar-f") + '">Take Proctored Exam</a>' +
           '  </div>' +
           '</div>';
       }

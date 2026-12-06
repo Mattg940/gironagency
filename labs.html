@@ -22,7 +22,7 @@
         <div>
           <span class="code-eyebrow">// browser wasm ide · pyodide python 3 + sql.js sqlite3 + esm js harness</span>
           <h1 style="font-size:clamp(26px,3.2vw,38px);margin:4px 0 4px;">93 Auto-Graded Coding Labs &amp; Interactive Python Notebook</h1>
-          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Real `unittest`, `node:assert`, and SQLite3 grading suites from Matthew's Claude Architect, 100-Day Python, and Polyglot courses — synced to Cloudflare D1.</p>
+          <p style="margin:0;color:var(--ink-500);font-size:14.5px;">Real <code>unittest</code>, <code>node:assert</code>, and SQLite3 grading suites from Matthew's Claude Architect, 100-Day Python, and Polyglot courses — synced to Cloudflare D1.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <div class="view-toggle">
@@ -103,8 +103,8 @@
                 <span id="ideRuntimeTag" style="color:#60A5FA;">Pyodide Python 3</span>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-xs" style="color:#E2E8F0;border-color:#334155;" id="btnResetCode">↺ Reset Starter</button>
-                <button type="button" class="btn btn-outline btn-xs" style="color:#FDE68A;border-color:#78350F;" id="btnLoadSol">Load Solution</button>
+                <button type="button" class="btn btn-dark-ghost btn-xs" id="btnResetCode">↺ Reset Starter</button>
+                <button type="button" class="btn btn-dark-ghost btn-xs" style="color:#FDE68A;border-color:#B45309;" id="btnLoadSol">Load Solution</button>
                 <button type="button" class="btn btn-emerald btn-xs" id="btnRunTests">▶ Run &amp; Auto-Grade (Ctrl+Enter)</button>
               </div>
             </div>
@@ -252,7 +252,6 @@
       async function loadLabsIndex() {
         const res = await fetch("content/labs/index.json");
         labsIndex = await res.json();
-        await syncCloudLabProgress();
 
         const qs = new URLSearchParams(location.search);
         const initTrack = qs.get("track");
@@ -262,7 +261,9 @@
             b.classList.toggle("active", b.getAttribute("data-track") === initTrack);
           });
         }
+        // Render all 93 labs and open first lab immediately, sync D1 progress in parallel
         applyLabFilters();
+        syncCloudLabProgress();
         if (initLab) {
           const match = labsIndex.labs.find((l) => l.id === initLab || l.id.endsWith(initLab));
           if (match) { await selectLab(match.id); return; }
