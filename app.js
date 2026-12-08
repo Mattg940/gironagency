@@ -189,7 +189,7 @@
         (dismissed ? "" :
           '<div class="announce-bar no-print" id="announceBar">' +
           '  <div class="announce-inner">' +
-          '    <span>New Program: Enroll in <a href="learn.html?course=claude-architect">Claude Certified Architect — Foundations</a> or <a href="learn.html?course=mba-financial-modeling">MBA Wall Street Financial Modeling</a></span>' +
+          '    <span>New: <a href="diagnostic.html">72 Interactive Practice Exam Tracks</a> now live across AI, Cloud, Security (CISA, CySA+, AWS SCS-C03), DevOps &amp; Finance (FINRA SIE)</span>' +
           '    <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss">' + ICONS.x + '</button>' +
           '  </div>' +
           '</div>') +

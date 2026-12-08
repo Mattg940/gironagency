@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certification Exam Center — DeskSide Academy</title>
-  <meta name="description" content="Take timed proctored certification exams, guided study sessions, and adaptive spaced-repetition reviews across 26 AI, Cloud, Engineering, and Finance tracks." />
+  <meta name="description" content="Take timed proctored certification exams, guided study sessions, and adaptive spaced-repetition reviews across 72 AI, Cloud, Security, Programming, Finance, and Licensing tracks." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206f" />
+  <link rel="stylesheet" href="styles.css?v=20261208a" />
 </head>
 <body>
   <div id="siteHeader"></div>
@@ -18,7 +18,7 @@
     <div class="container">
       <span class="eyebrow">// certification readiness &amp; exam simulation</span>
       <h1 style="font-size:clamp(28px,3.2vw,40px);margin:8px 0 8px;">Certification Exam Center</h1>
-      <p style="margin:0;color:var(--ink-500);font-size:15.5px;max-width:66ch;">Benchmark exam readiness across 26 AI, Cloud, Engineering, and Finance certification tracks with timed simulations, domain diagnostics, adaptive review, and verifiable completion certificates.</p>
+      <p style="margin:0;color:var(--ink-500);font-size:15.5px;max-width:72ch;">Benchmark exam readiness across <strong id="heroTrackCount">72</strong> AI, Cloud, Security, Programming, Finance, and Licensing practice test tracks with timed simulations, domain diagnostics, adaptive review, and verifiable completion certificates.</p>
     </div>
   </section>
 
@@ -45,12 +45,16 @@
           </div>
           <div>
             <label class="eyebrow" style="display:block;margin-bottom:5px;">Search Tracks</label>
-            <input type="search" id="trackSearch" class="input" placeholder="Claude, AWS, Azure, SQL, Finance..." style="width:100%;" />
+            <input type="search" id="trackSearch" class="input" placeholder="Claude, CISA, AWS, AZ-104, CySA+, FINRA, Python, SAT..." style="width:100%;" />
           </div>
           <div>
             <label class="eyebrow" style="display:block;margin-bottom:5px;">Provider</label>
             <select id="vendorFilter" style="width:100%;"><option value="all">All Providers</option></select>
           </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <div id="categoryPills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <span id="trackMatchCount" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);white-space:nowrap;"></span>
         </div>
       </div>
 
@@ -99,8 +103,8 @@
   <div id="siteFooter"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="config.js?v=20261206f"></script>
-  <script src="app.js?v=20261206f"></script>
+  <script src="config.js?v=20261208a"></script>
+  <script src="app.js?v=20261208a"></script>
   <script>
     (function () {
       const UI = window.DESKSIDE_UI;
@@ -108,16 +112,39 @@
       const esc = UI.esc;
       UI.renderShell("diagnostic");
 
-      let allTracks = [], session = null;
+      let allTracks = [], session = null, activeCat = "all";
+      const CAT_ORDER = ["AI & Agents", "Security & Audit", "Cloud & DevOps", "Data & Analytics", "Programming", "Finance & Markets", "Academic & Licensing"];
+
+      function renderCategoryPills() {
+        const counts = {};
+        allTracks.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
+        const ordered = CAT_ORDER.filter((c) => counts[c]).concat(Object.keys(counts).filter((c) => !CAT_ORDER.includes(c)).sort());
+        const host = document.getElementById("categoryPills");
+        host.innerHTML =
+          '<button type="button" class="pill-btn' + (activeCat === "all" ? " active" : "") + '" data-cat="all">All (' + allTracks.length + ')</button>' +
+          ordered.map((c) => '<button type="button" class="pill-btn' + (activeCat === c ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + ' (' + counts[c] + ')</button>').join("");
+        host.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+          activeCat = b.getAttribute("data-cat");
+          renderCategoryPills();
+          renderTracks();
+        }));
+      }
 
       async function loadTracks() {
         const res = await API.apiFetch("/api/exams/tracks");
         allTracks = res.tracks || [];
+        const heroEl = document.getElementById("heroTrackCount");
+        if (heroEl && allTracks.length) heroEl.textContent = String(allTracks.length);
         const vendors = Array.from(new Set(allTracks.map((t) => t.vendor))).sort();
-        document.getElementById("vendorFilter").innerHTML = '<option value="all">All Providers (' + allTracks.length + ')</option>' + vendors.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
+        document.getElementById("vendorFilter").innerHTML = '<option value="all">All Providers (' + vendors.length + ')</option>' + vendors.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
         const qs = new URLSearchParams(location.search);
         const initTrack = qs.get("track");
         if (initTrack && allTracks.some((t) => t.slug === initTrack)) document.getElementById("trackSearch").value = initTrack.replace(/-/g, " ");
+        const initCat = qs.get("cat");
+        if (initCat && allTracks.some((t) => t.category.toLowerCase() === initCat.toLowerCase())) {
+          activeCat = allTracks.find((t) => t.category.toLowerCase() === initCat.toLowerCase()).category;
+        }
+        renderCategoryPills();
         renderTracks();
       }
 
@@ -125,10 +152,13 @@
         const q = document.getElementById("trackSearch").value.trim().toLowerCase();
         const v = document.getElementById("vendorFilter").value;
         const filtered = allTracks.filter((t) => {
+          if (activeCat !== "all" && t.category !== activeCat) return false;
           if (v !== "all" && t.vendor !== v) return false;
-          if (q && !(t.title.toLowerCase().includes(q) || t.exam_code.toLowerCase().includes(q) || t.vendor.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, "-")))) return false;
+          if (q && !(t.title.toLowerCase().includes(q) || t.exam_code.toLowerCase().includes(q) || t.vendor.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, "-")))) return false;
           return true;
         });
+        const cntEl = document.getElementById("trackMatchCount");
+        if (cntEl) cntEl.textContent = "Showing " + filtered.length + " of " + allTracks.length + " tracks";
         const host = document.getElementById("tracksGrid");
         host.innerHTML = filtered.map((t) => {
           const scoreBadge = t.best_score != null
@@ -142,7 +172,7 @@
             '    <div style="display:flex;gap:5px;flex-shrink:0;">' + scoreBadge + dueBadge + '</div>' +
             '  </div>' +
             '  <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:700;margin:0 0 8px;line-height:1.35;">' + esc(t.title) + '</h3>' +
-            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:16px;">Passing Score: ' + t.pass_score + '% · ' + t.time_limit_min + ' min</div>' +
+            '  <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-500);margin-bottom:16px;">' + esc(t.category) + ' · Pass ' + t.pass_score + '% · ' + t.time_limit_min + ' min</div>' +
             '  <div style="margin-top:auto;display:flex;gap:8px;">' +
             '    <button type="button" class="btn btn-dark btn-xs" style="flex:1;" data-start-track="' + esc(t.slug) + '">Start Exam</button>' +
             '    <a class="btn btn-outline btn-xs" href="go/' + encodeURIComponent(t.udemy_slug || "udemy") + '/" target="_blank" rel="noopener">Full Suite</a>' +

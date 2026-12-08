@@ -693,7 +693,7 @@ async function handleApi(request, env, ctx) {
   if (path === "/api/exams/tracks" && method === "GET") {
     const user = await getSessionUser(request, env);
     const tracks = await env.ACADEMY_DB.prepare(
-      `SELECT * FROM exam_tracks ORDER BY CASE vendor WHEN 'Anthropic' THEN 1 WHEN 'DeskSide Finance' THEN 2 WHEN 'AWS' THEN 3 WHEN 'Microsoft' THEN 4 ELSE 5 END, title`
+      `SELECT * FROM exam_tracks ORDER BY CASE vendor WHEN 'Anthropic' THEN 1 WHEN 'ISACA' THEN 2 WHEN 'FINRA' THEN 3 WHEN 'ServiceNow' THEN 4 WHEN 'DeskSide Finance' THEN 5 WHEN 'DeskSide AI' THEN 6 WHEN 'AWS' THEN 7 WHEN 'Microsoft' THEN 8 WHEN 'CompTIA' THEN 9 WHEN 'Google Cloud' THEN 10 WHEN 'Databricks' THEN 11 WHEN 'Snowflake' THEN 12 WHEN 'NVIDIA' THEN 13 WHEN 'IAPP' THEN 14 WHEN 'Linux Foundation' THEN 15 WHEN 'CNCF' THEN 16 WHEN 'HashiCorp' THEN 17 WHEN 'GitHub' THEN 18 WHEN 'Python Institute' THEN 19 WHEN 'Oracle' THEN 20 WHEN 'MongoDB' THEN 21 ELSE 22 END, title`
     ).all();
 
     let bestByTrack = {};

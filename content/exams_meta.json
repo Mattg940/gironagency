@@ -1,13 +1,13 @@
 {
-  "total_questions": 4680,
-  "track_count": 26,
+  "total_questions": 12960,
+  "track_count": 72,
   "tracks": [
     {
       "slug": "claude-ccar-f",
       "title": "Claude Certified Architect \u2014 Foundations (CCAR-F)",
       "vendor": "Anthropic",
       "exam_code": "CCAR-F",
-      "category": "AI Architecture",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 120,
       "question_count": 180,
@@ -26,7 +26,7 @@
       "title": "Claude Certified Associate \u2014 Foundations (CCAO-F)",
       "vendor": "Anthropic",
       "exam_code": "CCAO-F",
-      "category": "AI Fluency",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 90,
       "question_count": 180,
@@ -46,7 +46,7 @@
       "title": "Claude Certified Developer \u2014 Foundations (CCDV-F)",
       "vendor": "Anthropic",
       "exam_code": "CCDV-F",
-      "category": "AI Engineering",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 120,
       "question_count": 180,
@@ -68,7 +68,7 @@
       "title": "Claude Certified Architect \u2014 Professional (CCAR-P)",
       "vendor": "Anthropic",
       "exam_code": "CCAR-P",
-      "category": "AI Architecture",
+      "category": "AI & Agents",
       "pass_score": 75,
       "time_limit_min": 130,
       "question_count": 180,
@@ -85,11 +85,31 @@
       "udemy_slug": "ccar-p"
     },
     {
+      "slug": "agentic-ai-architect",
+      "title": "Enterprise Agentic AI & Multi-Agent Systems",
+      "vendor": "DeskSide AI",
+      "exam_code": "AGENT-2027",
+      "category": "AI & Agents",
+      "pass_score": 72,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Agent Design Patterns and Orchestration",
+        "Agent Foundations and Architecture",
+        "Business Value and Operating Model",
+        "Evaluation, Observability and Reliability",
+        "Security, Safety and Governance",
+        "Tools, Protocols and Platforms"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
       "slug": "aws-aif-c01",
       "title": "AWS Certified AI Practitioner (AIF-C01)",
       "vendor": "AWS",
       "exam_code": "AIF-C01",
-      "category": "Cloud AI",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 90,
       "question_count": 180,
@@ -104,11 +124,48 @@
       "udemy_slug": "udemy"
     },
     {
+      "slug": "aws-aib-c01",
+      "title": "AWS AI Business Strategist (AIB-C01)",
+      "vendor": "AWS",
+      "exam_code": "AIB-C01",
+      "category": "AI & Agents",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "AI Fundamentals and Literacy",
+        "AI Governance and Responsible AI Leadership",
+        "AI Strategy and Business Value Creation",
+        "Business Readiness, Leadership, and AI Transformation"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-aip-c01",
+      "title": "AWS Certified Generative AI Developer \u2014 Pro (AIP-C01)",
+      "vendor": "AWS",
+      "exam_code": "AIP-C01",
+      "category": "AI & Agents",
+      "pass_score": 75,
+      "time_limit_min": 150,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "AI Safety, Security, and Governance",
+        "Foundation Model Integration, Data Management, and Compliance",
+        "Implementation and Integration",
+        "Operational Efficiency and Optimization for GenAI Applications",
+        "Testing, Validation, and Troubleshooting"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
       "slug": "aws-mla-c01",
       "title": "AWS Certified Machine Learning Engineer Associate (MLA-C01)",
       "vendor": "AWS",
       "exam_code": "MLA-C01",
-      "category": "Cloud AI",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 130,
       "question_count": 180,
@@ -122,29 +179,11 @@
       "udemy_slug": "udemy"
     },
     {
-      "slug": "aws-dea-c01",
-      "title": "AWS Certified Data Engineer Associate (DEA-C01)",
-      "vendor": "AWS",
-      "exam_code": "DEA-C01",
-      "category": "Data Engineering",
-      "pass_score": 72,
-      "time_limit_min": 130,
-      "question_count": 180,
-      "domain_count": 4,
-      "domains": [
-        "Data Ingestion and Transformation",
-        "Data Operations and Support",
-        "Data Security and Governance",
-        "Data Store Management"
-      ],
-      "udemy_slug": "udemy"
-    },
-    {
       "slug": "ms-ai-901",
       "title": "Microsoft Azure AI Fundamentals (AI-901)",
       "vendor": "Microsoft",
       "exam_code": "AI-901",
-      "category": "Cloud AI",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 60,
       "question_count": 180,
@@ -160,7 +199,7 @@
       "title": "Microsoft Azure AI Agent Developer (AI-103)",
       "vendor": "Microsoft",
       "exam_code": "AI-103",
-      "category": "AI Engineering",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 100,
       "question_count": 180,
@@ -179,7 +218,7 @@
       "title": "Microsoft Azure AI Cloud Developer (AI-200)",
       "vendor": "Microsoft",
       "exam_code": "AI-200",
-      "category": "AI Engineering",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 100,
       "question_count": 180,
@@ -193,46 +232,11 @@
       "udemy_slug": "udemy"
     },
     {
-      "slug": "ms-sc-500",
-      "title": "Microsoft AI Security Specialist (SC-500)",
-      "vendor": "Microsoft",
-      "exam_code": "SC-500",
-      "category": "AI Security",
-      "pass_score": 70,
-      "time_limit_min": 100,
-      "question_count": 180,
-      "domain_count": 4,
-      "domains": [
-        "Manage and monitor security posture",
-        "Manage identity, access, and governance",
-        "Secure compute and AI workloads",
-        "Secure storage, databases, and networking"
-      ],
-      "udemy_slug": "udemy"
-    },
-    {
-      "slug": "ms-dp-700",
-      "title": "Microsoft Fabric Data Engineer Associate (DP-700)",
-      "vendor": "Microsoft",
-      "exam_code": "DP-700",
-      "category": "Data Engineering",
-      "pass_score": 70,
-      "time_limit_min": 100,
-      "question_count": 180,
-      "domain_count": 3,
-      "domains": [
-        "Implement and Manage an Analytics Solution",
-        "Ingest and Transform Data",
-        "Monitor and Optimize an Analytics Solution"
-      ],
-      "udemy_slug": "udemy"
-    },
-    {
       "slug": "gcp-genai-leader",
       "title": "Google Cloud Generative AI Leader",
       "vendor": "Google Cloud",
       "exam_code": "GenAI-Leader",
-      "category": "Cloud AI",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 90,
       "question_count": 180,
@@ -250,7 +254,7 @@
       "title": "Google Cloud Professional Machine Learning Engineer",
       "vendor": "Google Cloud",
       "exam_code": "GCP-PMLE",
-      "category": "Cloud AI",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 120,
       "question_count": 180,
@@ -270,7 +274,7 @@
       "title": "Databricks Generative AI Engineer Associate",
       "vendor": "Databricks",
       "exam_code": "DB-GenAI",
-      "category": "Data & AI",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 90,
       "question_count": 180,
@@ -286,23 +290,20 @@
       "udemy_slug": "udemy"
     },
     {
-      "slug": "databricks-dea",
-      "title": "Databricks Data Engineer Associate",
+      "slug": "databricks-mla",
+      "title": "Databricks Machine Learning Associate",
       "vendor": "Databricks",
-      "exam_code": "DB-DEA",
-      "category": "Data Engineering",
+      "exam_code": "DB-MLA",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 90,
       "question_count": 180,
-      "domain_count": 7,
+      "domain_count": 4,
       "domains": [
-        "Data Ingestion and Loading",
-        "Data Transformation and Modeling",
-        "Databricks Intelligence Platform",
-        "Governance and Security",
-        "Implementing CI/CD",
-        "Troubleshooting, Monitoring, and Optimization",
-        "Working with Lakeflow Jobs"
+        "Databricks Machine Learning",
+        "ML Workflows & Data Processing",
+        "Model Deployment & Monitoring",
+        "Model Development"
       ],
       "udemy_slug": "udemy"
     },
@@ -311,7 +312,7 @@
       "title": "Snowflake SnowPro Specialty: Gen AI (GES-C01)",
       "vendor": "Snowflake",
       "exam_code": "GES-C01",
-      "category": "Data & AI",
+      "category": "AI & Agents",
       "pass_score": 75,
       "time_limit_min": 115,
       "question_count": 180,
@@ -329,7 +330,7 @@
       "title": "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)",
       "vendor": "NVIDIA",
       "exam_code": "NCA-GENL",
-      "category": "AI Infrastructure",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 60,
       "question_count": 180,
@@ -344,38 +345,40 @@
       "udemy_slug": "udemy"
     },
     {
-      "slug": "comptia-secai",
-      "title": "CompTIA SecAI+ AI Security Specialist (CY0-001)",
-      "vendor": "CompTIA",
-      "exam_code": "CY0-001",
-      "category": "AI Security",
-      "pass_score": 75,
-      "time_limit_min": 90,
+      "slug": "nvidia-aiio",
+      "title": "NVIDIA-Certified Associate: AI Infrastructure & Ops (NCA-AIIO)",
+      "vendor": "NVIDIA",
+      "exam_code": "NCA-AIIO",
+      "category": "AI & Agents",
+      "pass_score": 70,
+      "time_limit_min": 60,
       "question_count": 180,
-      "domain_count": 4,
+      "domain_count": 3,
       "domains": [
-        "AI Governance, Risk, and Compliance",
-        "AI-Assisted Security",
-        "Basic AI Concepts Related to Cybersecurity",
-        "Securing AI Systems"
+        "AI Infrastructure",
+        "AI Operations",
+        "Essential AI Knowledge"
       ],
       "udemy_slug": "udemy"
     },
     {
-      "slug": "iapp-aigp",
-      "title": "IAPP Artificial Intelligence Governance Professional (AIGP)",
-      "vendor": "IAPP",
-      "exam_code": "AIGP",
-      "category": "AI Governance",
+      "slug": "nvidia-genm",
+      "title": "NVIDIA-Certified Associate: Multimodal Gen AI (NCA-GENM)",
+      "vendor": "NVIDIA",
+      "exam_code": "NCA-GENM",
+      "category": "AI & Agents",
       "pass_score": 70,
-      "time_limit_min": 180,
+      "time_limit_min": 60,
       "question_count": 180,
-      "domain_count": 4,
+      "domain_count": 7,
       "domains": [
-        "Understanding How Laws, Standards and Frameworks Apply to AI",
-        "Understanding How to Govern AI Deployment and Use",
-        "Understanding How to Govern AI Development",
-        "Understanding the Foundations of AI Governance"
+        "Core Machine Learning and AI Knowledge",
+        "Data Analysis and Visualization",
+        "Experimentation",
+        "Multimodal Data",
+        "Performance Optimization",
+        "Software Development and Engineering",
+        "Trustworthy AI"
       ],
       "udemy_slug": "udemy"
     },
@@ -384,7 +387,7 @@
       "title": "Linux Foundation Model Context Protocol Associate (MCPA)",
       "vendor": "Linux Foundation",
       "exam_code": "MCPA",
-      "category": "AI Engineering",
+      "category": "AI & Agents",
       "pass_score": 72,
       "time_limit_min": 90,
       "question_count": 180,
@@ -403,7 +406,7 @@
       "title": "GitHub Copilot Certification (GH-300)",
       "vendor": "GitHub",
       "exam_code": "GH-300",
-      "category": "Coding & DevOps",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 100,
       "question_count": 180,
@@ -423,7 +426,7 @@
       "title": "Python Institute Certified AI Engineer (PCEI-30-01)",
       "vendor": "Python Institute",
       "exam_code": "PCEI-30-01",
-      "category": "Coding & DevOps",
+      "category": "AI & Agents",
       "pass_score": 70,
       "time_limit_min": 90,
       "question_count": 180,
@@ -439,23 +442,20 @@
       "udemy_slug": "udemy"
     },
     {
-      "slug": "oracle-sql-1z0-071",
-      "title": "Oracle Database SQL Certified Associate (1Z0-071)",
-      "vendor": "Oracle",
-      "exam_code": "1Z0-071",
-      "category": "Data Engineering",
-      "pass_score": 68,
-      "time_limit_min": 120,
+      "slug": "finra-sie",
+      "title": "FINRA Securities Industry Essentials (SIE)",
+      "vendor": "FINRA",
+      "exam_code": "SIE",
+      "category": "Finance & Markets",
+      "pass_score": 70,
+      "time_limit_min": 105,
       "question_count": 180,
-      "domain_count": 7,
+      "domain_count": 4,
       "domains": [
-        "Aggregating Data Using Group Functions (GROUP BY / HAVING)",
-        "DDL, Constraints, Views, Sequences, Indexes & Synonyms",
-        "DML Statements, Transactions & Controlling User Access",
-        "Displaying Data from Multiple Tables (Joins & Self-Joins)",
-        "Relational Database Concepts & Restricting/Sorting Data (SELECT)",
-        "Single-Row, Conversion & Conditional Functions",
-        "Subqueries and SET Operators (UNION / INTERSECT / MINUS)"
+        "Knowledge of Capital Markets",
+        "Overview of the Regulatory Framework",
+        "Understanding Products and Their Risks",
+        "Understanding Trading, Customer Accounts and Prohibited Activities"
       ],
       "udemy_slug": "udemy"
     },
@@ -464,7 +464,7 @@
       "title": "MBA Financial Analysis & Wall Street Modeling Mastery",
       "vendor": "DeskSide Finance",
       "exam_code": "MBA-FM-2027",
-      "category": "Wall Street & CFO",
+      "category": "Finance & Markets",
       "pass_score": 75,
       "time_limit_min": 90,
       "question_count": 180,
@@ -484,7 +484,7 @@
       "title": "Zero-to-CFO Excel AI, Copilot & Python Certification",
       "vendor": "DeskSide Finance",
       "exam_code": "CFO-XL-2027",
-      "category": "Wall Street & CFO",
+      "category": "Finance & Markets",
       "pass_score": 75,
       "time_limit_min": 90,
       "question_count": 180,
@@ -498,6 +498,912 @@
         "Python in Excel and Advanced Analysis"
       ],
       "udemy_slug": "vault"
+    },
+    {
+      "slug": "copilot-excel-agents",
+      "title": "Microsoft Copilot for Excel & Autonomous AI Agents",
+      "vendor": "DeskSide Finance",
+      "exam_code": "CPLT-XL-2027",
+      "category": "Finance & Markets",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Agent Mode & Native Copilot Architecture",
+        "Data Cleaning, Python & SKILL.md Standards",
+        "Enterprise Commercial & FP&A Playbooks",
+        "Multi-Model Orchestration & Prompt Engineering",
+        "Office Scripts & Power Automate Flows",
+        "Purview Security, DLP, EDP & Agent Governance"
+      ],
+      "udemy_slug": "vault"
+    },
+    {
+      "slug": "python-excel-analytics",
+      "title": "Python in Excel (=PY) & Quantitative Data Science",
+      "vendor": "DeskSide Finance",
+      "exam_code": "PYXL-2027",
+      "category": "Finance & Markets",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Executive Visualization (Seaborn & Matplotlib)",
+        "Machine Learning with Scikit-Learn in Excel",
+        "Optimization, NetworkX, NLP & Production Governance",
+        "Pandas ETL, Cleaning & Multi-Table Merging",
+        "Python in Excel (=PY()) Architecture & xl() I/O",
+        "Statistical Testing, Monte Carlo & Time Series"
+      ],
+      "udemy_slug": "vault"
+    },
+    {
+      "slug": "isaca-cisa",
+      "title": "ISACA Certified Information Systems Auditor (CISA)",
+      "vendor": "ISACA",
+      "exam_code": "CISA",
+      "category": "Security & Audit",
+      "pass_score": 75,
+      "time_limit_min": 180,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Governance and Management of IT",
+        "Information Systems Acquisition, Development and Implementation",
+        "Information Systems Auditing Process",
+        "Information Systems Operations and Business Resilience",
+        "Protection of Information Assets"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-scs-c03",
+      "title": "AWS Certified Security \u2014 Specialty (SCS-C03)",
+      "vendor": "AWS",
+      "exam_code": "SCS-C03",
+      "category": "Security & Audit",
+      "pass_score": 75,
+      "time_limit_min": 170,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Data Protection",
+        "Detection",
+        "Identity and Access Management",
+        "Incident Response",
+        "Infrastructure Security",
+        "Security Foundations and Governance"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "comptia-cysa-cs0004",
+      "title": "CompTIA CySA+ Cybersecurity Analyst (CS0-004)",
+      "vendor": "CompTIA",
+      "exam_code": "CS0-004",
+      "category": "Security & Audit",
+      "pass_score": 75,
+      "time_limit_min": 165,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Incident Response and Management",
+        "Reporting and Communication",
+        "Security Operations",
+        "Vulnerability Management"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "comptia-secai",
+      "title": "CompTIA SecAI+ AI Security Specialist (CY0-001)",
+      "vendor": "CompTIA",
+      "exam_code": "CY0-001",
+      "category": "Security & Audit",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "AI Governance, Risk, and Compliance",
+        "AI-Assisted Security",
+        "Basic AI Concepts Related to Cybersecurity",
+        "Securing AI Systems"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-sc-500",
+      "title": "Microsoft AI Security Specialist (SC-500)",
+      "vendor": "Microsoft",
+      "exam_code": "SC-500",
+      "category": "Security & Audit",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Manage and monitor security posture",
+        "Manage identity, access, and governance",
+        "Secure compute and AI workloads",
+        "Secure storage, databases, and networking"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "iapp-aigp",
+      "title": "IAPP Artificial Intelligence Governance Professional (AIGP)",
+      "vendor": "IAPP",
+      "exam_code": "AIGP",
+      "category": "Security & Audit",
+      "pass_score": 70,
+      "time_limit_min": 180,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Understanding How Laws, Standards and Frameworks Apply to AI",
+        "Understanding How to Govern AI Deployment and Use",
+        "Understanding How to Govern AI Development",
+        "Understanding the Foundations of AI Governance"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "github-gh500",
+      "title": "GitHub Advanced Security Certification (GH-500)",
+      "vendor": "GitHub",
+      "exam_code": "GH-500",
+      "category": "Security & Audit",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Configure and use Code Security (formerly Code Scanning with CodeQL)",
+        "Configure and use Secret Protection (formerly secret scanning)",
+        "Configure and use supply chain security (formerly Dependabot/Dependency Review)",
+        "Describe GitHub Security suites, features, and ecosystem",
+        "GitHub Security suites administration",
+        "Security operations: best practices, prioritization, and remediation"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pces",
+      "title": "Python Institute Certified Security Engineer (PCES-30-01)",
+      "vendor": "Python Institute",
+      "exam_code": "PCES-30-01",
+      "category": "Security & Audit",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "IT Systems Security",
+        "Python for Security Operations",
+        "Secure Development & Implementation in Python",
+        "Security Essentials"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-az-104",
+      "title": "Microsoft Azure Administrator Associate (AZ-104)",
+      "vendor": "Microsoft",
+      "exam_code": "AZ-104",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Deploy and manage Azure compute resources",
+        "Implement and manage storage",
+        "Implement and manage virtual networking",
+        "Manage Azure identities and governance",
+        "Monitor and maintain Azure resources"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "servicenow-csa",
+      "title": "ServiceNow Certified System Administrator (CSA)",
+      "vendor": "ServiceNow",
+      "exam_code": "CSA",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Configuring Applications for Collaboration",
+        "Data Migration and Integration",
+        "Database Management and Platform Security",
+        "Instance Configuration",
+        "Platform Overview and Navigation",
+        "Self-Service and Automation"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-dva-c02",
+      "title": "AWS Certified Developer \u2014 Associate (DVA-C02)",
+      "vendor": "AWS",
+      "exam_code": "DVA-C02",
+      "category": "Cloud & DevOps",
+      "pass_score": 72,
+      "time_limit_min": 130,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Deployment",
+        "Development with AWS Services",
+        "Security",
+        "Troubleshooting and Optimization"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "cncf-cka",
+      "title": "CNCF Certified Kubernetes Administrator (CKA v1.37)",
+      "vendor": "CNCF",
+      "exam_code": "CKA",
+      "category": "Cloud & DevOps",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Cluster Architecture, Installation and Configuration",
+        "Services and Networking",
+        "Storage",
+        "Troubleshooting",
+        "Workloads and Scheduling"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "cncf-ckad",
+      "title": "CNCF Certified Kubernetes Application Developer (CKAD v1.37)",
+      "vendor": "CNCF",
+      "exam_code": "CKAD",
+      "category": "Cloud & DevOps",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Application Deployment",
+        "Application Design and Build",
+        "Application Environment, Configuration and Security",
+        "Application Observability and Maintenance",
+        "Services and Networking"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "hashicorp-tf-004",
+      "title": "HashiCorp Terraform Associate (004 / TF 1.12)",
+      "vendor": "HashiCorp",
+      "exam_code": "TF-004",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 8,
+      "domains": [
+        "Core Terraform workflow",
+        "HCP Terraform",
+        "Infrastructure as Code (IaC) with Terraform",
+        "Maintain infrastructure with Terraform",
+        "Terraform configuration",
+        "Terraform fundamentals",
+        "Terraform modules",
+        "Terraform state management"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "github-gh200",
+      "title": "GitHub Actions Certification (GH-200)",
+      "vendor": "GitHub",
+      "exam_code": "GH-200",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Author and maintain actions",
+        "Author and manage workflows",
+        "Consume and troubleshoot workflows",
+        "Manage GitHub Actions for the enterprise",
+        "Secure and optimize automation"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "github-gh100",
+      "title": "GitHub Administration Certification (GH-100)",
+      "vendor": "GitHub",
+      "exam_code": "GH-100",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Administer GitHub Enterprise environment",
+        "Implement secure software development and compliance",
+        "Manage GitHub Actions",
+        "Manage GitHub identities and access",
+        "Monitor and optimize GitHub usage"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "github-gh900",
+      "title": "GitHub Foundations Certification (GH-900)",
+      "vendor": "GitHub",
+      "exam_code": "GH-900",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Apply modern development practices",
+        "Collaborate using GitHub",
+        "Explore the GitHub community",
+        "Manage projects with GitHub",
+        "Understand Git and GitHub basics",
+        "Understand privacy, security, and administration",
+        "Work with GitHub repositories"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aws-dea-c01",
+      "title": "AWS Certified Data Engineer Associate (DEA-C01)",
+      "vendor": "AWS",
+      "exam_code": "DEA-C01",
+      "category": "Data & Analytics",
+      "pass_score": 72,
+      "time_limit_min": 130,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Data Ingestion and Transformation",
+        "Data Operations and Support",
+        "Data Security and Governance",
+        "Data Store Management"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-dp-700",
+      "title": "Microsoft Fabric Data Engineer Associate (DP-700)",
+      "vendor": "Microsoft",
+      "exam_code": "DP-700",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 3,
+      "domains": [
+        "Implement and Manage an Analytics Solution",
+        "Ingest and Transform Data",
+        "Monitor and Optimize an Analytics Solution"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ms-dp-300",
+      "title": "Microsoft Azure Database Administrator Associate (DP-300)",
+      "vendor": "Microsoft",
+      "exam_code": "DP-300",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Configure and manage automation of tasks",
+        "Implement a secure environment",
+        "Monitor, configure, and optimize database resources",
+        "Plan and configure a high availability and disaster recovery (HA/DR) environment",
+        "Plan and implement data platform resources"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "gcp-prof-de",
+      "title": "Google Cloud Professional Data Engineer",
+      "vendor": "Google Cloud",
+      "exam_code": "GCP-PDE",
+      "category": "Data & Analytics",
+      "pass_score": 72,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Design Data Processing Systems",
+        "Ingest and Process Data",
+        "Maintain and Automate Data Workloads",
+        "Prepare and Use Data for Analysis",
+        "Store Data"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "databricks-dea",
+      "title": "Databricks Data Engineer Associate",
+      "vendor": "Databricks",
+      "exam_code": "DB-DEA",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Data Ingestion and Loading",
+        "Data Transformation and Modeling",
+        "Databricks Intelligence Platform",
+        "Governance and Security",
+        "Implementing CI/CD",
+        "Troubleshooting, Monitoring, and Optimization",
+        "Working with Lakeflow Jobs"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "snowflake-core",
+      "title": "Snowflake SnowPro Core Certification (COF-C03)",
+      "vendor": "Snowflake",
+      "exam_code": "COF-C03",
+      "category": "Data & Analytics",
+      "pass_score": 75,
+      "time_limit_min": 115,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Account Management and Data Governance",
+        "Data Collaboration",
+        "Data Loading, Unloading, and Connectivity",
+        "Performance Optimization, Querying, and Transformation",
+        "Snowflake AI Data Cloud Features and Architecture"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "oracle-sql-1z0-071",
+      "title": "Oracle Database SQL Certified Associate (1Z0-071)",
+      "vendor": "Oracle",
+      "exam_code": "1Z0-071",
+      "category": "Data & Analytics",
+      "pass_score": 68,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Aggregating Data Using Group Functions (GROUP BY / HAVING)",
+        "DDL, Constraints, Views, Sequences, Indexes & Synonyms",
+        "DML Statements, Transactions & Controlling User Access",
+        "Displaying Data from Multiple Tables (Joins & Self-Joins)",
+        "Relational Database Concepts & Restricting/Sorting Data (SELECT)",
+        "Single-Row, Conversion & Conditional Functions",
+        "Subqueries and SET Operators (UNION / INTERSECT / MINUS)"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "mongodb-c100dev",
+      "title": "MongoDB Certified Associate Developer (C100DEV)",
+      "vendor": "MongoDB",
+      "exam_code": "C100DEV",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 75,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Aggregation Framework Pipelines",
+        "CRUD Operations (MQL & Drivers)",
+        "Indexes & Query Performance Tuning",
+        "MongoDB Overview & Document Data Modeling",
+        "Replication, Sharding, Transactions & Atlas Tools"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcad",
+      "title": "Python Institute Certified Associate Data Analyst (PCAD-31-02)",
+      "vendor": "Python Institute",
+      "exam_code": "PCAD-31-02",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Data Acquisition and Pre-Processing",
+        "Data Analysis and Modeling",
+        "Data Communication and Visualization",
+        "Programming and Database Skills (Python & SQL)",
+        "Statistical Analysis"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pced",
+      "title": "Python Institute Entry-Level Data Analyst (PCED-30-02)",
+      "vendor": "Python Institute",
+      "exam_code": "PCED-30-02",
+      "category": "Data & Analytics",
+      "pass_score": 70,
+      "time_limit_min": 65,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Communicating Insights and Reporting",
+        "Introduction to Data and Data Analysis Concepts",
+        "Python Basics for Data Analysis",
+        "Working with Data and Performing Simple Analyses"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcep",
+      "title": "Python Institute Entry-Level Programmer (PCEP-30-03)",
+      "vendor": "Python Institute",
+      "exam_code": "PCEP-30-03",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Computer Programming and Python Fundamentals",
+        "Control Flow: Conditional Blocks and Loops",
+        "Data Collections: Lists, Tuples, Sets, Dictionaries, and Strings",
+        "File Handling and Module Imports",
+        "Functions and Exceptions"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcap",
+      "title": "Python Institute Associate Programmer (PCAP-31-04)",
+      "vendor": "Python Institute",
+      "exam_code": "PCAP-31-04",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 65,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Advanced Python Constructs and I/O",
+        "Exceptions",
+        "Modules and Packages",
+        "Object-Oriented Programming",
+        "Strings",
+        "Testing, Debugging, Collaborative Development, and AI Assistance"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcpp1",
+      "title": "Python Institute Professional Programmer 1 (PCPP1-32-102)",
+      "vendor": "Python Institute",
+      "exam_code": "PCPP1-32-102",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Abstract Classes, Metaclasses, and Exception Groups",
+        "Advanced Object-Oriented Programming and Core Syntax",
+        "Advanced Text Processing, String Formatting, and Security",
+        "Code Development and Maintenance: Conventions, Best Practices, and Standardization",
+        "Collaborative Engineering and AI-Assisted Development",
+        "Communication with Services and Logging",
+        "Data Modeling, Object Mechanics, and Type Systems"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcpp2",
+      "title": "Python Institute Professional Systems Engineering (PCPP2-32-202)",
+      "vendor": "Python Institute",
+      "exam_code": "PCPP2-32-202",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 8,
+      "domains": [
+        "Advanced Control Flow & Functional Constructs",
+        "Advanced Data Structures & Module Architecture",
+        "Debugging, memory and performance profiling",
+        "Environment, Tooling & Packaging",
+        "Object-Oriented Programming & Metaprogramming",
+        "Operational Security",
+        "Parallel and Asynchronous Processing",
+        "Web Frameworks & Observability"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "python-pcea",
+      "title": "Python Institute Automation & Testing Engineer (PCEA-30-01)",
+      "vendor": "Python Institute",
+      "exam_code": "PCEA-30-01",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Basic Command-Line Automation with Python",
+        "Basic File and Data Automation",
+        "Basic Web and API Automation",
+        "Fundamentals of Automation",
+        "Logging and Monitoring Essentials",
+        "Scheduling, Notifications, and Reporting"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "certiport-its-303",
+      "title": "Certiport IT Specialist: Python (ITS-303)",
+      "vendor": "Certiport",
+      "exam_code": "ITS-303",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Code Documentation and Structure",
+        "Flow Control with Decisions and Loops",
+        "Input and Output Operations",
+        "Operations Using Modules and Tools",
+        "Operations using Data Types and Operators",
+        "Troubleshooting and Error Handling"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "oracle-java-25",
+      "title": "Oracle Certified Professional: Java SE 25 (1Z0-831)",
+      "vendor": "Oracle",
+      "exam_code": "1Z0-831",
+      "category": "Programming",
+      "pass_score": 68,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 10,
+      "domains": [
+        "Applying Object-Oriented Principles in Java Programs",
+        "Developing Applications with Localization Support",
+        "Handling Date, Time, Text, Numeric, and Boolean Values",
+        "Implementing Exception Handling",
+        "Implementing Multithreading for Concurrent Code Execution (Virtual Threads & Scoped Values)",
+        "Implementing Program Flow Control & Pattern Matching",
+        "Packaging and Deploying Java Code (JPMS & Module Imports)",
+        "Performing Input and Output Operations (I/O & NIO.2)"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "js-jse-40-01",
+      "title": "JavaScript Institute Entry-Level Programmer (JSE-40-01)",
+      "vendor": "JS Institute",
+      "exam_code": "JSE-40-01",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 60,
+      "question_count": 180,
+      "domain_count": 6,
+      "domains": [
+        "Basics of JavaScript and Computer Programming",
+        "Control Flow \u2013 Conditional Execution and Loops",
+        "Errors, Exceptions, Debugging, and Troubleshooting",
+        "Functions",
+        "Operators and User Interaction",
+        "Variables, Data Types, Type Casting, and Comments"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "js-jsa-41-01",
+      "title": "JavaScript Institute Associate Programmer (JSA-41-01)",
+      "vendor": "JS Institute",
+      "exam_code": "JSA-41-01",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 65,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Advanced Function Usage (Closures, this, Async/Promises)",
+        "Built-In Objects (Arrays, Maps, Sets, JSON, RegExp, Math)",
+        "Classes and Class-Based Approach",
+        "Classless Objects"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "cpp-cpa-21-02",
+      "title": "C++ Institute Certified Associate Programmer (CPA-21-02)",
+      "vendor": "C++ Institute",
+      "exam_code": "CPA-21-02",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 65,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "C++ Basics, Types, Operators & Flow Control",
+        "Classes, Objects, Constructors, Destructors & Static/Friend Members",
+        "Functions, Parameter Passing, Pointers & Memory Management",
+        "Inheritance, Polymorphism, Virtual Methods & Operator Overloading",
+        "Strings, Namespaces, Conversions & Exceptions"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "cpp-22-02",
+      "title": "C++ Institute Certified Professional Programmer (CPP-22-02)",
+      "vendor": "C++ Institute",
+      "exam_code": "CPP-22-02",
+      "category": "Programming",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Advanced I/O Streams & Formatting",
+        "Function/Class Templates & Specialization",
+        "STL Functional Library & Utilities",
+        "STL Non-Modifying, Modifying, Sorting & Merge Algorithms",
+        "STL Sequential & Associative Containers + Adapters"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "aapc-cpc",
+      "title": "AAPC Certified Professional Coder (CPC Medical Coding)",
+      "vendor": "AAPC",
+      "exam_code": "CPC",
+      "category": "Academic & Licensing",
+      "pass_score": 70,
+      "time_limit_min": 120,
+      "question_count": 180,
+      "domain_count": 7,
+      "domains": [
+        "Anatomy & Medical Terminology",
+        "Anesthesia & Modifiers",
+        "CPT Surgery & Integumentary",
+        "Evaluation & Management (E/M)",
+        "HCPCS Level II & Compliance",
+        "ICD-10-CM Guidelines",
+        "Radiology, Pathology & Medicine"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "digital-sat",
+      "title": "Digital SAT Complete Adaptive Prep",
+      "vendor": "College Board",
+      "exam_code": "SAT",
+      "category": "Academic & Licensing",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 8,
+      "domains": [
+        "Math - Advanced Math",
+        "Math - Algebra",
+        "Math - Geometry and Trigonometry",
+        "Math - Problem-Solving and Data Analysis",
+        "Reading & Writing - Craft and Structure",
+        "Reading & Writing - Expression of Ideas",
+        "Reading & Writing - Information and Ideas",
+        "Reading & Writing - Standard English Conventions"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ati-teas-7",
+      "title": "ATI TEAS 7 Nursing & Allied Health Entrance",
+      "vendor": "ATI Nursing",
+      "exam_code": "TEAS-7",
+      "category": "Academic & Licensing",
+      "pass_score": 75,
+      "time_limit_min": 110,
+      "question_count": 180,
+      "domain_count": 62,
+      "domains": [
+        "English and Language Usage (E.1.1)",
+        "English and Language Usage (E.1.2)",
+        "English and Language Usage (E.1.3)",
+        "English and Language Usage (E.2.1)",
+        "English and Language Usage (E.2.2)",
+        "English and Language Usage (E.2.3)",
+        "English and Language Usage (E.3.1)",
+        "English and Language Usage (E.3.2)"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "asvab-afqt",
+      "title": "ASVAB & AFQT Military Entrance Exam Mastery",
+      "vendor": "DoD / ASVAB",
+      "exam_code": "ASVAB",
+      "category": "Academic & Licensing",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 67,
+      "domains": [
+        "Arithmetic Reasoning (AR - AFQT) - area coverage",
+        "Arithmetic Reasoning (AR - AFQT) - average speed",
+        "Arithmetic Reasoning (AR - AFQT) - combined work",
+        "Arithmetic Reasoning (AR - AFQT) - counting",
+        "Arithmetic Reasoning (AR - AFQT) - discounts",
+        "Arithmetic Reasoning (AR - AFQT) - distance and time",
+        "Arithmetic Reasoning (AR - AFQT) - fuel economy",
+        "Arithmetic Reasoning (AR - AFQT) - inventory"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "ged-complete",
+      "title": "GED High School Equivalency Complete Prep",
+      "vendor": "GED Testing",
+      "exam_code": "GED",
+      "category": "Academic & Licensing",
+      "pass_score": 70,
+      "time_limit_min": 100,
+      "question_count": 180,
+      "domain_count": 179,
+      "domains": [
+        "Mathematical Reasoning - Absolute value and grouping",
+        "Mathematical Reasoning - Adapting a threshold discount model",
+        "Mathematical Reasoning - Adding signed fractions",
+        "Mathematical Reasoning - Approximating a quadratic root",
+        "Mathematical Reasoning - At least one success without replacement",
+        "Mathematical Reasoning - Choosing a graph after inequality solving",
+        "Mathematical Reasoning - Combining terms in two variables",
+        "Mathematical Reasoning - Composite rectangle and semicircle"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "spanish-cefr",
+      "title": "Spanish Language Proficiency (CEFR A1\u2013C1)",
+      "vendor": "DeskSide Languages",
+      "exam_code": "CEFR-ES",
+      "category": "Academic & Licensing",
+      "pass_score": 70,
+      "time_limit_min": 75,
+      "question_count": 180,
+      "domain_count": 17,
+      "domains": [
+        "A1: Gender, Plurals & Articles",
+        "A1: Greetings & Introductions",
+        "A1: Numbers, Dates & Telling Time",
+        "A1: Pronunciation & Orthography",
+        "A1: Regular Present Tense (-ar, -er, -ir)",
+        "A1: Ser vs Estar",
+        "A2: Food, Dining & Ordering",
+        "A2: Gustar & Similar Verbs"
+      ],
+      "udemy_slug": "udemy"
     }
   ]
 }
