@@ -1,5 +1,5 @@
 {
-  "total": 93,
+  "total": 143,
   "tracks": [
     {
       "slug": "claude-architect",
@@ -25,6 +25,39 @@
         "python",
         "javascript",
         "sql"
+      ]
+    },
+    {
+      "slug": "enterprise-engineering",
+      "name": "Enterprise Data & Finance Engineering",
+      "count": 24,
+      "languages": [
+        "python",
+        "sql"
+      ]
+    },
+    {
+      "slug": "agentic-ai-enterprise",
+      "name": "AI Agents in Production",
+      "count": 10,
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "slug": "genai-developer",
+      "name": "GenAI Application Engineering",
+      "count": 8,
+      "languages": [
+        "javascript"
+      ]
+    },
+    {
+      "slug": "ai-business-strategy",
+      "name": "AI Business Case & Governance",
+      "count": 8,
+      "languages": [
+        "javascript"
       ]
     }
   ],
@@ -1457,6 +1490,783 @@
         "SQLite 3",
         "Analytics",
         "Window Functions"
+      ]
+    },
+    {
+      "id": "ent_py_01_idempotent_ledger_posting",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "Python \u00b7 Idempotent Ledger Posting for Payment Events",
+      "concepts": [
+        "idempotency keys",
+        "exactly-once effects",
+        "integer cents",
+        "input validation"
+      ]
+    },
+    {
+      "id": "ent_py_02_pii_log_redaction",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 PII Redaction for Log Lines with Luhn Validation",
+      "concepts": [
+        "regular expressions",
+        "Luhn checksum",
+        "data privacy",
+        "replacement callbacks"
+      ]
+    },
+    {
+      "id": "ent_py_03_retry_backoff_schedule",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 15,
+      "title": "Python \u00b7 Retry Schedule with Exponential Backoff, Cap and Jitter",
+      "concepts": [
+        "exponential backoff",
+        "jitter",
+        "dependency injection",
+        "integer arithmetic"
+      ]
+    },
+    {
+      "id": "ent_py_04_client_rate_limiter",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Python \u00b7 Token-Bucket Rate Limiter per API Client",
+      "concepts": [
+        "rate limiting",
+        "token bucket",
+        "injected clock",
+        "exact arithmetic"
+      ]
+    },
+    {
+      "id": "ent_py_05_rbac_access_check",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Python \u00b7 Role-Based Access Check with Inheritance and Explicit Deny",
+      "concepts": [
+        "authorization",
+        "RBAC",
+        "graph traversal",
+        "wildcard matching",
+        "deny overrides"
+      ]
+    },
+    {
+      "id": "ent_py_06_audit_hash_chain",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 Tamper-Evident Audit Trail with a SHA-256 Hash Chain",
+      "concepts": [
+        "hash chains",
+        "SHA-256",
+        "canonical JSON",
+        "audit logging"
+      ]
+    },
+    {
+      "id": "ent_py_07_data_quality_gate",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 30,
+      "title": "Python \u00b7 Data-Quality Gate for an Inbound Supplier File",
+      "concepts": [
+        "data validation",
+        "data contracts",
+        "structured reports",
+        "type checking"
+      ]
+    },
+    {
+      "id": "ent_py_08_three_way_match",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 Three-Way Match for Accounts Payable Invoices",
+      "concepts": [
+        "accounts payable",
+        "tolerances",
+        "basis points",
+        "integer cents",
+        "exception routing"
+      ]
+    },
+    {
+      "id": "ent_py_09_support_sla_clock",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 Support SLA Clock in Business Hours",
+      "concepts": [
+        "datetime arithmetic",
+        "business calendars",
+        "SLA measurement",
+        "boundary conditions"
+      ]
+    },
+    {
+      "id": "ent_py_10_shared_cost_allocation",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "Python \u00b7 Shared-Cost Allocation by Largest Remainder",
+      "concepts": [
+        "cost allocation",
+        "largest remainder method",
+        "integer cents",
+        "deterministic tie-breaking"
+      ]
+    },
+    {
+      "id": "ent_py_11_bank_reconciliation",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 Bank Reconciliation with a Date Window",
+      "concepts": [
+        "reconciliation",
+        "one-to-one matching",
+        "date windows",
+        "deterministic ordering"
+      ]
+    },
+    {
+      "id": "ent_py_12_circuit_breaker",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "python",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "Python \u00b7 Circuit Breaker for a Flaky Dependency",
+      "concepts": [
+        "circuit breaker",
+        "state machine",
+        "injected clock",
+        "resilience"
+      ]
+    },
+    {
+      "id": "ent_sql_01_ar_aging_buckets",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "SQL \u00b7 Accounts-Receivable Aging by Customer",
+      "concepts": [
+        "date arithmetic",
+        "conditional aggregation",
+        "LEFT JOIN",
+        "as-of reporting"
+      ]
+    },
+    {
+      "id": "ent_sql_02_duplicate_vendor_groups",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 30,
+      "title": "SQL \u00b7 Duplicate Vendor Detection with a Survivor Record",
+      "concepts": [
+        "string normalization",
+        "self-join",
+        "recursive CTE",
+        "connected components",
+        "ROW_NUMBER"
+      ]
+    },
+    {
+      "id": "ent_sql_03_top_products_by_region",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "SQL \u00b7 Top Products per Region, Keeping Ties",
+      "concepts": [
+        "window functions",
+        "RANK",
+        "partitioned totals",
+        "percent of total"
+      ]
+    },
+    {
+      "id": "ent_sql_04_daily_cash_position",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "SQL \u00b7 Daily Cash Position and First Minimum-Balance Breach",
+      "concepts": [
+        "recursive calendar",
+        "running total",
+        "window MIN",
+        "cross join"
+      ]
+    },
+    {
+      "id": "ent_sql_05_budget_vs_actual_variance",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "SQL \u00b7 Budget versus Actual Variance by Department",
+      "concepts": [
+        "full outer join with UNION",
+        "pre-aggregation",
+        "integer threshold test",
+        "NULL handling"
+      ]
+    },
+    {
+      "id": "ent_sql_06_scd2_point_in_time_join",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "SQL \u00b7 Point-in-Time Join to a Slowly Changing Dimension",
+      "concepts": [
+        "SCD type 2",
+        "range join",
+        "half-open intervals",
+        "ROW_NUMBER"
+      ]
+    },
+    {
+      "id": "ent_sql_07_segregation_of_duties",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 20,
+      "title": "SQL \u00b7 Segregation-of-Duties Test on Vendor Payments",
+      "concepts": [
+        "data normalization",
+        "UNION ALL",
+        "LEFT JOIN",
+        "audit controls"
+      ]
+    },
+    {
+      "id": "ent_sql_08_mrr_movement_bridge",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 30,
+      "title": "SQL \u00b7 Monthly Recurring Revenue Movement Bridge",
+      "concepts": [
+        "recursive month series",
+        "point-in-time snapshot",
+        "self-join on period",
+        "CASE classification"
+      ]
+    },
+    {
+      "id": "ent_sql_09_cohort_retention",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "SQL \u00b7 Signup Cohort Retention, Months 1 to 3",
+      "concepts": [
+        "cohort analysis",
+        "month arithmetic",
+        "COUNT DISTINCT",
+        "NULL versus zero"
+      ]
+    },
+    {
+      "id": "ent_sql_10_outage_windows",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 25,
+      "title": "SQL \u00b7 Outage Windows from Per-Minute Health Checks",
+      "concepts": [
+        "gaps and islands",
+        "ROW_NUMBER",
+        "deduplication",
+        "epoch arithmetic"
+      ]
+    },
+    {
+      "id": "ent_sql_11_three_way_match_exceptions",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 30,
+      "title": "SQL \u00b7 Three-Way Match Exceptions for Accounts Payable",
+      "concepts": [
+        "anti-join",
+        "running total",
+        "integer tolerance test",
+        "UNION ALL"
+      ]
+    },
+    {
+      "id": "ent_sql_12_org_headcount_payroll_rollup",
+      "track_slug": "enterprise-engineering",
+      "track_name": "Enterprise Data & Finance Engineering (24 Labs)",
+      "course_slug": "",
+      "language": "sql",
+      "difficulty": "Advanced",
+      "minutes": 30,
+      "title": "SQL \u00b7 Headcount and Payroll Roll-Up Through the Reporting Tree",
+      "concepts": [
+        "recursive CTE",
+        "hierarchy closure",
+        "effective-dated lookup",
+        "aggregation"
+      ]
+    },
+    {
+      "id": "agent_lab_01_agent_loop_with_stop_conditions",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 01: Agent loop with stop conditions",
+      "concepts": [
+        "Agent loop",
+        "Stop conditions",
+        "Cost and time limits"
+      ]
+    },
+    {
+      "id": "agent_lab_02_tool_schema_and_validation",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 02: Tool schema and validation",
+      "concepts": [
+        "Tool schemas",
+        "Input validation",
+        "Error contracts"
+      ]
+    },
+    {
+      "id": "agent_lab_03_router_and_orchestrator",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 03: Router and orchestrator",
+      "concepts": [
+        "Routing",
+        "Orchestrator and workers",
+        "Cost trade-offs"
+      ]
+    },
+    {
+      "id": "agent_lab_04_human_approval_gate",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 04: Human approval gate",
+      "concepts": [
+        "Human approval",
+        "Idempotency",
+        "Audit trail"
+      ]
+    },
+    {
+      "id": "agent_lab_05_context_budget_and_compaction",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 05: Context budget and compaction",
+      "concepts": [
+        "Context budget",
+        "Compaction",
+        "Memory"
+      ]
+    },
+    {
+      "id": "agent_lab_06_prompt_injection_defense",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 06: Prompt injection defense",
+      "concepts": [
+        "Prompt injection",
+        "Trust boundaries",
+        "Output checks"
+      ]
+    },
+    {
+      "id": "agent_lab_07_least_privilege_tool_policy",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 07: Least-privilege tool policy",
+      "concepts": [
+        "Least privilege",
+        "Tool policy",
+        "Authorization"
+      ]
+    },
+    {
+      "id": "agent_lab_08_trajectory_evaluation_harness",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 08: Trajectory evaluation harness",
+      "concepts": [
+        "Evaluation",
+        "Trajectory scoring",
+        "Regression gates"
+      ]
+    },
+    {
+      "id": "agent_lab_09_trace_and_cost_report",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 09: Trace and cost report",
+      "concepts": [
+        "Tracing",
+        "Cost reporting",
+        "Observability"
+      ]
+    },
+    {
+      "id": "agent_lab_10_agent_roi_and_risk_scorecard",
+      "track_slug": "agentic-ai-enterprise",
+      "track_name": "AI Agents in Production (10 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 40,
+      "title": "Lab 10: Agent ROI and risk scorecard",
+      "concepts": [
+        "ROI",
+        "Risk scoring",
+        "Portfolio decisions"
+      ]
+    },
+    {
+      "id": "genai_lab_01_chunking_strategies",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 01: Chunking strategies",
+      "concepts": [
+        "RAG",
+        "Chunking",
+        "Retrieval quality"
+      ]
+    },
+    {
+      "id": "genai_lab_02_hybrid_search_and_rerank",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 02: Hybrid search, metadata filters and reranking",
+      "concepts": [
+        "Hybrid search",
+        "Reranking",
+        "Relevance"
+      ]
+    },
+    {
+      "id": "genai_lab_03_context_budget_and_pruning",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 03: Token budget and context pruning",
+      "concepts": [
+        "Context window",
+        "Pruning",
+        "Token budget"
+      ]
+    },
+    {
+      "id": "genai_lab_04_resilient_model_client",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 04: Resilient model client",
+      "concepts": [
+        "Retries",
+        "Timeouts",
+        "Fallback models"
+      ]
+    },
+    {
+      "id": "genai_lab_05_agent_loop_safeguards",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 05: Agent loop safeguards",
+      "concepts": [
+        "Agent safeguards",
+        "Loop limits",
+        "Tool errors"
+      ]
+    },
+    {
+      "id": "genai_lab_06_guardrail_pipeline",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 06: Guardrail pipeline (defense in depth)",
+      "concepts": [
+        "Guardrails",
+        "PII handling",
+        "Policy checks"
+      ]
+    },
+    {
+      "id": "genai_lab_07_semantic_cache",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 07: Semantic cache",
+      "concepts": [
+        "Semantic cache",
+        "Cost control",
+        "Invalidation"
+      ]
+    },
+    {
+      "id": "genai_lab_08_rag_evaluation_harness",
+      "track_slug": "genai-developer",
+      "track_name": "GenAI Application Engineering (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Advanced",
+      "minutes": 35,
+      "title": "Lab 08: RAG evaluation harness",
+      "concepts": [
+        "RAG evaluation",
+        "Groundedness",
+        "Test sets"
+      ]
+    },
+    {
+      "id": "aibiz_lab_01_roi_calculator",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 01 \u2014 AI ROI Calculator: Modeled Value vs Cash Actually Saved",
+      "concepts": [
+        "ROI",
+        "Payback",
+        "Sensitivity"
+      ]
+    },
+    {
+      "id": "aibiz_lab_02_baseline_and_kpi_scorecard",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 02 \u2014 Baselines First: Building a KPI Scorecard That Survives Scrutiny",
+      "concepts": [
+        "Baselines",
+        "KPIs",
+        "Scorecards"
+      ]
+    },
+    {
+      "id": "aibiz_lab_03_use_case_prioritization",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 03 \u2014 Portfolio Review: Scale, Pause, Terminate, or \"AI Is Not the Right Tool\"",
+      "concepts": [
+        "Prioritization",
+        "Weighted scoring",
+        "Portfolio"
+      ]
+    },
+    {
+      "id": "aibiz_lab_04_build_buy_partner",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 04 \u2014 Build, Buy or Partner: Finding the Deciding Factor",
+      "concepts": [
+        "Build, buy or partner",
+        "Decision criteria",
+        "TCO"
+      ]
+    },
+    {
+      "id": "aibiz_lab_05_risk_classification_triage",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 05 \u2014 Risk Classification and Triage: Which AI Uses Wait, and What Each Tier Requires",
+      "concepts": [
+        "Risk tiers",
+        "Triage rules",
+        "Governance"
+      ]
+    },
+    {
+      "id": "aibiz_lab_06_shadow_ai_register",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 06 \u2014 The Shadow AI Register: Approved, Blocked, Under Evaluation",
+      "concepts": [
+        "Shadow AI",
+        "Inventory",
+        "Controls"
+      ]
+    },
+    {
+      "id": "aibiz_lab_07_readiness_and_maturity",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 07 \u2014 Readiness, Maturity, Gaps and a Pathway You Can Fund",
+      "concepts": [
+        "Readiness",
+        "Maturity model",
+        "Gap analysis"
+      ]
+    },
+    {
+      "id": "aibiz_lab_08_pricing_model_break_even",
+      "track_slug": "ai-business-strategy",
+      "track_name": "AI Business Case & Governance (8 Labs)",
+      "course_slug": "",
+      "language": "javascript",
+      "difficulty": "Intermediate",
+      "minutes": 25,
+      "title": "Lab 08 \u2014 Pricing Models and Break-Even Volume",
+      "concepts": [
+        "Pricing models",
+        "Break-even",
+        "Unit economics"
       ]
     }
   ]

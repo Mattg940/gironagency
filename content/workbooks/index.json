@@ -431,5 +431,437 @@
       "Python_PY_Lab",
       "Churn_Risk_Scorecard"
     ]
+  },
+  {
+    "id": "47_M47_31_Debt_Covenants_Leverage_Headroom_Stress",
+    "title": "Credit Agreement Covenants: Total/Net/First-Lien Leverage, FCCR & Headroom Cushion",
+    "file_name": "M47_31_Debt_Covenants_Leverage_Headroom_Stress.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 167,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Capital_Stack",
+      "02_Maintenance_Covs",
+      "03_EBITDA_Cushion",
+      "04_Breach_Remediation"
+    ]
+  },
+  {
+    "id": "47_M47_37_Corporate_Liquidity_Revolver_Sizing_Stress",
+    "title": "Corporate Liquidity Architecture: Revolver Commitment Fees, Borrowing Base & Stress Tests",
+    "file_name": "M47_37_Corporate_Liquidity_Revolver_Sizing_Stress.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 301,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Seasonal_Cash_Need",
+      "02_ABL_Borrowing_Base",
+      "03_Fee_Availability",
+      "04_Severe_Recession"
+    ]
+  },
+  {
+    "id": "47_M47_36_Interest_Rate_Swap_Cap_Treasury_Hedging",
+    "title": "Corporate Debt Hedging: SOFR Interest Rate Swaps, Rate Caps & Floating-to-Fixed Payoffs",
+    "file_name": "M47_36_Interest_Rate_Swap_Cap_Treasury_Hedging.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 544,
+    "challenge_count": 6,
+    "sheets": [
+      "01_SOFR_Forward_Curve",
+      "02_PayFixed_Swap",
+      "03_Rate_Cap_Premium",
+      "04_Hedging_Comparison"
+    ]
+  },
+  {
+    "id": "47_M47_38_Institutional_Credit_Committee_Underwriting_Memo",
+    "title": "Tier 3 Capstone: Institutional Credit Committee Underwriting & Downside Recovery Model",
+    "file_name": "M47_38_Institutional_Credit_Committee_Underwriting_Memo.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 238,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Credit_Summary",
+      "02_Base_vs_Downside",
+      "03_Rating_Cov_Matrix",
+      "04_Credit_Committee"
+    ]
+  },
+  {
+    "id": "47_M47_30_Synthetic_Credit_Rating_Engine_2026",
+    "title": "Synthetic Moody's/S&P Credit Rating Engine & 2026 Default Spread Matrix",
+    "file_name": "M47_30_Synthetic_Credit_Rating_Engine_2026.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 155,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Damodaran_2026_Spreads",
+      "02_Issuer_Coverage",
+      "03_Rating_Migration",
+      "04_Cost_of_Debt_Bridge"
+    ]
+  },
+  {
+    "id": "47_M47_14_Liquidity_Solvency_Activity_Ratio_Suite",
+    "title": "Liquidity, Solvency & Activity Ratios: Current, Quick, Cash & Asset Efficiency",
+    "file_name": "M47_14_Liquidity_Solvency_Activity_Ratio_Suite.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Treasury & Credit",
+    "sheet_count": 4,
+    "formula_count": 203,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Statements",
+      "02_Liquidity_Solvency",
+      "03_Turnover_Efficiency",
+      "04_Sector_Bench"
+    ]
+  },
+  {
+    "id": "47_M47_16_ROIC_vs_WACC_Economic_Profit_EVA",
+    "title": "ROIC vs. WACC & Economic Value Added (EVA): Operating vs. Financing Invested Capital",
+    "file_name": "M47_16_ROIC_vs_WACC_Economic_Profit_EVA.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 253,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Inputs_2026",
+      "02_IC_Dual_Method",
+      "03_NOPAT_ROIC_EVA",
+      "04_Sector_Spread"
+    ]
+  },
+  {
+    "id": "47_M47_41_FCFF_vs_FCFE_Dual_Reconciliation_DCF",
+    "title": "FCFF (Enterprise) vs. FCFE (Equity) Dual-Reconciliation 2-Stage DCF Model",
+    "file_name": "M47_41_FCFF_vs_FCFE_Dual_Reconciliation_DCF.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 180,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Forecast_3Stmt",
+      "02_FCFF_WACC_DCF",
+      "03_FCFE_Ke_DCF",
+      "04_Dual_Reconciliation"
+    ]
+  },
+  {
+    "id": "47_M47_42_DCF_MidYear_Stub_and_Terminal_Value_CrossCheck",
+    "title": "Wall Street DCF Precision: Stub Periods, Mid-Year Convention & Reinvestment Terminal Check",
+    "file_name": "M47_42_DCF_MidYear_Stub_and_Terminal_Value_CrossCheck.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 174,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Valuation_Dates",
+      "02_Stub_MidYear_DCF",
+      "03_TV_ROIC_CrossCheck",
+      "04_Implied_Multiple"
+    ]
+  },
+  {
+    "id": "47_M47_43_Damodaran_Global_Cost_of_Capital_CRP_Lambda",
+    "title": "Global Cost of Capital (2026): Sovereign Default Spreads, Country Risk Premium & Lambda",
+    "file_name": "M47_43_Damodaran_Global_Cost_of_Capital_CRP_Lambda.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 112,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Damodaran_2026_CRP",
+      "02_Revenue_Lambda_ERP",
+      "03_BottomUp_Beta_WACC",
+      "04_Local_vs_USD_WACC"
+    ]
+  },
+  {
+    "id": "47_M47_44_Sum_of_the_Parts_SOTP_Conglomerate_Valuation",
+    "title": "Sum-of-the-Parts (SOTP) Break-Up Valuation & Quantifying the Conglomerate Discount",
+    "file_name": "M47_44_Sum_of_the_Parts_SOTP_Conglomerate_Valuation.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 131,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Segment_Financials",
+      "02_Sector_Multiples_26",
+      "03_SOTP_Breakup_Bridge",
+      "04_Discount_Unlock"
+    ]
+  },
+  {
+    "id": "47_M47_33_Share_Buybacks_vs_Dividends_EPS_Accretion",
+    "title": "Share Buybacks vs. Dividends: Earnings Yield Rule, EPS Accretion & True Value Creation",
+    "file_name": "M47_33_Share_Buybacks_vs_Dividends_EPS_Accretion.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Valuation & Capital Allocation",
+    "sheet_count": 4,
+    "formula_count": 150,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Capital_Return_Inputs",
+      "02_Buyback_EPS_Matrix",
+      "03_Intrinsic_Value_Test",
+      "04_Dividend_vs_Repo"
+    ]
+  },
+  {
+    "id": "47_M47_64_MA_Earnouts_Contingent_Consideration_Model",
+    "title": "M&A Deal Structuring: Earnouts, Contingent Consideration & Milestone Payout Bridges",
+    "file_name": "M47_64_MA_Earnouts_Contingent_Consideration_Model.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 140,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Deal_Terms_Grid",
+      "02_Earnout_Payoff_Tree",
+      "03_ASC805_FairValue",
+      "04_Buyer_Seller_IRR"
+    ]
+  },
+  {
+    "id": "47_M47_65_MA_Synergy_Phasing_DisSynergy_ROIC_Bridge",
+    "title": "M&A Value Creation: Cost/Revenue Synergy Phasing, Costs-to-Achieve & Dis-Synergy Risk",
+    "file_name": "M47_65_MA_Synergy_Phasing_DisSynergy_ROIC_Bridge.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 152,
+    "challenge_count": 5,
+    "sheets": [
+      "01_Synergy_Buckets",
+      "02_3Yr_PhaseIn_CTA",
+      "03_NPV_Synergy_vs_Prem",
+      "04_DisSynergy_Stress"
+    ]
+  },
+  {
+    "id": "47_M47_66_Corporate_SpinOff_CarveOut_Valuation",
+    "title": "Corporate Spin-Offs, Equity Carve-Outs & Tax-Free Section 355 Value Unlock",
+    "file_name": "M47_66_Corporate_SpinOff_CarveOut_Valuation.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 132,
+    "challenge_count": 5,
+    "sheets": [
+      "01_RemainCo_SpinCo",
+      "02_Stranded_Costs_Debt",
+      "03_Sec355_Tax_vs_Sale",
+      "04_Shareholder_Unlock"
+    ]
+  },
+  {
+    "id": "47_M47_67_Leveraged_and_Dividend_Recapitalization",
+    "title": "Leveraged Recapitalization & PE Dividend Recap: Debt Capacity, Liquidity & Sponsor MOIC",
+    "file_name": "M47_67_Leveraged_and_Dividend_Recapitalization.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 144,
+    "challenge_count": 5,
+    "sheets": [
+      "01_PrePost_CapStack",
+      "02_Sources_Uses_Recap",
+      "03_Credit_Cov_Check",
+      "04_Sponsor_DPI_IRR"
+    ]
+  },
+  {
+    "id": "47_M47_68_LBO_Value_Creation_Bridge_and_Management_MIP",
+    "title": "PE LBO Value Creation Attribution Bridge (EBITDA, Multiple & Deleveraging) + Management MIP",
+    "file_name": "M47_68_LBO_Value_Creation_Bridge_and_Management_MIP.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 147,
+    "challenge_count": 5,
+    "sheets": [
+      "01_LBO_Entry_Exit",
+      "02_3Driver_ValueBridge",
+      "03_Mgmt_Rollover_MIP",
+      "04_Gross_vs_Net_IRR"
+    ]
+  },
+  {
+    "id": "47_M47_70_Chapter11_DIP_Financing_Recovery_Waterfall",
+    "title": "Chapter 11 Reorganization: DIP Financing, Exit Facility & Absolute Priority Recovery Waterfall",
+    "file_name": "M47_70_Chapter11_DIP_Financing_Recovery_Waterfall.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "M&A & Private Equity",
+    "sheet_count": 4,
+    "formula_count": 309,
+    "challenge_count": 5,
+    "sheets": [
+      "01_PrePetition_Claims",
+      "02_DIP_Admin_Priority",
+      "03_APR_Waterfall_Grid",
+      "04_Cramdown_Sens"
+    ]
+  },
+  {
+    "id": "47_M47_10_SEC_RegG_NonGAAP_Adjusted_EBITDA_Audit",
+    "title": "Auditing Management Non-GAAP Adjusted EBITDA & FCF Under SEC Regulation G C&DIs",
+    "file_name": "M47_10_SEC_RegG_NonGAAP_Adjusted_EBITDA_Audit.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 101,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Earnings_Release",
+      "02_SEC_CDI_Audit",
+      "03_Clean_EBITDA_Bridge",
+      "04_Red_Flag_Score"
+    ]
+  },
+  {
+    "id": "47_M47_17_Quality_of_Earnings_QoE_Normalization",
+    "title": "Buy-Side Quality of Earnings (QoE): Sustainable EBITDA & Working Capital Peg Audit",
+    "file_name": "M47_17_Quality_of_Earnings_QoE_Normalization.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 214,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Trial_GL_Summary",
+      "02_QoE_EBITDA_Bridge",
+      "03_Customer_Conc",
+      "04_NWC_Peg_Calc"
+    ]
+  },
+  {
+    "id": "47_M47_23_Segment_Reporting_ASC280_Mix_Decomposition",
+    "title": "ASC 280 Segment Reporting Forensics: Revenue Mix, Margin Drag & Unallocated Corporate",
+    "file_name": "M47_23_Segment_Reporting_ASC280_Mix_Decomposition.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 151,
+    "challenge_count": 6,
+    "sheets": [
+      "01_ASC280_Segments",
+      "02_Mix_vs_Rate_Bridge",
+      "03_Corporate_Overhead",
+      "04_Segment_ROA"
+    ]
+  },
+  {
+    "id": "47_M47_08_Goodwill_Impairment_and_RD_Capitalization",
+    "title": "Intangible Assets, Goodwill Impairment Tests & Damodaran R&D Capitalization",
+    "file_name": "M47_08_Goodwill_Impairment_and_RD_Capitalization.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 140,
+    "challenge_count": 6,
+    "sheets": [
+      "01_RD_History_10Yr",
+      "02_RD_Asset_Amort",
+      "03_Adjusted_EBIT_ROIC",
+      "04_Goodwill_Test"
+    ]
+  },
+  {
+    "id": "47_M47_09_Stock_Based_Comp_SBC_Dilution_Audit",
+    "title": "Stock-Based Compensation (ASC 718): 3-Statement Flow, Real Economic Cost & Dilution",
+    "file_name": "M47_09_Stock_Based_Comp_SBC_Dilution_Audit.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 131,
+    "challenge_count": 6,
+    "sheets": [
+      "01_SBC_Grant_Vest",
+      "02_3Stmt_SBC_Flow",
+      "03_GAAP_vs_NonGAAP",
+      "04_True_FCF_Dilution"
+    ]
+  },
+  {
+    "id": "47_M47_24_Negative_Working_Capital_and_Peer_Efficiency",
+    "title": "Negative Working Capital Moats & Cross-Sector Cash Cycle Peer Benchmarking",
+    "file_name": "M47_24_Negative_Working_Capital_and_Peer_Efficiency.xlsx",
+    "download_url": "",
+    "course_slug": "mba-financial-modeling",
+    "course_title": "MBA Wall Street Modeling",
+    "category": "Reporting Quality & Controls",
+    "sheet_count": 4,
+    "formula_count": 107,
+    "challenge_count": 6,
+    "sheets": [
+      "01_Peer_WC_Data",
+      "02_Negative_WC_Engine",
+      "03_Growth_Cash_Unlock",
+      "04_Damodaran_Bench"
+    ]
   }
 ]

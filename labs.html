@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coding Labs &amp; Interactive Notebook — DeskSide Academy</title>
-  <meta name="description" content="Solve 93 real Python, SQL, and JavaScript coding exercises with automated test suites and an interactive browser notebook." />
+  <meta name="description" content="Solve 143 real Python, SQL, and JavaScript coding exercises with automated test suites and an interactive browser notebook." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,10 +22,10 @@
       <div class="ws-title-group">
         <h1 class="ws-title">Coding Workspace</h1>
         <div class="seg-toggle">
-          <button type="button" id="modeLabsBtn" class="active">Graded Exercises (93)</button>
+          <button type="button" id="modeLabsBtn" class="active">Graded Exercises (143)</button>
           <button type="button" id="modeNbBtn">Python Notebook</button>
         </div>
-        <span class="badge" id="labMasteryLabel">0 / 93 Completed</span>
+        <span class="badge" id="labMasteryLabel">0 / 143 Completed</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <div style="display:flex;gap:5px;flex-wrap:wrap;" id="trackFilterPills">
@@ -33,6 +33,10 @@
           <button type="button" class="pill-btn" data-track="claude-architect">Claude JS (12)</button>
           <button type="button" class="pill-btn" data-track="python-bootcamp">Python (51)</button>
           <button type="button" class="pill-btn" data-track="polyglot-bootcamp">Polyglot &amp; SQL (30)</button>
+          <button type="button" class="pill-btn" data-track="enterprise-engineering" data-extras="1">Enterprise Data &amp; Finance (24)</button>
+          <button type="button" class="pill-btn" data-track="agentic-ai-enterprise" data-extras="1">AI Agents (10)</button>
+          <button type="button" class="pill-btn" data-track="genai-developer" data-extras="1">GenAI Engineering (8)</button>
+          <button type="button" class="pill-btn" data-track="ai-business-strategy" data-extras="1">AI Business Case (8)</button>
         </div>
         <button type="button" class="btn btn-dark btn-xs" id="btnClaimLabCert">Claim Certificate</button>
       </div>
@@ -155,10 +159,10 @@
           document.getElementById("runtimeStatus").textContent = "Initializing Python runtime...";
           pyodidePromise = new Promise((resolve, reject) => {
             const s = document.createElement("script");
-            s.src = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js";
+            s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
             s.onload = async () => {
               try {
-                const py = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/" });
+                const py = await window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
                 await py.loadPackage("sqlite3");
                 document.getElementById("runtimeStatus").textContent = "Python 3 Ready";
                 resolve(py);
@@ -383,6 +387,7 @@
         const raw = await py.runPythonAsync(`
 import sys, os, io, json, unittest, importlib, traceback
 os.makedirs("/tmp/ds_lab", exist_ok=True)
+os.environ["EX_MOD"] = "exercise"  # the learner's code is exercise.py
 with open("/tmp/ds_lab/exercise.py", "w", encoding="utf-8") as f: f.write(__USER_CODE__)
 with open("/tmp/ds_lab/evaluate.py", "w", encoding="utf-8") as f: f.write(__EVAL_CODE__)
 if "/tmp/ds_lab" not in sys.path: sys.path.insert(0, "/tmp/ds_lab")

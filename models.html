@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Financial Modeling Workbench — DeskSide Academy</title>
-  <meta name="description" content="Edit 24 live institutional Excel financial models in your browser with real-time formula recalculation, guided checkpoints, valuation simulators, and architecture diagrams." />
+  <meta name="description" content="Edit 48 live institutional Excel financial models in your browser with real-time formula recalculation, guided checkpoints, valuation simulators, and architecture diagrams." />
   <link rel="icon" href="assets/deskside_academy_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
       <div class="ws-title-group">
         <h1 class="ws-title">Financial Modeling Lab</h1>
         <div class="seg-toggle">
-          <button type="button" id="tabBtnExcel" class="active">Live Spreadsheets (24)</button>
+          <button type="button" id="tabBtnExcel" class="active">Live Spreadsheets (48)</button>
           <button type="button" id="tabBtnQuant">Valuation &amp; Risk Simulators</button>
           <button type="button" id="tabBtnArch">Architecture Blueprints</button>
         </div>
@@ -35,11 +35,15 @@
       <div class="workbench-grid" style="grid-template-columns:290px minmax(0,1fr);">
         <aside class="card" style="padding:12px;max-height:calc(100vh - 140px);position:sticky;top:82px;overflow:hidden;display:flex;flex-direction:column;">
           <select id="wbCatFilter" style="width:100%;padding:7px 9px;font-size:13px;margin-bottom:10px;">
-            <option value="all">All Models (24)</option>
+            <option value="all">All Models (48)</option>
             <option value="Wall Street Core">Wall Street Core (12)</option>
             <option value="CFO Excel AI">Executive FP&amp;A (4)</option>
             <option value="Copilot Agents">Copilot Workflows (4)</option>
             <option value="Python Quant">Python Quant Models (4)</option>
+            <option value="Treasury &amp; Credit" data-extras="1">Treasury &amp; Credit (6)</option>
+            <option value="Valuation &amp; Capital Allocation" data-extras="1">Valuation &amp; Capital Allocation (6)</option>
+            <option value="M&amp;A &amp; Private Equity" data-extras="1">M&amp;A &amp; Private Equity (6)</option>
+            <option value="Reporting Quality &amp; Controls" data-extras="1">Reporting Quality &amp; Controls (6)</option>
           </select>
           <div id="wbListHost" style="overflow-y:auto;display:grid;gap:6px;flex:1;"></div>
         </aside>
@@ -277,7 +281,7 @@
         renderWbList();
         document.getElementById("wbTitle").textContent = wbData.title;
         document.getElementById("xlToolbarName").textContent = wbData.file_name;
-        document.getElementById("wbDownloadLink").href = wbData.download_url;
+        { const dl = document.getElementById("wbDownloadLink"); /* site_extras: workbooks without a free download point to the suite */ if (wbData.download_url) { dl.href = wbData.download_url; dl.setAttribute("download", ""); dl.textContent = "Download .xlsx"; } else { dl.href = "vault.html"; dl.removeAttribute("download"); dl.textContent = "Get the .xlsx in the Model Suite"; } }
         document.getElementById("wbLearnLink").href = "learn.html?course=" + encodeURIComponent(wbData.course_slug);
         document.getElementById("wbBadges").innerHTML =
           '<span class="badge">' + esc(wbData.category) + '</span>' +
