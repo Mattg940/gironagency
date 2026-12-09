@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certification Exam Center — 72 Practice Tracks | DeskSide Academy</title>
   <meta name="description" content="Take free 10-question diagnostics and full timed practice exams across 72 AI, Cloud, Security, Programming, Finance, and Licensing tracks." />
-  <link rel="canonical" href="https://gironagency.com/diagnostic.html" />
+  <link rel="canonical" href="https://gironagency.com/diagnostic" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DeskSide Academy" />
-  <meta property="og:url" content="https://gironagency.com/diagnostic.html" />
+  <meta property="og:url" content="https://gironagency.com/diagnostic" />
   <meta property="og:title" content="Certification Exam Center — 72 Practice Tracks | DeskSide Academy" />
   <meta property="og:description" content="Timed proctored practice exams and free 10-question diagnostics across 72 certification tracks (12,960+ real questions)." />
   <meta property="og:image" content="https://gironagency.com/assets/deskside_academy_banner.png" />
@@ -807,7 +807,7 @@
       document.getElementById("btnSubmitExam").addEventListener("click", submitExam);
       document.getElementById("btnAbortExam").addEventListener("click", () => { if (session) clearInterval(session.timerInt); session = null; document.getElementById("examActive").classList.add("hidden"); document.getElementById("examLobby").classList.remove("hidden"); });
 
-      API.onAuthChange(() => loadTracks());
+      API.onAuthChange(() => { if (!session) loadTracks(); });
       loadTracks();
     })();
   </script>
