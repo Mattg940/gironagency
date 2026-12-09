@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Learning — DeskSide Academy</title>
-  <link rel="icon" href="assets/deskside_academy_logo.png" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208a" />
+  <link rel="stylesheet" href="/styles.css?v=20261208b" />
 </head>
 <body>
   <div id="siteHeader"></div>
+  <main id="mainContent">
 
   <section class="bg-grid-light" style="padding:32px 0 26px;border-bottom:1px solid var(--border);">
     <div class="container">
@@ -76,12 +79,13 @@
       </div>
     </div>
   </section>
+  </main>
 
   <div id="siteFooter"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script src="config.js?v=20261208a"></script>
-  <script src="app.js?v=20261208a"></script>
+  <script src="/config.js?v=20261208b"></script>
+  <script src="/app.js?v=20261208b"></script>
   <script>
     (function () {
       const UI = window.DESKSIDE_UI, API = window.DESKSIDE_API, esc = UI.esc;
@@ -103,7 +107,7 @@
           document.getElementById("dashKpis").innerHTML = [
             ["Experience Points", Number(d.user.xp || 0).toLocaleString() + " XP"],
             ["Learning Streak", (d.user.streak_days || 1) + " Days"],
-            ["Coding Labs Passed", labsPassed + " / 93"],
+            ["Coding Labs Passed", labsPassed + " / 143"],
             ["Credentials / Reviews Due", (d.certificates || []).length + " / " + (d.dueReviews || 0)],
           ].map((x) => '<div class="metric-tile"><div class="m-lbl">' + x[0] + '</div><div class="m-val">' + x[1] + '</div></div>').join("");
 

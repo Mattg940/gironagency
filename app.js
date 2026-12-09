@@ -152,9 +152,9 @@
         '      <div style="font-weight:700;font-size:13.5px;color:var(--ink-950);">' + esc(currentUser.full_name) + '</div>' +
         '      <div style="font-size:12px;color:var(--ink-500);">' + Number(currentUser.xp || 0).toLocaleString() + ' XP · ' + (currentUser.streak_days || 1) + '-day streak</div>' +
         '    </div>' +
-        '    <a href="dashboard.html">' + ICONS.user + ' My Learning</a>' +
-        '    <a href="admin.html">' + ICONS.building + ' Team Portal</a>' +
-        '    <a href="verify.html">' + ICONS.award + ' Verify Credential</a>' +
+        '    <a href="/dashboard.html">' + ICONS.user + ' My Learning</a>' +
+        '    <a href="/admin.html">' + ICONS.building + ' Team Portal</a>' +
+        '    <a href="/verify.html">' + ICONS.award + ' Verify Credential</a>' +
         '    <button type="button" id="btnMenuLogout">' + ICONS.logout + ' Sign Out</button>' +
         '  </div>' +
         '</div>';
@@ -174,11 +174,11 @@
     const headerHost = document.getElementById("siteHeader");
     if (headerHost) {
       const links = [
-        ["learn.html", "Courses", "learn"],
-        ["labs.html", "Coding Labs", "labs"],
-        ["models.html", "Financial Models", "models"],
-        ["diagnostic.html", "Certifications", "diagnostic"],
-        ["enterprise.html", "For Business", "enterprise"],
+        ["/learn.html", "Courses", "learn"],
+        ["/labs.html", "Coding Labs", "labs"],
+        ["/models.html", "Financial Models", "models"],
+        ["/diagnostic.html", "Certifications", "diagnostic"],
+        ["/enterprise.html", "For Business", "enterprise"],
       ];
       const navHtml = links.map(function (it) {
         return '<a href="' + it[0] + '"' + (it[2] === activePage ? ' class="active"' : "") + ">" + it[1] + "</a>";
@@ -189,17 +189,17 @@
         (dismissed ? "" :
           '<div class="announce-bar no-print" id="announceBar">' +
           '  <div class="announce-inner">' +
-          '    <span>New: <a href="diagnostic.html">72 Interactive Practice Exam Tracks</a> now live across AI, Cloud, Security (CISA, CySA+, AWS SCS-C03), DevOps &amp; Finance (FINRA SIE)</span>' +
+          '    <span>New: <a href="/diagnostic.html">72 Interactive Practice Exam Tracks</a>, <a href="/labs.html">143 Coding Labs</a> &amp; <a href="/models.html">48 Live Financial Models</a> now available</span>' +
           '    <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss">' + ICONS.x + '</button>' +
           '  </div>' +
           '</div>') +
         '<header class="topbar">' +
         '  <div class="topbar-inner">' +
-        '    <a class="brand-lockup" href="index.html">' +
-        '      <img src="assets/deskside_academy_logo.png" alt="DeskSide Academy" />' +
+        '    <a class="brand-lockup" href="/">' +
+        '      <img src="/assets/deskside_academy_logo.png" alt="DeskSide Academy" width="28" height="28" />' +
         '      <span class="brand-wordmark">DeskSide<span>.</span>Academy</span>' +
         '    </a>' +
-        '    <nav class="nav-center" id="navLinks">' + navHtml + '</nav>' +
+        '    <nav class="nav-center" id="navLinks" aria-label="Primary">' + navHtml + '</nav>' +
         '    <div class="nav-right">' +
         '      <div id="navAuthSlot"></div>' +
         '      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">' + ICONS.menu + '</button>' +
@@ -227,8 +227,8 @@
         '  <div class="container">' +
         '    <div class="footer-grid">' +
         '      <div>' +
-        '        <a class="brand-lockup" href="index.html" style="margin-bottom:14px;">' +
-        '          <img src="assets/deskside_academy_logo.png" alt="DeskSide Academy" />' +
+        '        <a class="brand-lockup" href="/" style="margin-bottom:14px;">' +
+        '          <img src="/assets/deskside_academy_logo.png" alt="DeskSide Academy" width="28" height="28" loading="lazy" />' +
         '          <span class="brand-wordmark">DeskSide<span>.</span>Academy</span>' +
         '        </a>' +
         '        <p style="margin:0 0 14px;max-width:300px;line-height:1.6;">' +
@@ -237,38 +237,39 @@
         '        <p style="margin:0;"><a href="mailto:matt@gironagency.com" style="color:#FFFFFF;font-weight:600;">matt@gironagency.com</a></p>' +
         '      </div>' +
         '      <div>' +
-        '        <h4>Learn</h4>' +
+        '        <div class="footer-heading">Learn</div>' +
         '        <ul>' +
-        '          <li><a href="learn.html">Interactive Courses</a></li>' +
-        '          <li><a href="labs.html">Coding Labs &amp; Notebooks</a></li>' +
-        '          <li><a href="models.html">Financial Models</a></li>' +
-        '          <li><a href="diagnostic.html">Certification Practice</a></li>' +
-        '          <li><a href="guides.html">Reference Guides</a></li>' +
+        '          <li><a href="/learn.html">Interactive Courses</a></li>' +
+        '          <li><a href="/labs.html">Coding Labs &amp; Notebooks</a></li>' +
+        '          <li><a href="/models.html">Financial Models</a></li>' +
+        '          <li><a href="/diagnostic.html">Certification Practice</a></li>' +
+        '          <li><a href="/guides.html">Reference Guides</a></li>' +
         '        </ul>' +
         '      </div>' +
         '      <div>' +
-        '        <h4>Enterprise</h4>' +
+        '        <div class="footer-heading">Enterprise</div>' +
         '        <ul>' +
-        '          <li><a href="enterprise.html">DeskSide for Business</a></li>' +
-        '          <li><a href="admin.html">Team Administration</a></li>' +
-        '          <li><a href="vault.html">Institutional Workbook Suite</a></li>' +
-        '          <li><a href="verify.html">Verify a Certificate</a></li>' +
+        '          <li><a href="/enterprise.html">DeskSide for Business</a></li>' +
+        '          <li><a href="/admin.html">Team Administration</a></li>' +
+        '          <li><a href="/vault.html">Institutional Workbook Suite</a></li>' +
+        '          <li><a href="/verify.html">Verify a Certificate</a></li>' +
+        '          <li><a href="/roadmaps.html">Career Learning Paths</a></li>' +
         '        </ul>' +
         '      </div>' +
         '      <div>' +
-        '        <h4>Company</h4>' +
+        '        <div class="footer-heading">Company &amp; Policies</div>' +
         '        <ul>' +
-        '          <li><a href="about.html">About Matthew Giron</a></li>' +
-        '          <li><a href="dashboard.html">My Learning Dashboard</a></li>' +
-        '          <li><a href="roadmaps.html">Career Tracks</a></li>' +
-        '          <li><a href="https://www.udemy.com/user/matt-giron-2/" target="_blank" rel="noopener">Udemy Catalog</a></li>' +
-        '          <li><a href="https://www.linkedin.com/in/matthewgiron/" target="_blank" rel="noopener">LinkedIn</a></li>' +
+        '          <li><a href="/about.html">About Matthew Giron</a></li>' +
+        '          <li><a href="/contact.html">Contact &amp; Support</a></li>' +
+        '          <li><a href="/privacy.html">Privacy Policy</a></li>' +
+        '          <li><a href="/terms.html">Terms of Service</a></li>' +
+        '          <li><a href="/refund.html">Refund Policy</a></li>' +
         '        </ul>' +
         '      </div>' +
         '    </div>' +
         '    <div class="footer-bottom">' +
         '      <span>© 2026–2027 DeskSide Academy · Giron Agency. Independent education provider. All third-party certification trademarks belong to their respective owners.</span>' +
-        '      <span>Dallas, TX · Global Online Platform</span>' +
+        '      <div class="footer-legal-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/contact.html">Contact</a><span>Dallas, TX</span></div>' +
         '    </div>' +
         '  </div>' +
         '</footer>';

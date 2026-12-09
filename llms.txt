@@ -1,0 +1,126 @@
+# DeskSide Academy (Giron Agency)
+
+> Independent online enterprise teaching platform for AI engineering, cloud & security certifications, coding labs, and institutional Wall Street financial modeling — founded by Matthew D. Giron, MBA in Dallas, TX (https://gironagency.com/). Free interactive workspaces for individuals; one-time commercial Financial Model Suite licensing ($97–$997) and enterprise SCORM 1.2 team plans.
+
+## Core Platform Pages
+- [Home](https://gironagency.com/): Platform overview, flagship programs, free individual accounts, and enterprise plans.
+- [Interactive Course Studio](https://gironagency.com/learn.html): 8 interactive courses (495 guided lessons) with slide playback, audio narration, and synced notes.
+- [Coding Labs & Python Notebook](https://gironagency.com/labs.html): 143 auto-graded Python, SQL, and JavaScript exercises across 7 tracks.
+- [Financial Modeling Workbench](https://gironagency.com/models.html): 48 live browser-editable multi-sheet Excel financial models, DCF/LBO/Monte Carlo simulators, and architecture diagrams.
+- [Certification Exam Center](https://gironagency.com/diagnostic.html): 72 timed certification practice exam tracks (12,960 verified questions) with free 10-question diagnostics.
+- [Printable PDF Study Guides](https://gironagency.com/guides.html): 18 free 2-page PDF reference sheets, Anthropic exam domain weights, exam-code tracker, and published manuals.
+- [285-Workbook Financial Model Suite](https://gironagency.com/vault.html): Commercial desktop Excel library (1,005 tabs, 112,507 audited formulas, 496 charts) — $97 single pillar, $297 complete suite, $997 10-seat team license.
+- [Career Learning Paths](https://gironagency.com/roadmaps.html): 4 structured career tracks across Anthropic Claude, Wall Street Finance, Multi-Cloud Data, and Security/Coding.
+- [DeskSide for Business](https://gironagency.com/enterprise.html): Corporate cohort administration, SCORM 1.2 LMS packages, and custom enterprise licensing.
+- [Verify a Certificate](https://gironagency.com/verify.html): Public DeskSide Academy credential verification registry.
+- [About Matthew D. Giron, MBA](https://gironagency.com/about.html): Founder biography and instructional methodology.
+
+## Interactive Courses (Static Syllabi)
+- [Claude Certified Architect — Foundations (CCAR-F / CCA-F)](https://gironagency.com/courses/claude-architect/): 90 lessons (Anthropic Claude, Architect) — Master all five official CCAR-F exam domains: bounded agentic stop_reason loops, MCP protocol engineering, multi-agent coordinator/subagent topologies, prompt caching, and production evaluation.
+- [Claude Code Mastery 2027: Build, Debug & Automate Production Software](https://gironagency.com/courses/claude-code-mastery/): 16 lessons (AI Coding Agents, Intermediate) — Hands-on engineering mastery of Claude Code: permissions & safety guardrails, CLAUDE.md memory hierarchies, custom skills, parallel subagents, MCP servers, hooks, and CI/CD headless automation.
+- [OpenAI Codex CLI & Cloud Agents Mastery 2027](https://gironagency.com/courses/openai-codex-mastery/): 16 lessons (AI Coding Agents, Intermediate) — Production workflows for OpenAI Codex CLI, AGENTS.md contracts, sandboxed approval policies, cloud tasks, parallel PR reviews, and automated test-driven refactoring.
+- [Google Gemini CLI & Antigravity Agentic Engineering 2027](https://gironagency.com/courses/gemini-cli-mastery/): 16 lessons (AI Coding Agents, Intermediate) — End-to-end engineering with Google Gemini CLI, 1M-token context grounding, custom slash extensions, MCP tool integration, and automated repository audits.
+- [MBA Financial Analysis & Wall Street Modeling with AI (2027)](https://gironagency.com/courses/mba-financial-modeling/): 75 lessons (Wall Street & CFO, Executive / MBA) — 75 Wall Street lessons built on FAST-standard institutional models: 10-K forensics, 3-statement cash bridges, ASC 842 leases, ASC 740 deferred taxes, DCF, WACC, LBO buyouts, and M&A accretion/dilution.
+- [Zero to CFO: Excel AI Mastery with Copilot & Python (2027)](https://gironagency.com/courses/excel-ai-mastery/): 162 lessons (Wall Street & CFO, All Levels) — Complete modern CFO Excel operating system: dynamic arrays, XLOOKUP/LET/LAMBDA, Copilot Agent Mode, enterprise data protection, automated variance analysis, and board-ready financial reporting.
+- [Microsoft Copilot & Autonomous Excel AI Agents (2027)](https://gironagency.com/courses/copilot-excel-agents/): 60 lessons (Wall Street & CFO, Intermediate) — 60 production lessons deploying Microsoft 365 Copilot Agent Mode inside real institutional spreadsheets: multi-step audit prompts, formula synthesis, Power Query automation, and governance guardrails.
+- [Python in Excel (=PY) for Quantitative Finance & Data Science](https://gironagency.com/courses/python-in-excel/): 60 lessons (Quant & Data Science, Intermediate) — 60 hands-on lessons combining native Excel spreadsheets with pandas, NumPy, SciPy, statsmodels, and scikit-learn inside =PY() cells for Monte Carlo risk, portfolio optimization, and forecasting.
+
+## Certification Practice Exam Tracks (72 Dedicated Pages with Sample Questions)
+
+### AI & Agents (23 Tracks)
+- [Claude Certified Architect — Foundations (CCAR-F)](https://gironagency.com/exams/claude-ccar-f/): Anthropic · 180 Qs · Pass 72% · 120 min
+- [Claude Certified Associate — Foundations (CCAO-F)](https://gironagency.com/exams/claude-ccao-f/): Anthropic · 180 Qs · Pass 72% · 90 min
+- [Claude Certified Developer — Foundations (CCDV-F)](https://gironagency.com/exams/claude-ccdv-f/): Anthropic · 180 Qs · Pass 72% · 120 min
+- [Claude Certified Architect — Professional (CCAR-P)](https://gironagency.com/exams/claude-ccar-p/): Anthropic · 180 Qs · Pass 75% · 130 min
+- [Enterprise Agentic AI & Multi-Agent Systems (AGENT-2027)](https://gironagency.com/exams/agentic-ai-architect/): DeskSide AI · 180 Qs · Pass 72% · 100 min
+- [AWS Certified AI Practitioner (AIF-C01)](https://gironagency.com/exams/aws-aif-c01/): AWS · 180 Qs · Pass 70% · 90 min
+- [AWS AI Business Strategist (AIB-C01)](https://gironagency.com/exams/aws-aib-c01/): AWS · 180 Qs · Pass 70% · 90 min
+- [AWS Certified Generative AI Developer — Pro (AIP-C01)](https://gironagency.com/exams/aws-aip-c01/): AWS · 180 Qs · Pass 75% · 150 min
+- [AWS Certified Machine Learning Engineer Associate (MLA-C01)](https://gironagency.com/exams/aws-mla-c01/): AWS · 180 Qs · Pass 72% · 130 min
+- [Microsoft Azure AI Fundamentals (AI-901)](https://gironagency.com/exams/ms-ai-901/): Microsoft · 180 Qs · Pass 70% · 60 min
+- [Microsoft Azure AI Agent Developer (AI-103)](https://gironagency.com/exams/ms-ai-103/): Microsoft · 180 Qs · Pass 70% · 100 min
+- [Microsoft Azure AI Cloud Developer (AI-200)](https://gironagency.com/exams/ms-ai-200/): Microsoft · 180 Qs · Pass 70% · 100 min
+- [Google Cloud Generative AI Leader (GenAI-Leader)](https://gironagency.com/exams/gcp-genai-leader/): Google Cloud · 180 Qs · Pass 70% · 90 min
+- [Google Cloud Professional Machine Learning Engineer (GCP-PMLE)](https://gironagency.com/exams/gcp-prof-ml/): Google Cloud · 180 Qs · Pass 72% · 120 min
+- [Databricks Generative AI Engineer Associate (DB-GenAI)](https://gironagency.com/exams/databricks-genai/): Databricks · 180 Qs · Pass 70% · 90 min
+- [Databricks Machine Learning Associate (DB-MLA)](https://gironagency.com/exams/databricks-mla/): Databricks · 180 Qs · Pass 70% · 90 min
+- [Snowflake SnowPro Specialty: Gen AI (GES-C01)](https://gironagency.com/exams/snowflake-genai/): Snowflake · 180 Qs · Pass 75% · 115 min
+- [NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)](https://gironagency.com/exams/nvidia-genai/): NVIDIA · 180 Qs · Pass 70% · 60 min
+- [NVIDIA-Certified Associate: AI Infrastructure & Ops (NCA-AIIO)](https://gironagency.com/exams/nvidia-aiio/): NVIDIA · 180 Qs · Pass 70% · 60 min
+- [NVIDIA-Certified Associate: Multimodal Gen AI (NCA-GENM)](https://gironagency.com/exams/nvidia-genm/): NVIDIA · 180 Qs · Pass 70% · 60 min
+- [Linux Foundation Model Context Protocol Associate (MCPA)](https://gironagency.com/exams/linux-mcpa/): Linux Foundation · 180 Qs · Pass 72% · 90 min
+- [GitHub Copilot Certification (GH-300)](https://gironagency.com/exams/github-copilot-gh300/): GitHub · 180 Qs · Pass 70% · 100 min
+- [Python Institute Certified AI Engineer (PCEI-30-01)](https://gironagency.com/exams/python-pcei/): Python Institute · 180 Qs · Pass 70% · 90 min
+
+### Security & Audit (8 Tracks)
+- [ISACA Certified Information Systems Auditor (CISA)](https://gironagency.com/exams/isaca-cisa/): ISACA · 180 Qs · Pass 75% · 180 min
+- [AWS Certified Security — Specialty (SCS-C03)](https://gironagency.com/exams/aws-scs-c03/): AWS · 180 Qs · Pass 75% · 170 min
+- [CompTIA CySA+ Cybersecurity Analyst (CS0-004)](https://gironagency.com/exams/comptia-cysa-cs0004/): CompTIA · 180 Qs · Pass 75% · 165 min
+- [CompTIA SecAI+ AI Security Specialist (CY0-001)](https://gironagency.com/exams/comptia-secai/): CompTIA · 180 Qs · Pass 75% · 90 min
+- [Microsoft AI Security Specialist (SC-500)](https://gironagency.com/exams/ms-sc-500/): Microsoft · 180 Qs · Pass 70% · 100 min
+- [IAPP Artificial Intelligence Governance Professional (AIGP)](https://gironagency.com/exams/iapp-aigp/): IAPP · 180 Qs · Pass 70% · 180 min
+- [GitHub Advanced Security Certification (GH-500)](https://gironagency.com/exams/github-gh500/): GitHub · 180 Qs · Pass 70% · 120 min
+- [Python Institute Certified Security Engineer (PCES-30-01)](https://gironagency.com/exams/python-pces/): Python Institute · 180 Qs · Pass 70% · 90 min
+
+### Cloud & DevOps (9 Tracks)
+- [Microsoft Azure Administrator Associate (AZ-104)](https://gironagency.com/exams/ms-az-104/): Microsoft · 180 Qs · Pass 70% · 120 min
+- [ServiceNow Certified System Administrator (CSA)](https://gironagency.com/exams/servicenow-csa/): ServiceNow · 180 Qs · Pass 70% · 90 min
+- [AWS Certified Developer — Associate (DVA-C02)](https://gironagency.com/exams/aws-dva-c02/): AWS · 180 Qs · Pass 72% · 130 min
+- [CNCF Certified Kubernetes Administrator (CKA v1.37)](https://gironagency.com/exams/cncf-cka/): CNCF · 180 Qs · Pass 72% · 120 min
+- [CNCF Certified Kubernetes Application Developer (CKAD v1.37)](https://gironagency.com/exams/cncf-ckad/): CNCF · 180 Qs · Pass 72% · 120 min
+- [HashiCorp Terraform Associate (004 / TF 1.12) (TF-004)](https://gironagency.com/exams/hashicorp-tf-004/): HashiCorp · 180 Qs · Pass 70% · 60 min
+- [GitHub Actions Certification (GH-200)](https://gironagency.com/exams/github-gh200/): GitHub · 180 Qs · Pass 70% · 120 min
+- [GitHub Administration Certification (GH-100)](https://gironagency.com/exams/github-gh100/): GitHub · 180 Qs · Pass 70% · 120 min
+- [GitHub Foundations Certification (GH-900)](https://gironagency.com/exams/github-gh900/): GitHub · 180 Qs · Pass 70% · 120 min
+
+### Data & Analytics (10 Tracks)
+- [AWS Certified Data Engineer Associate (DEA-C01)](https://gironagency.com/exams/aws-dea-c01/): AWS · 180 Qs · Pass 72% · 130 min
+- [Microsoft Fabric Data Engineer Associate (DP-700)](https://gironagency.com/exams/ms-dp-700/): Microsoft · 180 Qs · Pass 70% · 100 min
+- [Microsoft Azure Database Administrator Associate (DP-300)](https://gironagency.com/exams/ms-dp-300/): Microsoft · 180 Qs · Pass 70% · 100 min
+- [Google Cloud Professional Data Engineer (GCP-PDE)](https://gironagency.com/exams/gcp-prof-de/): Google Cloud · 180 Qs · Pass 72% · 120 min
+- [Databricks Data Engineer Associate (DB-DEA)](https://gironagency.com/exams/databricks-dea/): Databricks · 180 Qs · Pass 70% · 90 min
+- [Snowflake SnowPro Core Certification (COF-C03)](https://gironagency.com/exams/snowflake-core/): Snowflake · 180 Qs · Pass 75% · 115 min
+- [Oracle Database SQL Certified Associate (1Z0-071)](https://gironagency.com/exams/oracle-sql-1z0-071/): Oracle · 180 Qs · Pass 68% · 120 min
+- [MongoDB Certified Associate Developer (C100DEV)](https://gironagency.com/exams/mongodb-c100dev/): MongoDB · 180 Qs · Pass 70% · 75 min
+- [Python Institute Certified Associate Data Analyst (PCAD-31-02)](https://gironagency.com/exams/python-pcad/): Python Institute · 180 Qs · Pass 70% · 90 min
+- [Python Institute Entry-Level Data Analyst (PCED-30-02)](https://gironagency.com/exams/python-pced/): Python Institute · 180 Qs · Pass 70% · 65 min
+
+### Programming (11 Tracks)
+- [Python Institute Entry-Level Programmer (PCEP-30-03)](https://gironagency.com/exams/python-pcep/): Python Institute · 180 Qs · Pass 70% · 60 min
+- [Python Institute Associate Programmer (PCAP-31-04)](https://gironagency.com/exams/python-pcap/): Python Institute · 180 Qs · Pass 70% · 65 min
+- [Python Institute Professional Programmer 1 (PCPP1-32-102)](https://gironagency.com/exams/python-pcpp1/): Python Institute · 180 Qs · Pass 70% · 90 min
+- [Python Institute Professional Systems Engineering (PCPP2-32-202)](https://gironagency.com/exams/python-pcpp2/): Python Institute · 180 Qs · Pass 70% · 90 min
+- [Python Institute Automation & Testing Engineer (PCEA-30-01)](https://gironagency.com/exams/python-pcea/): Python Institute · 180 Qs · Pass 70% · 90 min
+- [Certiport IT Specialist: Python (ITS-303)](https://gironagency.com/exams/certiport-its-303/): Certiport · 180 Qs · Pass 70% · 60 min
+- [Oracle Certified Professional: Java SE 25 (1Z0-831)](https://gironagency.com/exams/oracle-java-25/): Oracle · 180 Qs · Pass 68% · 120 min
+- [JavaScript Institute Entry-Level Programmer (JSE-40-01)](https://gironagency.com/exams/js-jse-40-01/): JS Institute · 180 Qs · Pass 70% · 60 min
+- [JavaScript Institute Associate Programmer (JSA-41-01)](https://gironagency.com/exams/js-jsa-41-01/): JS Institute · 180 Qs · Pass 70% · 65 min
+- [C++ Institute Certified Associate Programmer (CPA-21-02)](https://gironagency.com/exams/cpp-cpa-21-02/): C++ Institute · 180 Qs · Pass 70% · 65 min
+- [C++ Institute Certified Professional Programmer (CPP-22-02)](https://gironagency.com/exams/cpp-22-02/): C++ Institute · 180 Qs · Pass 70% · 90 min
+
+### Finance & Markets (5 Tracks)
+- [FINRA Securities Industry Essentials (SIE)](https://gironagency.com/exams/finra-sie/): FINRA · 180 Qs · Pass 70% · 105 min
+- [MBA Financial Analysis & Wall Street Modeling Mastery (MBA-FM-2027)](https://gironagency.com/exams/mba-financial-modeling/): DeskSide Finance · 180 Qs · Pass 75% · 90 min
+- [Zero-to-CFO Excel AI, Copilot & Python Certification (CFO-XL-2027)](https://gironagency.com/exams/excel-ai-mastery/): DeskSide Finance · 180 Qs · Pass 75% · 90 min
+- [Microsoft Copilot for Excel & Autonomous AI Agents (CPLT-XL-2027)](https://gironagency.com/exams/copilot-excel-agents/): DeskSide Finance · 180 Qs · Pass 75% · 90 min
+- [Python in Excel (=PY) & Quantitative Data Science (PYXL-2027)](https://gironagency.com/exams/python-excel-analytics/): DeskSide Finance · 180 Qs · Pass 75% · 90 min
+
+### Academic & Licensing (6 Tracks)
+- [AAPC Certified Professional Coder (CPC Medical Coding)](https://gironagency.com/exams/aapc-cpc/): AAPC · 180 Qs · Pass 70% · 120 min
+- [Digital SAT Complete Adaptive Prep](https://gironagency.com/exams/digital-sat/): College Board · 180 Qs · Pass 75% · 90 min
+- [ATI TEAS 7 Nursing & Allied Health Entrance (TEAS-7)](https://gironagency.com/exams/ati-teas-7/): ATI Nursing · 180 Qs · Pass 75% · 110 min
+- [ASVAB & AFQT Military Entrance Exam Mastery](https://gironagency.com/exams/asvab-afqt/): DoD / ASVAB · 180 Qs · Pass 70% · 100 min
+- [GED High School Equivalency Complete Prep](https://gironagency.com/exams/ged-complete/): GED Testing · 180 Qs · Pass 70% · 100 min
+- [Spanish Language Proficiency (CEFR A1–C1) (CEFR-ES)](https://gironagency.com/exams/spanish-cefr/): DeskSide Languages · 180 Qs · Pass 70% · 75 min
+
+## Policies & Contact
+- [Privacy Policy](https://gironagency.com/privacy.html): Data collection, session cookies, Stripe handling, and deletion requests.
+- [Terms of Service](https://gironagency.com/terms.html): Platform terms, commercial workbook licensing rights, and independent education notice.
+- [Refund Policy](https://gironagency.com/refund.html): 14-day satisfaction guarantee on commercial workbook suites; Udemy 30-day policy for Udemy enrollments.
+- [Contact & Support](https://gironagency.com/contact.html): Direct support at matt@gironagency.com (Dallas, TX).
+
+## Full Reference
+- [Complete Machine-Readable Catalog (llms-full.txt)](https://gironagency.com/llms-full.txt)
+
+## Independent Provider Notice
+DeskSide Academy (Giron Agency) is an independent education provider and is not affiliated with, sponsored by, or endorsed by Anthropic, AWS, Microsoft, Google, Databricks, Snowflake, NVIDIA, ISACA, CompTIA, ServiceNow, FINRA, or any other certification body.
