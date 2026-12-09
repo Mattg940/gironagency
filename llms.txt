@@ -7,7 +7,7 @@
 - [Interactive Course Studio](https://gironagency.com/learn.html): 8 interactive courses (495 guided lessons) with slide playback, audio narration, and synced notes.
 - [Coding Labs & Python Notebook](https://gironagency.com/labs.html): 143 auto-graded Python, SQL, and JavaScript exercises across 7 tracks.
 - [Financial Modeling Workbench](https://gironagency.com/models.html): 48 live browser-editable multi-sheet Excel financial models, DCF/LBO/Monte Carlo simulators, and architecture diagrams.
-- [Certification Exam Center](https://gironagency.com/diagnostic.html): 72 timed certification practice exam tracks (12,960 verified questions) with free 10-question diagnostics.
+- [Certification Exam Center](https://gironagency.com/diagnostic.html): 75 timed certification practice exam tracks (13,500 verified questions) with free 10-question diagnostics.
 - [Printable PDF Study Guides](https://gironagency.com/guides.html): 18 free 2-page PDF reference sheets, Anthropic exam domain weights, exam-code tracker, and published manuals.
 - [285-Workbook Financial Model Suite](https://gironagency.com/vault.html): Commercial desktop Excel library (1,005 tabs, 112,507 audited formulas, 496 charts) — $97 single pillar, $297 complete suite, $997 10-seat team license.
 - [Career Learning Paths](https://gironagency.com/roadmaps.html): 4 structured career tracks across Anthropic Claude, Wall Street Finance, Multi-Cloud Data, and Security/Coding.
@@ -25,7 +25,7 @@
 - [Microsoft Copilot & Autonomous Excel AI Agents (2027)](https://gironagency.com/courses/copilot-excel-agents/): 60 lessons (Wall Street & CFO, Intermediate) — 60 production lessons deploying Microsoft 365 Copilot Agent Mode inside real institutional spreadsheets: multi-step audit prompts, formula synthesis, Power Query automation, and governance guardrails.
 - [Python in Excel (=PY) for Quantitative Finance & Data Science](https://gironagency.com/courses/python-in-excel/): 60 lessons (Quant & Data Science, Intermediate) — 60 hands-on lessons combining native Excel spreadsheets with pandas, NumPy, SciPy, statsmodels, and scikit-learn inside =PY() cells for Monte Carlo risk, portfolio optimization, and forecasting.
 
-## Certification Practice Exam Tracks (72 Dedicated Pages with Sample Questions)
+## Certification Practice Exam Tracks (75 Dedicated Pages with Sample Questions)
 
 ### AI & Agents (23 Tracks)
 - [Claude Certified Architect — Foundations (CCAR-F)](https://gironagency.com/exams/claude-ccar-f/): Anthropic · 180 Qs · Pass 72% · 120 min
@@ -52,8 +52,9 @@
 - [GitHub Copilot Certification (GH-300)](https://gironagency.com/exams/github-copilot-gh300/): GitHub · 180 Qs · Pass 70% · 100 min
 - [Python Institute Certified AI Engineer (PCEI-30-01)](https://gironagency.com/exams/python-pcei/): Python Institute · 180 Qs · Pass 70% · 90 min
 
-### Security & Audit (8 Tracks)
+### Security & Audit (9 Tracks)
 - [ISACA Certified Information Systems Auditor (CISA)](https://gironagency.com/exams/isaca-cisa/): ISACA · 180 Qs · Pass 75% · 180 min
+- [ISACA Certified in Risk and Information Systems Control (CRISC)](https://gironagency.com/exams/isaca-crisc/): ISACA · 180 Qs · Pass 70% · 240 min
 - [AWS Certified Security — Specialty (SCS-C03)](https://gironagency.com/exams/aws-scs-c03/): AWS · 180 Qs · Pass 75% · 170 min
 - [CompTIA CySA+ Cybersecurity Analyst (CS0-004)](https://gironagency.com/exams/comptia-cysa-cs0004/): CompTIA · 180 Qs · Pass 75% · 165 min
 - [CompTIA SecAI+ AI Security Specialist (CY0-001)](https://gironagency.com/exams/comptia-secai/): CompTIA · 180 Qs · Pass 75% · 90 min
@@ -62,9 +63,11 @@
 - [GitHub Advanced Security Certification (GH-500)](https://gironagency.com/exams/github-gh500/): GitHub · 180 Qs · Pass 70% · 120 min
 - [Python Institute Certified Security Engineer (PCES-30-01)](https://gironagency.com/exams/python-pces/): Python Institute · 180 Qs · Pass 70% · 90 min
 
-### Cloud & DevOps (9 Tracks)
+### Cloud & DevOps (11 Tracks)
 - [Microsoft Azure Administrator Associate (AZ-104)](https://gironagency.com/exams/ms-az-104/): Microsoft · 180 Qs · Pass 70% · 120 min
 - [ServiceNow Certified System Administrator (CSA)](https://gironagency.com/exams/servicenow-csa/): ServiceNow · 180 Qs · Pass 70% · 90 min
+- [ServiceNow CIS — Data Foundations: CMDB & CSDM (CIS-DF)](https://gironagency.com/exams/servicenow-cis-df/): ServiceNow · 180 Qs · Pass 70% · 90 min
+- [CompTIA Network+ Certification (N10-009)](https://gironagency.com/exams/comptia-network-plus/): CompTIA · 180 Qs · Pass 75% · 90 min
 - [AWS Certified Developer — Associate (DVA-C02)](https://gironagency.com/exams/aws-dva-c02/): AWS · 180 Qs · Pass 72% · 130 min
 - [CNCF Certified Kubernetes Administrator (CKA v1.37)](https://gironagency.com/exams/cncf-cka/): CNCF · 180 Qs · Pass 72% · 120 min
 - [CNCF Certified Kubernetes Application Developer (CKAD v1.37)](https://gironagency.com/exams/cncf-ckad/): CNCF · 180 Qs · Pass 72% · 120 min

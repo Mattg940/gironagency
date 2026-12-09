@@ -1,6 +1,6 @@
 {
-  "total_questions": 12960,
-  "track_count": 72,
+  "total_questions": 13500,
+  "track_count": 75,
   "tracks": [
     {
       "slug": "claude-ccar-f",
@@ -559,6 +559,24 @@
       "udemy_slug": "udemy"
     },
     {
+      "slug": "isaca-crisc",
+      "title": "ISACA Certified in Risk and Information Systems Control (CRISC)",
+      "vendor": "ISACA",
+      "exam_code": "CRISC",
+      "category": "Security & Audit",
+      "pass_score": 70,
+      "time_limit_min": 240,
+      "question_count": 180,
+      "domain_count": 4,
+      "domains": [
+        "Governance",
+        "Information Technology and Security",
+        "Risk Assessment",
+        "Risk Response and Reporting"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
       "slug": "aws-scs-c03",
       "title": "AWS Certified Security \u2014 Specialty (SCS-C03)",
       "vendor": "AWS",
@@ -724,6 +742,44 @@
         "Instance Configuration",
         "Platform Overview and Navigation",
         "Self-Service and Automation"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "servicenow-cis-df",
+      "title": "ServiceNow CIS \u2014 Data Foundations: CMDB & CSDM (CIS-DF)",
+      "vendor": "ServiceNow",
+      "exam_code": "CIS-DF",
+      "category": "Cloud & DevOps",
+      "pass_score": 70,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "CSDM Fundamentals",
+        "Configuration",
+        "Govern",
+        "Ingest",
+        "Insight"
+      ],
+      "udemy_slug": "udemy"
+    },
+    {
+      "slug": "comptia-network-plus",
+      "title": "CompTIA Network+ Certification (N10-009)",
+      "vendor": "CompTIA",
+      "exam_code": "N10-009",
+      "category": "Cloud & DevOps",
+      "pass_score": 75,
+      "time_limit_min": 90,
+      "question_count": 180,
+      "domain_count": 5,
+      "domains": [
+        "Network Implementation",
+        "Network Operations",
+        "Network Security",
+        "Network Troubleshooting",
+        "Networking Concepts"
       ],
       "udemy_slug": "udemy"
     },

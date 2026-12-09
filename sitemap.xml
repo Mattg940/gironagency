@@ -313,6 +313,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://gironagency.com/exams/isaca-crisc/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://gironagency.com/exams/aws-scs-c03/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -362,6 +368,18 @@
   </url>
   <url>
     <loc>https://gironagency.com/exams/servicenow-csa/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gironagency.com/exams/servicenow-cis-df/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gironagency.com/exams/comptia-network-plus/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

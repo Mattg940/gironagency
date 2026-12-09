@@ -10,7 +10,7 @@ Full-stack interactive enterprise AI, Coding, and Wall Street Financial Modeling
   - Web Crypto `PBKDF2-SHA256` auth + `HttpOnly; Secure; SameSite=Lax` sessions (`/api/auth/*`)
   - Cross-device course enrollments, lesson progress, XP, streaks & scene notes (`/api/enrollments`, `/api/progress/*`, `/api/notes`)
   - Auto-graded coding lab & Excel spreadsheet formula submissions (`/api/labs/*`, `/api/workbooks/*`)
-  - Server-side graded Certification Exam Engine + SM-2 Spaced Repetition across 72 tracks / 12,960 D1 questions (`/api/exams/*`)
+  - Server-side graded Certification Exam Engine + SM-2 Spaced Repetition across 75 tracks / 13,500 D1 questions (`/api/exams/*`)
   - Cryptographically signed HMAC-SHA256 verifiable certificates (`/api/certificates/*`)
   - Enterprise B2B Team & Cohort Admin + Compliance Audit CSV export (`/api/org/*`)
 
@@ -18,10 +18,10 @@ Full-stack interactive enterprise AI, Coding, and Wall Street Financial Modeling
 - `/learn.html` — 8 Flagship Interactive Courses (`495` real authored multi-scene lessons & guided Excel coaching) + 8 static course landing pages under `/courses/<slug>/`
 - `/labs.html` — `143` Auto-Graded Coding Labs (Python 3, SQLite 3, JavaScript) + Interactive Python Notebook
 - `/models.html` — Live Excel Formula Engine (`48` real `.xlsx` workbooks) + 5 Quant/FinOps Simulators + 5 Architecture Blueprints
-- `/diagnostic.html` — 72-Track Proctored Certification Exam Center (`12,960` verified questions in D1) + 72 static exam landing pages under `/exams/<slug>/` with 5 real sample Qs + answers & FAQs each
+- `/diagnostic.html` — 75-Track Proctored Certification Exam Center (`13,500` verified questions in D1) + 75 static exam landing pages under `/exams/<slug>/` with 5 real sample Qs + answers & FAQs each
 - `/guides.html`, `/vault.html`, `/roadmaps.html`, `/verify.html`, `/enterprise.html`, `/about.html`
 - `/privacy.html`, `/terms.html`, `/refund.html`, `/contact.html`
-- `/llms.txt`, `/llms-full.txt`, `/sitemap.xml` (95+ indexable URLs), `/favicon.ico`
+- `/llms.txt`, `/llms-full.txt`, `/sitemap.xml` (98 indexable URLs), `/favicon.ico`
 - `/dashboard.html`, `/admin.html` (`noindex, nofollow`)
 
 ## Rebuild & Sync Commands
